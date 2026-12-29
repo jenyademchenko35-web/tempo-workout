@@ -39,15 +39,23 @@ for entry in ['',*catalogs]:
     channel='https://t.me/tempo_workout_app'
     assert channel in graph['sameAs']
     channel_links=[a for a in page.tags['a'] if a.get('href')==channel]
-    assert {a['id'] for a in channel_links}=={'day-telegram','settings-telegram'}
+    assert {a['id'] for a in channel_links}=={'day-telegram','settings-telegram','challenge-telegram'}
     assert all(a['target']=='_blank' and 'noreferrer' in a['rel'] for a in channel_links)
     assert (root/'cards'/(code+'.png')).stat().st_size>10000
     manifest=json.loads((folder/'manifest.webmanifest').read_text(encoding='utf8'))
     assert manifest['lang']==code and (folder/manifest['scope']).resolve()==root.resolve()
     for icon in manifest['icons']: assert (folder/icon['src']).is_file()
+    assert {s['form_factor'] for s in manifest['screenshots']}=={'wide','narrow'}
+    for shot in manifest['screenshots']:
+        data=(folder/shot['src']).read_bytes()
+        assert data[:8]==b'\x89PNG\r\n\x1a\n'
+        assert shot['sizes']==f"{int.from_bytes(data[16:20],'big')}x{int.from_bytes(data[20:24],'big')}"
     assert all((folder/s['src'].split('?')[0]).is_file() for s in page.tags['script'] if 'src' in s)
     assert not any('http' in s['src'] for s in page.tags['script'] if 'src' in s)
     assert catalogs[code]['logRound'] in raw
+assert 'data-challenge' in (root/'3/index.html').read_text(encoding='utf8')
+assert (root/'cards/challenge.png').is_file()
+urls.add(build.ROOT+'3/')
 xml=ET.parse(root/'sitemap.xml')
 assert {item.text for item in xml.findall('.//{*}loc')}==urls
 files=json.loads(re.search(r'const resourceNames=(\[.*?\]);',(root/'sw.js').read_text()).group(1))

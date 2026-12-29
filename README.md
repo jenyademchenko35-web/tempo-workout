@@ -8,6 +8,10 @@ Tempo is a free workout tracker for the browser. Log a whole round in one tap or
 
 [English](https://jenyademchenko35-web.github.io/tempo-workout/en/) · [Русский](https://jenyademchenko35-web.github.io/tempo-workout/ru/) · [Deutsch](https://jenyademchenko35-web.github.io/tempo-workout/de/) · [Français](https://jenyademchenko35-web.github.io/tempo-workout/fr/) · [Español](https://jenyademchenko35-web.github.io/tempo-workout/es/) · [Português](https://jenyademchenko35-web.github.io/tempo-workout/pt/) · [Polski](https://jenyademchenko35-web.github.io/tempo-workout/pl/)
 
+## [Join the 3 in 7 challenge](https://jenyademchenko35-web.github.io/tempo-workout/3/?lang=en)
+
+Log at least one set on three different days within a week to unlock **Neon**. A rest day never resets this challenge. Use **Invite a friend** to share a public invitation without sharing your logs or personal records.
+
 ## Your first workout
 
 1. Open **Today**. The starter routine has five rounds of 20 push-ups and 10 crunches. Change the exercises, round count, pauses and rest days in **Plan**.

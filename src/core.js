@@ -200,6 +200,10 @@ function draw(){
   $('start-workout').setAttribute('aria-haspopup',String(!toProfile));
   drawRunner($('day-hero'),milestones().look);
   drawCards(day);
+  const promoButton=$('day-challenge');
+  promoButton.classList.toggle('achieved',!!milestones().week.earned);
+  labelButton(promoButton,t('inviteIntro')+' · '+milestones().week.completed.size+' / 3');
+  if($('challenge').open)drawChallenge();
 }
 function showDay(key,announce=true){
   if(key>today||key<firstDay)return;
@@ -271,10 +275,12 @@ function mark(kind,step=1,fromGuide=false){
   const fresh=awardCatalog.filter(a=>now.unlocked[a.id]&&!old.unlocked[a.id]);
   if(kind!=='undo' && step>0){
     animate($('hero'));
-    if(fresh.length || old.level<now.level){
+    const won=!old.week.earned && now.week.earned;
+    if(fresh.length || old.level<now.level || won){
       $('nav-hero').querySelector('.new-badge').hidden=false;
       if(!fromGuide){
-        if(now.level>old.level)notify(t('newLevel',{n:now.level})+' · '+number(now.xp)+' XP');
+        if(won)notify(t('neonEarned'));
+        else if(now.level>old.level)notify(t('newLevel',{n:now.level})+' · '+number(now.xp)+' XP');
         else notify(t('unlocked',{name:fresh[0].name})+(fresh.length>1?' '+t('moreAwards',{n:fresh.length-1}):''));
       }
     }

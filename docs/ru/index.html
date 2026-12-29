@@ -16,7 +16,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Темп — трекер домашних тренировок и таймер отдыха</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTMiIGZpbGw9IiMxNzE5MTYiLz48cGF0aCBkPSJNOSAxMGg3LjRsNiAxMC0xMCAxMEg1LjVsOS44LTEwWm0xMS42IDBIMjhsNiAxMC0xMCAxMGgtNy41bDEwLTEwWiIgZmlsbD0iI2MxZmE1OCIvPjwvc3ZnPgo=">
-  <link rel="stylesheet" href="../app.css?v=8ab5f66c8b71">
+  <link rel="stylesheet" href="../app.css?v=5482243e4a76">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Темп">
@@ -259,8 +259,9 @@
       </section>
       <section class="exercises" id="exercises" aria-label="Упражнения" data-msg-aria-label="exercises"></section>
       <footer class="channel-footer">
+        <button id="day-challenge" class="week-promo" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg><span><!--loc:threeOfSeven-->3 из 7</span></button>
         <a class="channel-link" id="day-telegram" href="https://t.me/tempo_workout_app" target="_blank" rel="noopener noreferrer" title="@tempo_workout_app">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg><span><!--loc:channelNews-->Челленджи и новости в Telegram</span><small class="channel-lang">RU</small><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg><span><!--loc:channelName-->«Темп» в Telegram</span><small class="channel-lang">RU</small><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg>
         </a>
       </footer>
     </section>
@@ -521,6 +522,30 @@
     <button class="wide-btn dark" data-close><!--loc:done-->Готово</button>
   </div>
 </dialog>
+<dialog id="challenge" aria-labelledby="challenge-heading">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="challenge-heading"><!--loc:challenge-->Челлендж</h2>
+      <button class="close" data-close aria-label="Закрыть" data-msg-aria-label="close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="challenge-stage">
+      <div class="stage-copy"><strong><!--loc:threeOfSeven-->3 из 7</strong><span id="challenge-gift"><!--loc:neonGift-->Награда — облик «Неон»</span></div>
+      <div id="neon-head" aria-hidden="true"></div>
+    </div>
+    <p id="challenge-rule"><!--loc:challengeRule-->Отметь хотя бы один подход в три разных дня за любые семь дней. Дни отдыха можно выбирать самому.</p>
+    <div class="challenge-score"><span id="challenge-range"></span><strong id="challenge-count" aria-label="Тренировочных дней" data-msg-aria-label="neonDays"></strong></div>
+    <div id="challenge-week"></div>
+    <div class="challenge-actions">
+      <button id="begin-challenge" class="wide-btn dark"></button>
+      <button id="invite-friend" class="wide-btn secondary"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><span><!--loc:invite-->Позвать друга</span></button>
+    </div>
+    <textarea id="invite-fallback" class="text-field" aria-label="Позвать друга" data-msg-aria-label="invite" hidden readonly></textarea>
+    <p id="invite-feedback" role="status" hidden></p>
+    <a class="channel-link challenge-channel" id="challenge-telegram" href="https://t.me/tempo_workout_app" target="_blank" rel="noopener noreferrer" title="@tempo_workout_app">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg><span><!--loc:channelNews-->Челленджи и новости в Telegram</span><small class="channel-lang">RU</small><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg>
+    </a>
+  </div>
+</dialog>
 <dialog id="overview" aria-labelledby="overview-title">
   <div class="dialog-body">
     <div class="dialog-top"><h2 id="overview-title"><!--loc:overview-->Обзор недели</h2><button class="close" data-close aria-label="Закрыть" data-msg-aria-label="close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></div>
@@ -745,6 +770,16 @@
   <circle cx="190" cy="44" r="8" fill="#77ebef"/>
   <path d="M195 100h9m-8 6h9m-8 6h9" stroke-width="2"/>
 </g>
+<g class="gear face-neon" stroke="#101110" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M197 96q28-10 51-6l92-6q9 0 7 11l-4 18q-4 9-16 10l-18 1q-6 0-12-8-7-8-14 3-4 8-12 8l-24 1q-10 0-15-9l-7-14-26 6Z" fill="#14162e" stroke-width="4"/>
+ <path d="M242 97q47-5 98-6l-3 15-93 5Z" fill="#8638f6" stroke="none"/>
+ <path d="m242 94 98-6-3 8-93 4Z" fill="#fe82f1" stroke="none"/>
+ <path d="M245 113q40-4 89-6" stroke="#5effd6" stroke-width="3"/>
+ <path d="m250 118 18-21m-9 22 17-22m33 18 16-21" stroke="#fff" stroke-width="3.1"/>
+ <path d="M195 99q-5 0-21-26 16 7 32 7l-4-16q17 19 26 27l-18 18Z" fill="#b770ff" stroke-width="3.7"/>
+ <path d="m188 84 19 10-2-9 10 5" stroke="white" stroke-width="3"/>
+ <path d="m258 41 18-27-1 14 15-4-21 25 3-14Z" fill="#f3ff70" stroke-width="3"/>
+</g>
     </g>
   </g>
 </svg></template>
@@ -801,6 +836,16 @@
   <path d="M199 88 190 44" stroke-width="4"/>
   <circle cx="190" cy="44" r="8" fill="#77ebef"/>
   <path d="M195 100h9m-8 6h9m-8 6h9" stroke-width="2"/>
+</g>
+<g class="gear face-neon" stroke="#101110" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M197 96q28-10 51-6l92-6q9 0 7 11l-4 18q-4 9-16 10l-18 1q-6 0-12-8-7-8-14 3-4 8-12 8l-24 1q-10 0-15-9l-7-14-26 6Z" fill="#14162e" stroke-width="4"/>
+ <path d="M242 97q47-5 98-6l-3 15-93 5Z" fill="#8638f6" stroke="none"/>
+ <path d="m242 94 98-6-3 8-93 4Z" fill="#fe82f1" stroke="none"/>
+ <path d="M245 113q40-4 89-6" stroke="#5effd6" stroke-width="3"/>
+ <path d="m250 118 18-21m-9 22 17-22m33 18 16-21" stroke="#fff" stroke-width="3.1"/>
+ <path d="M195 99q-5 0-21-26 16 7 32 7l-4-16q17 19 26 27l-18 18Z" fill="#b770ff" stroke-width="3.7"/>
+ <path d="m188 84 19 10-2-9 10 5" stroke="white" stroke-width="3"/>
+ <path d="m258 41 18-27-1 14 15-4-21 25 3-14Z" fill="#f3ff70" stroke-width="3"/>
 </g>
     </g>
 </svg></template>
@@ -988,7 +1033,7 @@
   <circle cx="98" cy="56" r="4" fill="#191a18"/>
   <path d="M77 56h4m17 18v4m18-22h4M48 54H25m29 10H39m8-20h-8" stroke-width="2.7"/>
 </g></svg></template>
-<script src="../app.js?v=c1c907ff4e09"></script>
+<script src="../app.js?v=ad5f2aeb0eda"></script>
 <!--
 Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest)
 

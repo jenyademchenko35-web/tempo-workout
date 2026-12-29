@@ -6,7 +6,7 @@ const dict=Object.fromEntries(fs.readdirSync('src/locales').map(file=>{
   return [file.slice(0,-5),Object.fromEntries(entries)];
 }));
 const model=fs.readFileSync('src/i18n.js','utf8').replace('__TEMPO_TRANSLATIONS__',JSON.stringify(dict))+'\n'+fs.readFileSync('src/model.js','utf8');
-vm.runInNewContext(model+`
+vm.runInNewContext(model+'\n'+fs.readFileSync('src/challenge.js','utf8')+`
 const equal=(x,y,n)=>assert.equal(JSON.stringify(x),JSON.stringify(y),n);
 today='2026-12-29';
 state=decode(JSON.stringify({format:'temp-1',rest:60,plans:{'2026-12-29':[5,25,11]},days:{
@@ -41,4 +41,19 @@ state.days[today].squat.push(6);state.days[today].u012345.push(25);invalidateSum
 equal(milestones().xp,85);equal(stats(today).finished,true);
 for (let i=0;i<10000;i++){const lvl=levelFor(i);assert.ok(baseXP(lvl)<=i && baseXP(lvl+1)>i);}
 console.log('PASS v1, v2, date-effective plans, rest days preserve planned streaks, restarts, actual reps, arbitrary timed exercise, levels');
+`,{assert:nodeAssert,console});
+
+vm.runInNewContext(model+'\n'+fs.readFileSync('src/challenge.js','utf8')+`
+const day='2026-12-29';
+const plus=n=>shift(day,n);
+const challenge=(days,t)=>challengeWeek(days.map(plus),plus(t));
+assert.equal(challenge([],0).completed.size,0);
+assert.equal(challenge([0],1).completed.size,1);
+assert.equal(challenge([0,2,6],6).earned,plus(6));
+assert.equal(challenge([0,2,7],7).earned,null);
+assert.equal(challenge([0,2,7],7).completed.size,2);
+assert.equal(challenge([0,2,6,9,13],30).completed.size,3);
+assert.equal(challenge([0,2,6],2).earned,null);
+assert.equal(challenge([0,2,6,10],30).earned,plus(6));
+console.log('PASS distinct local days, rolling week, future entries and retained Neon reward');
 `,{assert:nodeAssert,console});

@@ -36,3 +36,13 @@
   <circle cx="190" cy="44" r="8" fill="#77ebef"/>
   <path d="M195 100h9m-8 6h9m-8 6h9" stroke-width="2"/>
 </g>
+<g class="gear face-neon" stroke="#101110" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M197 96q28-10 51-6l92-6q9 0 7 11l-4 18q-4 9-16 10l-18 1q-6 0-12-8-7-8-14 3-4 8-12 8l-24 1q-10 0-15-9l-7-14-26 6Z" fill="#14162e" stroke-width="4"/>
+ <path d="M242 97q47-5 98-6l-3 15-93 5Z" fill="#8638f6" stroke="none"/>
+ <path d="m242 94 98-6-3 8-93 4Z" fill="#fe82f1" stroke="none"/>
+ <path d="M245 113q40-4 89-6" stroke="#5effd6" stroke-width="3"/>
+ <path d="m250 118 18-21m-9 22 17-22m33 18 16-21" stroke="#fff" stroke-width="3.1"/>
+ <path d="M195 99q-5 0-21-26 16 7 32 7l-4-16q17 19 26 27l-18 18Z" fill="#b770ff" stroke-width="3.7"/>
+ <path d="m188 84 19 10-2-9 10 5" stroke="white" stroke-width="3"/>
+ <path d="m258 41 18-27-1 14 15-4-21 25 3-14Z" fill="#f3ff70" stroke-width="3"/>
+</g>

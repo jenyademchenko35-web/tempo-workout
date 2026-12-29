@@ -34,5 +34,21 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "../screens/pl-narrow.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Tempo — Dziennik treningowy"
+    },
+    {
+      "src": "../screens/pl-wide.png",
+      "sizes": "1376x860",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Tempo — Dziennik treningowy"
+    }
   ]
 }

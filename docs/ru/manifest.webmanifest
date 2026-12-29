@@ -34,5 +34,21 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "../screens/ru-narrow.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Темп — трекер тренировок"
+    },
+    {
+      "src": "../screens/ru-wide.png",
+      "sizes": "1376x860",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Темп — трекер тренировок"
+    }
   ]
 }

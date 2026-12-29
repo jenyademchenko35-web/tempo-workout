@@ -46,7 +46,7 @@ function drawProfile(lookId=null){
   bar.querySelector('i').style.width=((score.xp-low)/(high-low)*100)+'%';
   $('auto-look').checked=state.hero.look==='auto';
   const choices=looks.map(look=>{
-    const locked=look.level>level,main=look.id===score.look.id,preview=look.id===lookId;
+    const locked=look.challenge?!score.week.earned:look.level>level,main=look.id===score.look.id,preview=look.id===lookId;
     const button=make('button','look');
     button.dataset.look=look.id;
     button.classList.toggle('locked',locked);
@@ -56,10 +56,11 @@ function drawProfile(lookId=null){
     lookArt.append(runnerArt(look,true));
     if(locked||main)lookArt.append(icon(locked?'lock':'check'));
     button.append(lookArt,make('span','',look.title));
-    button.title=locked?t('tryOn',{n:look.level}):main?t('currentLook'):t('chooseLook');
-    if(locked)button.setAttribute('aria-label',look.title+', '+t('tryOn',{n:look.level}));
+    button.title=locked?(look.challenge?t('inviteIntro'):t('tryOn',{n:look.level})):main?t('currentLook'):t('chooseLook');
+    if(locked)button.setAttribute('aria-label',look.title+', '+button.title);
     button.addEventListener('click',()=>{
       if(readStorage()){onDataChange();return;}
+      if(look.challenge && locked){showChallenge();return;}
       if(locked)drawProfile(look.id===previewLook?null:look.id);
       else{
         state.hero.look=look.id;persist();drawProfile();draw();
@@ -72,7 +73,7 @@ function drawProfile(lookId=null){
   $('looks').replaceChildren(...choices);
   const upcoming=looks.find(s=>s.level>level);
   $('look-note').textContent=lookId?t('previewHint',{name:showing.title,n:showing.level}):
-    upcoming?t('nextLook',{name:upcoming.title,n:upcoming.level}):t('allLooks');
+    upcoming?t('nextLook',{name:upcoming.title,n:upcoming.level}):score.week.earned?t('allLooks'):t('neonGift');
   const unlocks=Object.keys(score.unlocked).length;
   $('awards-total').textContent=unlocks+' / '+awardCatalog.length;
   const badges=awardCatalog.map(award=>{

@@ -1,0 +1,24 @@
+<dialog id="challenge" aria-labelledby="challenge-heading">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="challenge-heading">[[challenge]]</h2>
+      <button class="close" data-close aria-label="[[close]]">{{icon:close}}</button>
+    </div>
+    <div class="challenge-stage">
+      <div class="stage-copy"><strong>[[threeOfSeven]]</strong><span id="challenge-gift">[[neonGift]]</span></div>
+      <div id="neon-head" aria-hidden="true"></div>
+    </div>
+    <p id="challenge-rule">[[challengeRule]]</p>
+    <div class="challenge-score"><span id="challenge-range"></span><strong id="challenge-count" aria-label="[[neonDays]]"></strong></div>
+    <div id="challenge-week"></div>
+    <div class="challenge-actions">
+      <button id="begin-challenge" class="wide-btn dark"></button>
+      <button id="invite-friend" class="wide-btn secondary">{{icon:link}}<span>[[invite]]</span></button>
+    </div>
+    <textarea id="invite-fallback" class="text-field" aria-label="[[invite]]" hidden readonly></textarea>
+    <p id="invite-feedback" role="status" hidden></p>
+    <a class="channel-link challenge-channel" id="challenge-telegram" href="{{channel-url}}" target="_blank" rel="noopener noreferrer" title="{{channel-handle}}">
+      {{icon:telegram}}<span>[[channelNews]]</span><small class="channel-lang">RU</small>{{icon:external}}
+    </a>
+  </div>
+</dialog>

@@ -15,7 +15,8 @@ const storedLanguage=()=>{
     return isLang(saved)||saved==='auto'?saved:'auto';
   }catch{return 'auto';}
 };
-const routeLanguage=typeof document!=='undefined'?document.documentElement.dataset.entry:'';
+const routeLanguage=typeof document==='undefined'?'':document.documentElement.hasAttribute('data-challenge')?
+  new URL(location.href).searchParams.get('lang'):document.documentElement.dataset.entry;
 let languageMode=isLang(routeLanguage)?routeLanguage:storedLanguage();
 let lang=languageMode==='auto'?deviceLanguage():languageMode;
 let tag,pluralRules,countFormatter,daysFull,shortWeek,months,tinyMonths,calendarFormats;

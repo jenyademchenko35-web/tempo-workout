@@ -34,5 +34,21 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "../screens/pt-narrow.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Tempo — Diário de treino"
+    },
+    {
+      "src": "../screens/pt-wide.png",
+      "sizes": "1376x860",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Tempo — Diário de treino"
+    }
   ]
 }

@@ -64,7 +64,8 @@ const looks=[
   {id:'phones',get title(){return t('look_phones')},level:3,color:'#c5a6ff',trim:'#ffffff'},
   {id:'cap',get title(){return t('look_cap')},level:5,color:'#96efcc',trim:'#fffefa'},
   {id:'crown',get title(){return t('look_crown')},level:8,color:'#ffde54',trim:'#fff9da'},
-  {id:'cosmos',get title(){return t('look_cosmos')},level:12,color:'#ffa3da',trim:'#fffefa'}
+  {id:'cosmos',get title(){return t('look_cosmos')},level:12,color:'#ffa3da',trim:'#fffefa'},
+  {id:'neon',get title(){return t('look_neon')},challenge:true,color:'#57f7cd',trim:'#fffefa'}
 ];
 const stock=(n=5,p=20,a=10,rest=60)=>({rounds:n,rest,off:false,items:[{id:'push',qty:p},{id:'abs',qty:a}]});
 const standard=stock();
@@ -239,7 +240,8 @@ function milestones(){
   if(lastWin && hasTraining(shift(lastWin,1),today))score.streak=0;
   score.xp=score.sets*10+score.fullDays*25;
   score.level=levelFor(score.xp);
-  score.look=[...looks].reverse().find(l=>l.level<=score.level && (state.hero.look===l.id ||
-    (state.hero.look==='auto' && l.id!=='sky')))||looks[0];
+  score.week=challengeWeek(score.days,today);
+  score.look=[...looks].reverse().find(l=>(l.challenge?!!score.week.earned:l.level<=score.level) && (state.hero.look===l.id ||
+    (state.hero.look==='auto' && !l.challenge && l.id!=='sky')))||looks[0];
   return summaryMemo=score;
 }

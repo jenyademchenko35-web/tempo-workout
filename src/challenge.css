@@ -1,0 +1,93 @@
+:is(.runner,.head-art)[data-look=neon] .face-neon{display:block}
+.looks{grid-template-columns:repeat(8,minmax(0,1fr))}
+.look.locked[data-look=neon] .head-art{opacity:1;filter:none}
+.look[data-look=neon] .look-picture{background:#d9fff4}
+[data-theme=dark] .look[data-look=neon] .look-picture{background:#223c36}
+.look[data-look=neon][aria-pressed=true] .look-picture{background:#171c18}
+.channel-footer{align-items:center;gap:14px}
+.week-promo{position:relative;min-height:44px;font-size:14px;padding:0 12px;gap:5px;font-weight:630;letter-spacing:-.02em;color:var(--ink);isolation:isolate}
+.week-promo:before{content:'';position:absolute;inset:5px 0;border:1px solid #d6e5c4;background:#e8f4da;border-radius:20px;z-index:-1}
+.week-promo.achieved:before{background:#c9fff0;border-color:#96ebce}
+.week-promo .icon{width:16px;height:16px;fill:currentColor}
+[data-theme=dark] .week-promo:before{background:#26331f;border-color:#405135}
+[data-theme=dark] .week-promo{color:var(--green)}
+[data-theme=dark] .week-promo.achieved{color:#57f7cd}
+[data-theme=dark] .week-promo.achieved:before{background:#1b342c;border-color:#436558}
+#challenge{width:min(calc(100vw - 24px),472px)}
+#challenge .dialog-top{margin-bottom:15px}
+#challenge .dialog-body{padding:21px 24px 12px}
+.challenge-stage{background:#1a1e20;overflow:hidden;border-radius:22px;position:relative;display:flex;align-items:center;isolation:isolate;min-height:148px;padding:26px;color:white}
+.challenge-stage:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(118deg,transparent 0 42px,#ffffff08 43px 90px,transparent 90px 125px);z-index:-1}
+.challenge-stage:after{content:'';position:absolute;inset:-70px -50px -80px 26%;background:radial-gradient(#85f7db66 .85px,transparent 1px) 50% 50%/6px 6px;mask-image:radial-gradient(closest-side,black 10%,transparent 99%);z-index:-1}
+.stage-copy{width:61%;position:relative;z-index:2}
+.stage-copy strong,.stage-copy span{display:block}
+.stage-copy strong{font-size:clamp(38px,11vw,57px);font-weight:750;color:#63ffda;letter-spacing:-.065em;line-height:1.04}
+.stage-copy span{font-size:16px;font-weight:530;line-height:1.24;letter-spacing:-.02em;margin-top:8px}
+#neon-head{display:grid;place-items:center;position:absolute;right:2%;top:0;width:41%;height:100%}
+#neon-head .head-art{display:block;width:100%;height:100%;max-height:144px;transform:rotate(-5deg);overflow:visible}
+.challenge-date.upcoming b{color:var(--subtle)}
+#challenge-rule{font-size:16px;letter-spacing:-.012em;line-height:1.43;margin-top:18px}
+.challenge-score{display:flex;justify-content:space-between;align-items:center;margin-top:19px;font-size:15px;font-weight:540;letter-spacing:-.018em}
+.challenge-score strong{font-size:17px;font-weight:670}
+#challenge-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:9px}
+.challenge-date{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;line-height:1.15;height:62px;background:var(--page);border-radius:14px}
+.challenge-date small{font-size:12px;color:var(--subtle)}
+.challenge-date b{font-size:17px;font-weight:620;letter-spacing:-.03em}
+.challenge-date[aria-current=date]{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.challenge-date.achieved{color:#132820;background:#67f5d2}
+.challenge-date.achieved small{color:#254538}
+.challenge-date .icon{height:20px;width:20px;stroke-width:2.55}
+.challenge-actions{margin-top:21px;display:grid;gap:10px}
+#challenge .challenge-channel{justify-content:center;gap:8px;margin-top:7px;letter-spacing:-.015em;font-size:14px;font-weight:500;line-height:1.25;text-align:center}
+#invite-fallback{margin-top:12px;height:110px;padding:13px;font-size:14px;resize:vertical}
+#invite-feedback{font-size:14px;line-height:1.3;text-align:center;margin:10px 0;color:var(--subtle)}
+@media(hover:hover){
+  .week-promo:hover:before{border-color:currentColor}
+  .challenge-channel:hover{color:var(--ink)}
+}
+@media(min-width:761px) and (max-width:950px){
+ .looks{gap:7px}
+ .look{font-size:12px}
+ .look-picture .head-art{width:83%}
+}
+@media(max-width:760px){
+ .looks{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .looks .look,.looks .look:nth-child(5){grid-column:auto}
+ .channel-footer{gap:9px}
+ .week-promo{font-size:13px;padding:0 10px}
+ #day-telegram{gap:5px;padding-inline:5px}
+}
+@media(max-width:438px){
+ #challenge .dialog-body{padding:16px 18px 9px}
+ .challenge-stage{padding:18px;min-height:129px}
+ .stage-copy span{font-size:14px}
+ #challenge-rule{font-size:15px;margin-top:14px}
+ #challenge-week{gap:3px}
+ .challenge-date{border-radius:12px;height:54px}
+ .challenge-date small{font-size:11px}
+ .challenge-actions{margin-top:15px;gap:8px}
+ #challenge .challenge-channel{font-size:13px}
+}
+@media(max-width:360px){
+ .week-promo{font-size:12px;padding:0 9px;gap:3px}
+ .channel-footer{gap:3px}
+ #challenge .dialog-body{padding-inline:13px}
+ .challenge-date small{font-size:10px}
+ .stage-copy span{font-size:13px}
+ .stage-copy strong{font-size:36px}
+}
+@media(max-height:650px){
+  #challenge .dialog-body{padding-block:9px 5px}
+  #challenge .dialog-top{margin-bottom:8px}
+  .challenge-stage{min-height:98px;padding-block:12px}
+  #neon-head .head-art{max-height:100px}
+  .stage-copy strong{font-size:36px}
+  .stage-copy span{font-size:13px;margin-top:3px}
+  #challenge-rule{font-size:14px;margin-top:10px}
+  .challenge-score{margin-top:11px}
+  .challenge-date{height:47px}
+  #challenge-week{margin-top:6px}
+  .challenge-actions{margin-top:11px;gap:7px}
+  .challenge-actions button{height:44px}
+  #challenge .challenge-channel{margin-top:4px}
+}

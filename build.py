@@ -15,12 +15,12 @@ def render():
     page=page.replace('{{fonts}}',defs).replace('{{license}}','<!--\n'+(fonts/'OFL.txt').read_text()+'\n-->').replace('{{favicon}}',uri(src/'favicon.svg','image/svg+xml'))
     page=page.replace('{{wordmarks}}',read('brand.svg')+'\n'+read('brand-latin.svg'))
     page=page.replace('{{language-dialog}}',read('language.html'))
-    for tag in ('theme-boot.js','basic.html','progress.html','plan.html','hero.html','workout.html','planner-dialogs.html'):
+    for tag in ('theme-boot.js','basic.html','challenge.html','progress.html','plan.html','hero.html','workout.html','planner-dialogs.html'):
         page=page.replace('{{'+tag+'}}',read(tag))
     page=page.replace('{{trophy.svg}}',read('art/trophy.svg'))
     page=page.replace('{{channel-url}}',CHANNEL_URL).replace('{{channel-handle}}','@'+CHANNEL_HANDLE)
-    styles='\n'.join(read(f) for f in ('base.css','home.css','planner.css','progress.css','profile.css','workout.css','mobile.css','locales.css','theme.css'))
-    scripts='\n'.join(read(f) for f in ('i18n.js','model.js','core.js','planner.js','progress.js','profile.js','workout.js','language.js','theme.js','app.js'))
+    styles='\n'.join(read(f) for f in ('base.css','home.css','planner.css','progress.css','profile.css','workout.css','mobile.css','locales.css','theme.css','challenge.css'))
+    scripts='\n'.join(read(f) for f in ('i18n.js','model.js','core.js','planner.js','progress.js','profile.js','workout.js','language.js','theme.js','challenge.js','app.js'))
     page=page.replace('{{styles}}',styles).replace('{{scripts}}',scripts)
     runner=read('runner.svg')
     deps=re.search(r'<defs>(.*?)</defs>',runner,re.S).group(1)
@@ -139,17 +139,41 @@ def build_site(template,translations):
         settings={**manifest,'name':values['appName'],'short_name':values['brand'],'lang':code,
                   'description':values['seoDescription'],'start_url':'./','id':urlparse(ROOT).path,'scope':relative,
                   'icons':[{**it,'src':relative+it['src']} for it in manifest['icons']]}
+        screens=[]
+        for shape,size in [('narrow','780x1688'),('wide','1376x860')]:
+            asset='screens/'+code+'-'+shape+'.png'
+            if (PWA/asset).is_file():
+                save(asset,(PWA/asset).read_bytes())
+                screens.append({'src':relative+asset,'sizes':size,'type':'image/png','form_factor':shape,'label':values['appName']})
+        if screens:
+            settings['screenshots']=screens
         save(folder+'manifest.webmanifest',json.dumps(settings,ensure_ascii=False,indent=2)+'\n')
         cache_files.extend([folder+'index.html',folder+'manifest.webmanifest'])
         if (PWA/'cards'/f'{code}.png').is_file():
             save('cards/'+code+'.png',(PWA/'cards'/f'{code}.png').read_bytes())
+    # This share URL opens the same local tracker, with the challenge preview on top.
+    launch={**translations['ru']}
+    launch.update(seoTitle=launch['inviteIntro'],seoDescription=launch['challengeRule']+' '+launch['neonGift']+'.',promoTitle=launch['inviteIntro'])
+    launch_url=ROOT+'3/'
+    preview='cards/challenge.png'
+    if (PWA/preview).is_file():
+        save(preview,(PWA/preview).read_bytes())
+    meta=head.format(brand=launch['brand'],canonical=launch_url,relative='../',alternates='',region=REGIONS['ru'],
+                     image=ROOT+preview,schema=compact({'@context':'https://schema.org','@type':'WebPage',
+                     'url':launch_url,'name':launch['seoTitle'],'description':launch['seoDescription'],'inLanguage':'ru'}),
+                     **{k:html.escape(launch[k]) for k in ('seoTitle','seoDescription','promoTitle')})
+    meta=meta.replace('href="./manifest.webmanifest"','href="../ru/manifest.webmanifest"')
+    start=fill_page(site,'ru',launch,'ru').replace('__BASE__','../').replace('data-entry="ru"','data-challenge data-entry="ru"')
+    save('3/index.html',start.replace('</head>',meta+'</head>'))
+    cache_files.append('3/index.html')
+    sitemap.append(f'  <url><loc>{launch_url}</loc></url>')
     save('sitemap.xml','\n'.join(sitemap+['</urlset>','']))
     sw=(PWA/'sw.js').read_text(encoding='utf-8').replace('__PUBLIC_RESOURCES__',compact(cache_files))
     version=hashlib.sha256(sw.encode())
     for resource in cache_files:
         version.update((TARGET/resource.split('?')[0]).read_bytes())
     save('sw.js',sw.replace('BUILD_VERSION',version.hexdigest()[:16]))
-    print('Built',len(routes),'web routes and',len(cache_files),'offline resources')
+    print('Built',len(routes)+1,'web routes and',len(cache_files),'offline resources')
 
 if __name__=='__main__':
     strings=read_strings()
