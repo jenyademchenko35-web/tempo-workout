@@ -183,6 +183,8 @@ function paintCoach(){
     $('coach-amount').classList.remove('time-over');
     $('coach-amount').textContent=item.unit==='s'?timeText(item.qty):setLabel(item.qty,item.unit,item.kg);
     $('coach-amount').classList.toggle('has-kg',item.kg!=null);
+    const previous=previousSet(day.key,item.id,item.n);
+    message($('coach-previous'),previous?lastSetText(previous,item.unit):'');
     $('coach-next').textContent=next?t('next')+' · '+next.name+' · '+setLabel(next.qty,next.unit,next.kg):t('lastSet');
     $('coach-actual').hidden=item.unit==='s'||item.trackWeight;
     $('timed-controls').hidden=item.unit!=='s';

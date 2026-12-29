@@ -15,12 +15,12 @@ def render():
     page=page.replace('{{fonts}}',defs).replace('{{license}}','<!--\n'+(fonts/'OFL.txt').read_text()+'\n-->').replace('{{favicon}}',uri(src/'favicon.svg','image/svg+xml'))
     page=page.replace('{{wordmarks}}',read('brand.svg')+'\n'+read('brand-latin.svg'))
     page=page.replace('{{language-dialog}}',read('language.html'))
-    for tag in ('theme-boot.js','basic.html','challenge.html','progress.html','plan.html','hero.html','workout.html','planner-dialogs.html','sets.html','recap.html'):
+    for tag in ('theme-boot.js','basic.html','challenge.html','progress.html','plan.html','hero.html','workout.html','planner-dialogs.html','sets.html','recap.html','kit.html'):
         page=page.replace('{{'+tag+'}}',read(tag))
     page=page.replace('{{trophy.svg}}',read('art/trophy.svg'))
     page=page.replace('{{channel-url}}',CHANNEL_URL).replace('{{channel-handle}}','@'+CHANNEL_HANDLE)
-    styles='\n'.join(read(f) for f in ('base.css','home.css','planner.css','progress.css','profile.css','workout.css','mobile.css','locales.css','theme.css','challenge.css','sets.css','recap.css'))
-    scripts='\n'.join(read(f) for f in ('i18n.js','model.js','core.js','planner.js','progress.js','profile.js','workout.js','language.js','theme.js','challenge.js','sets.js','recap.js','app.js'))
+    styles='\n'.join(read(f) for f in ('base.css','home.css','planner.css','progress.css','profile.css','workout.css','mobile.css','locales.css','theme.css','challenge.css','sets.css','recap.css','kit.css'))
+    scripts='\n'.join(read(f) for f in ('i18n.js','model.js','routines.js','core.js','planner.js','progress.js','profile.js','workout.js','language.js','theme.js','challenge.js','sets.js','recap.js','kit.js','app.js'))
     page=page.replace('{{styles}}',styles).replace('{{scripts}}',scripts)
     runner=read('runner.svg')
     deps=re.search(r'<defs>(.*?)</defs>',runner,re.S).group(1)

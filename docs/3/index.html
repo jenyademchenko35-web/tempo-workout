@@ -16,7 +16,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Челлендж «3 из 7» — Темп</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTMiIGZpbGw9IiMxNzE5MTYiLz48cGF0aCBkPSJNOSAxMGg3LjRsNiAxMC0xMCAxMEg1LjVsOS44LTEwWm0xMS42IDBIMjhsNiAxMC0xMCAxMGgtNy41bDEwLTEwWiIgZmlsbD0iI2MxZmE1OCIvPjwvc3ZnPgo=">
-  <link rel="stylesheet" href="../app.css?v=7afb040a3288">
+  <link rel="stylesheet" href="../app.css?v=3c2c38a689f4">
 <link rel="manifest" href="../ru/manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Темп">
@@ -121,7 +121,8 @@
   <feFlood flood-color="#e4ebdf" result="color"/>
   <feComposite in="color" in2="edge" operator="in" result="stroke"/>
   <feMerge><feMergeNode in="stroke"/><feMergeNode in="SourceGraphic"/></feMerge>
-</filter><symbol id="award-bolt" viewBox="0 0 80 80">
+</filter>
+<symbol id="i-plates" viewBox="0 0 24 24"><path d="M1 12h2m4 0h10m4 0h2M3 8v8m18-8v8"/><rect x="4" y="5" width="3.5" height="14" rx="1.5"/><rect x="16.5" y="5" width="3.5" height="14" rx="1.5"/></symbol><symbol id="award-bolt" viewBox="0 0 80 80">
   <path d="m46 7-30 38 19 1-4 27 33-41H44Z" fill="#ffdf53"/>
   <path d="m25 40 14-19m6 22 8-7" stroke-width="2"/>
   <path d="m17 18 5 6m-11 1 7 4m41 22 8 2m-11 6 5 5"/>
@@ -243,6 +244,7 @@
           <div class="hero-actions" id="day-actions">
             <button type="button" class="cta" id="add-round"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span id="round-text"><!--loc:logRound-->Отметить круг</span></button>
             <button type="button" class="guide-launch" id="start-workout" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play"/></svg><span id="start-label"><!--loc:workout-->Тренировка</span></button>
+            <button type="button" class="guide-launch" id="repeat-day" aria-haspopup="dialog" title="Повторить тренировку" data-msg-title="repeatWorkout" aria-label="Повторить тренировку" data-msg-aria-label="repeatWorkout" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-restart"/></svg><span><!--loc:repeatShort-->Повторить</span></button>
           </div>
           <div class="off-card" id="day-off" hidden>
             <h2><!--loc:off-->Выходной</h2>
@@ -332,6 +334,11 @@
       <div class="editor-heading">
         <h2 id="editing-day"></h2>
         <label class="toggle"><!--loc:off-->Выходной<input id="plan-off" type="checkbox" role="switch"><span></span></label>
+      </div>
+      <div class="plan-kit" role="group" aria-label="Инструменты" data-msg-aria-label="tools">
+        <button id="open-presets" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg><!--loc:myRoutines-->Мои планы</button>
+        <button id="open-plates" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plates"/></svg><!--loc:plateShort-->Блины</button>
+        <button id="share-plan" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><!--loc:sendRoutine-->Поделиться</button>
       </div>
       <div id="routine">
         <div class="plan-controls">
@@ -618,10 +625,10 @@
       <button type="button" data-target-mode="each" aria-pressed="false"><!--loc:eachTarget-->По подходам</button>
     </div>
     <div id="target-editor" hidden>
-      <div class="targets-head"><span>№</span><span><!--loc:reps-->Повторения</span><span><!--loc:weightKg-->Вес, кг</span></div>
+      <div class="targets-head"><span>№</span><span id="target-unit"><!--loc:reps-->Повторения</span><span id="target-weight"><!--loc:weightKg-->Вес, кг</span></div>
       <div id="target-list"></div>
       <button type="button" class="add-item" id="target-add"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><!--loc:addSet-->Добавить подход</button>
-      <p class="compat-note"><!--loc:separateCount-->Одна строка — один подход. Укажи повторы и общий вес в кг. Без веса оставь поле пустым.</p>
+      <p class="compat-note" id="target-hint"><!--loc:separateCount-->Одна строка — один подход. Укажи повторы и общий вес в кг. Без веса оставь поле пустым.</p>
     </div>
     <div class="plan-field" id="uniform-qty">
       <label for="item-qty" id="qty-label"><!--loc:eachSet-->За подход</label>
@@ -673,6 +680,7 @@
       <p class="coach-label" id="coach-set"></p>
       <h3 id="coach-name"></h3>
       <div class="hero-amount" id="coach-amount"></div>
+      <p class="last-set" id="coach-previous" hidden></p>
       <button class="tiny-link" type="button" id="coach-actual" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-edit"/></svg><!--loc:actualReps-->Повторы и вес</button>
       <div class="next-move" id="coach-next"></div>
       <div class="timed-btns" id="timed-controls" hidden>
@@ -766,6 +774,93 @@
     <div id="shared-feedback" role="status" hidden></div>
     <a class="wide-btn dark" id="week-telegram" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg><!--loc:openTelegram-->Открыть Telegram</a>
     <button class="wide-btn secondary" id="week-copy"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><!--loc:copy-->Скопировать</button>
+  </div>
+</dialog>
+<dialog id="presets" aria-labelledby="presets-title">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="presets-title"><!--loc:myRoutines-->Мои планы</h2>
+      <button class="close" data-close aria-label="Закрыть" data-msg-aria-label="close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+    </div>
+    <p class="kit-note" id="presets-about"></p>
+    <div id="routine-slots"></div>
+    <button id="open-paste" class="wide-btn dark" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-import"/></svg><!--loc:importRoutine-->Вставить план</button>
+    <p class="kit-note" role="status" id="slot-feedback" hidden></p>
+  </div>
+</dialog>
+<dialog id="routine-paste" aria-labelledby="paste-title">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="paste-title"><!--loc:importRoutine-->Вставить план</h2>
+      <button class="close" data-close aria-label="Закрыть" data-msg-aria-label="close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+    </div>
+    <label class="kit-note" for="paste-text"><!--loc:pasteInstructions-->Вставь ссылку «Темпа» или текст. Каждое упражнение с новой строки, подходы через запятую с пробелом.</label>
+    <textarea id="paste-text" rows="6" maxlength="16000" autocomplete="off" spellcheck="false" aria-describedby="paste-error"></textarea>
+    <label class="art-picker" for="paste-order"><!--loc:pairOrder-->Порядок чисел
+      <select id="paste-order">
+        <option value="kg"><!--loc:kgFirst-->Кг × повторы</option>
+        <option value="rep"><!--loc:repsFirst-->Повторы × кг</option>
+        <option value="count"><!--loc:countFirst-->Подходы × повторы</option>
+      </select>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-caret"/></svg>
+    </label>
+    <button class="tiny-link" id="fill-example"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><!--loc:tryExample-->Вставить пример</button>
+    <div class="error" id="paste-error" role="alert" hidden></div>
+    <button class="wide-btn dark" id="check-paste"><!--loc:previewRoutine-->Проверить план<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+  </div>
+</dialog>
+<dialog id="routine-preview" aria-labelledby="preview-title">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="preview-title"></h2>
+      <button class="close" data-close aria-label="Закрыть" data-msg-aria-label="close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+    </div>
+    <p class="kit-note" id="preview-about"></p>
+    <div id="preview-details"></div>
+    <div id="preview-list"></div>
+    <div id="export-routine" hidden>
+      <input id="routine-link" type="text" aria-label="Ссылка на план" data-msg-aria-label="planLink" readonly spellcheck="false">
+      <div class="kit-actions">
+        <button id="copy-routine" class="wide-btn dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><!--loc:copyPlanLink-->Скопировать ссылку</button>
+        <button id="send-routine" class="wide-btn secondary" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-export"/></svg><!--loc:sendRoutine-->Поделиться</button>
+      </div>
+      <p class="kit-note" role="status" id="link-feedback" hidden></p>
+    </div>
+    <div id="use-routine">
+      <p class="kit-note" id="preview-warning" hidden><!--loc:replaceDraft-->Если продолжишь, текущие несохранённые правки в плане пропадут.</p>
+      <button id="apply-routine" class="wide-btn dark"><span></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+    </div>
+    <div class="error" role="alert" id="preview-error" hidden></div>
+  </div>
+</dialog>
+<dialog id="plate-calc" aria-labelledby="plates-title">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="plates-title"><!--loc:platesTitle-->Калькулятор блинов</h2>
+      <button class="close" data-close aria-label="Закрыть" data-msg-aria-label="close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="set-inputs">
+      <label class="set-input"><span><!--loc:plateTotal-->Общий вес, кг</span><input id="plate-total" type="text" inputmode="decimal" autocomplete="off" aria-describedby="plate-error"></label>
+      <label class="set-input"><span><!--loc:barWeight-->Гриф, кг</span><input id="plate-bar" type="text" inputmode="decimal" autocomplete="off" aria-describedby="plate-error"></label>
+    </div>
+    <div class="error" role="alert" id="plate-error" hidden></div>
+    <div id="plate-result" aria-live="polite">
+      <div class="plate-head"><span id="plate-status"></span><strong id="plate-weight"></strong></div>
+      <div id="loaded-bar" aria-hidden="true"></div>
+      <div class="plate-side"><span><!--loc:perSide-->На каждую сторону</span><b id="plate-each"></b></div>
+      <div id="plate-recipe"></div>
+    </div>
+    <details id="inventory">
+      <summary><!--loc:plateInventory-->Мои блины<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-caret"/></svg></summary>
+      <p class="kit-note"><!--loc:pairsHint-->Слева вес одного блина, справа число одинаковых пар от 0 до 12. Укажи, что есть под рукой.</p>
+      <div id="inventory-rows"></div>
+      <div class="kit-actions">
+        <button class="tiny-link" id="add-pair"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><!--loc:newPlate-->Другой вес</button>
+        <button class="tiny-link" id="keep-pairs"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><!--loc:keepPairs-->Запомнить набор</button>
+      </div>
+      <p class="kit-note" id="pairs-feedback" role="status" hidden></p>
+    </details>
+    <button class="wide-btn dark" id="use-mass" hidden></button>
   </div>
 </dialog>
 <div class="snack" id="snack" role="status" hidden></div>
@@ -1268,7 +1363,7 @@
   <circle cx="98" cy="56" r="4" fill="#191a18"/>
   <path d="M77 56h4m17 18v4m18-22h4M48 54H25m29 10H39m8-20h-8" stroke-width="2.7"/>
 </g></svg></template>
-<script src="../app.js?v=fb57a375ba50"></script>
+<script src="../app.js?v=6b31d40cc3ee"></script>
 <!--
 Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest)
 

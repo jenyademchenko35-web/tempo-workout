@@ -5,7 +5,7 @@ const dict=Object.fromEntries(fs.readdirSync('src/locales').map(file=>{
   const entries=fs.readFileSync('src/locales/'+file,'utf8').trim().split('\n').map(line=>line.split('='));
   return [file.slice(0,-5),Object.fromEntries(entries)];
 }));
-const model=fs.readFileSync('src/i18n.js','utf8').replace('__TEMPO_TRANSLATIONS__',JSON.stringify(dict))+'\n'+fs.readFileSync('src/model.js','utf8');
+const model=fs.readFileSync('src/i18n.js','utf8').replace('__TEMPO_TRANSLATIONS__',JSON.stringify(dict))+'\n'+['model','routines'].map(name=>fs.readFileSync('src/'+name+'.js','utf8')).join('\n');
 vm.runInNewContext(model+'\n'+fs.readFileSync('src/challenge.js','utf8')+`
 const equal=(x,y,n)=>assert.equal(JSON.stringify(x),JSON.stringify(y),n);
 today='2026-12-29';
@@ -152,9 +152,11 @@ bad(s=>s.rules['2026-12-21'][1].items[0].targets=[]);
 bad(s=>s.rules['2026-12-21'][1].items[0].targets=Array(21).fill({qty:4}));
 bad(s=>s.rules['2026-12-21'][1].items[0].targets[0].kg='100');
 bad(s=>s.rules['2026-12-21'][1].items.push({id:'plank',qty:30,kg:5}));
-bad(s=>s.rules['2026-12-21'][1].items.push({id:'plank',qty:30,targets:[{qty:20}]}));
+bad(s=>s.rules['2026-12-21'][1].items.push({id:'plank',qty:30,targets:[{qty:20,kg:5}]}));
 bad(s=>{s.rules['2026-12-21'][1].items.push({id:'plank',qty:30});s.days[today].plank=[{qty:20,kg:1}]});
 const solo={...plan,items:[plan.items[0]]};
 assert.equal(scheduledRounds(solo),4);assert.equal(plannedTotal(solo),4);
 console.log('PASS variable sets, exact volume, mixed lengths, corrected logs, backup validation, equal-day week comparisons and private sharing');
 `,{assert:nodeAssert,console,URL});
+vm.runInNewContext(model+'\n'+fs.readFileSync('test/routines.cjs','utf8'),
+  {assert:nodeAssert,console,URL,TextEncoder,TextDecoder,atob,btoa});

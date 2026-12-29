@@ -212,6 +212,7 @@ function draw(){
   $('add-round').setAttribute('aria-description',desc);
   $('undo').hidden=undoStack.length===0;
   $('start-workout').hidden=selected!==today;
+  $('repeat-day').hidden=selected>=today||!day.sets;
   const toProfile=day.finished;
   iconTo($('start-workout'),toProfile?'star':'play');
   $('start-label').textContent=toProfile?t('rewards'):session && session.day===today?t('resume'):t('workout');
@@ -301,7 +302,7 @@ function mark(kind,step=1,fromGuide=false,actual=null){
     if(undoStack.length>300)undoStack.shift();
   }
   if(Object.keys(next).length)state.days[selected]=next;else delete state.days[selected];
-  if(Object.values(next).some(row=>row.some(v=>typeof v!=='number')))state.format='temp-3';
+  if(state.format==='temp-2'&&Object.values(next).some(row=>row.some(v=>typeof v!=='number')))state.format='temp-3';
   if(!fromGuide && selected===today && session)endSession();
   persist();
   draw();

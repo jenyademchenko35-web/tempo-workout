@@ -69,6 +69,7 @@
           <div class="hero-actions" id="day-actions">
             <button type="button" class="cta" id="add-round">{{icon:check}}<span id="round-text">[[logRound]]</span></button>
             <button type="button" class="guide-launch" id="start-workout" aria-haspopup="dialog">{{icon:play}}<span id="start-label">[[workout]]</span></button>
+            <button type="button" class="guide-launch" id="repeat-day" aria-haspopup="dialog" title="[[repeatWorkout]]" aria-label="[[repeatWorkout]]" hidden>{{icon:restart}}<span>[[repeatShort]]</span></button>
           </div>
           <div class="off-card" id="day-off" hidden>
             <h2>[[off]]</h2>
@@ -96,6 +97,7 @@
 {{workout.html}}
 {{sets.html}}
 {{recap.html}}
+{{kit.html}}
 <div class="snack" id="snack" role="status" hidden></div>
 <div class="visually-hidden" id="status" role="status" aria-live="polite" aria-atomic="true"></div>
 {{templates}}

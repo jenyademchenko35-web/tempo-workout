@@ -84,6 +84,7 @@ function renderSetLog(){
     inputs.append(logInput(item,'qty',t(item.unit==='s'?'seconds':'reps'),qty));
     if(item.unit==='rep')inputs.append(logInput(item,'kg',t('weightKg'),kg));
     row.append(legend,target,inputs);
+    appendSetTools(row,inputs,item,previousSet(day.key,item.id,which-1));
     return row;
   }));
   $('log-help').hidden=!items.some(it=>it.unit==='rep');

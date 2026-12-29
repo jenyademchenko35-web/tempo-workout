@@ -195,7 +195,7 @@ function validatePlan(plan,source){
     used.add(item.id);
     const unit=namesOf(item.id,source).unit;
     if(item.targets!==undefined){
-      check(unit==='rep' && Array.isArray(item.targets) && whole(item.targets.length,MAX_ROUNDS));
+      check(Array.isArray(item.targets) && whole(item.targets.length,MAX_ROUNDS));
       const targets=item.targets.map(target=>{
         check(object(target));return readPlanItem(target,unit);
       });
@@ -214,7 +214,7 @@ function decode(raw){
   const file=JSON.parse(raw);
   check(object(file));
   if (file.format==='temp-1') return classic(raw);
-  check(['temp-2','temp-3'].includes(file.format) && object(file.rules) && object(file.days) && object(file.custom) && object(file.hero));
+  check(['temp-2','temp-3','temp-4'].includes(file.format) && object(file.rules) && object(file.days) && object(file.custom) && object(file.hero));
   check([30,60,90,120].includes(file.rest) && typeof file.sound==='boolean' && tidyText(file.hero.name,24));
   check(file.hero.look==='auto'||looks.some(l=>l.id===file.hero.look));
   const data=makeState();
@@ -227,6 +227,21 @@ function decode(raw){
     data.custom[id]={name:item.name.trim(),art:item.art,unit:item.unit,...readPlanItem(item,item.unit)};
     if(item.kg!==undefined||defaults[item.art]?.strength)data.format='temp-3';
   }
+  let advanced=file.format==='temp-4';
+  if(file.templates!==undefined){
+    check(object(file.templates));
+    data.templates={};
+    for(const [slot,packet] of Object.entries(file.templates)){
+      check(slot==='home'||slot==='gym');
+      const {plan,custom}=unpackRoutine(packet);
+      data.templates[slot]=packRoutine(plan,custom);
+    }
+    advanced=true;
+  }
+  if(file.equipment!==undefined){
+    data.equipment=readEquipment(file.equipment);
+    advanced=true;
+  }
   for(const [key,changes] of Object.entries(file.rules)){
     check(validDay(key) && object(changes));
     data.rules[key]={};
@@ -235,6 +250,7 @@ function decode(raw){
       const clean=validatePlan(plan,data);
       data.rules[key][index]=clean;
       if(clean.items.some(it=>it.targets||it.kg!==undefined||defaults[it.id]?.strength))data.format='temp-3';
+      if(clean.items.some(it=>it.targets&&namesOf(it.id,data).unit==='s'))advanced=true;
     }
   }
   for(const [key,record] of Object.entries(file.days)){
@@ -255,6 +271,7 @@ function decode(raw){
     }
     if(Object.keys(newRecord).length)data.days[key]=newRecord;
   }
+  if(advanced)data.format='temp-4';
   return data;
 }
 // Experience is derived from saved sets. Correcting a mistake never awards duplicate points.

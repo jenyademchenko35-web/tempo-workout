@@ -77,6 +77,7 @@ function reviewDraft(){
   const active=$('schedule-days').querySelector('[aria-pressed=true]');
   if(!error&&active)describeSchedule(active,p,daysFull[draft.day]);
   $('choose-days').disabled=!!error;
+  $('share-plan').disabled=!!error||p.off;
   return !error;
 }
 function renderRoutine(){
@@ -203,8 +204,17 @@ function qtyBounds(){
   $('qty-plus').disabled=$('item-qty').valueAsNumber>=Number($('item-qty').max);
 }
 function showTargetMode(){
-  const rep=editingMove.unit==='rep',individual=rep&&editingMove.individual;
-  $('target-mode').hidden=!rep;
+  const rep=editingMove.unit==='rep',individual=editingMove.individual;
+  $('target-unit').textContent=t(rep?'reps':'seconds');
+  $('target-hint').textContent=t(rep?'separateCount':'timedTargets');
+  $('target-weight').hidden=!rep;
+  $('target-editor').classList.toggle('timed',!rep);
+  for(const [i,row] of $$('#target-list .target-row').entries()){
+    const qty=row.querySelector('.target-qty'),kg=row.querySelector('.target-kg');
+    qty.max=String(qtyMax(editingMove.unit));
+    qty.setAttribute('aria-label',t('setIndex',{n:i+1,total:$('target-list').childElementCount})+', '+t(rep?'reps':'seconds'));
+    kg.hidden=!rep;kg.disabled=!rep;
+  }
   $('target-editor').hidden=!individual;
   $('uniform-qty').hidden=individual;
   $('item-qty').disabled=individual;
@@ -246,12 +256,13 @@ function fillSetTargets(goals){
     return row;
   }));
   $('target-add').disabled=goals.length>=MAX_ROUNDS;
+  showTargetMode();
   message($('move-error'),'');
 }
 function readSetTargets(item){
-  const multi=item.individual&&item.unit==='rep';
+  const multi=item.individual;
   const rows=multi?$$('#target-list .target-row').map(row=>[
-    row.querySelector('.target-qty'),row.querySelector('.target-kg')
+    row.querySelector('.target-qty'),item.unit==='rep'?row.querySelector('.target-kg'):null
   ]):[[$('item-qty'),item.unit==='rep'?$('item-kg'):null]];
   const invalid=(el,error)=>{
     el.setAttribute('aria-invalid','true');message($('move-error'),error);el.focus();
@@ -283,7 +294,7 @@ function bindTargets(){
   $('target-add').addEventListener('click',()=>{
     const rows=rawSetTargets();if(!rows.length||rows.length>=MAX_ROUNDS)return;
     fillSetTargets([...rows,rows.at(-1)]);
-    const field=$$('#target-list .target-kg').at(-1);field.focus();field.scrollIntoView({block:'center'});
+    const field=$$(editingMove.unit==='s'?'#target-list .target-qty':'#target-list .target-kg').at(-1);field.focus();field.scrollIntoView({block:'center'});
   });
 }
 function acceptMove(e){
@@ -301,7 +312,7 @@ function acceptMove(e){
   const id=item.id||nextUid(),goal=goals[0];
   if(!item.native)draft.custom[id]={name,unit:item.unit,art:item.art,...goal};
   const entry={id,...goal};
-  if(item.individual&&item.unit==='rep')entry.targets=goals;
+  if(item.individual)entry.targets=goals;
   if(item.inPlan)draft.plan.items[draft.plan.items.findIndex(it=>it.id===id)]=entry;
   else draft.plan.items.push(entry);
   markDraft();openPlanner();

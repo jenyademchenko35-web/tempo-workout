@@ -43,10 +43,10 @@
       <button type="button" data-target-mode="each" aria-pressed="false">[[eachTarget]]</button>
     </div>
     <div id="target-editor" hidden>
-      <div class="targets-head"><span>№</span><span>[[reps]]</span><span>[[weightKg]]</span></div>
+      <div class="targets-head"><span>№</span><span id="target-unit">[[reps]]</span><span id="target-weight">[[weightKg]]</span></div>
       <div id="target-list"></div>
       <button type="button" class="add-item" id="target-add">{{icon:plus}}[[addSet]]</button>
-      <p class="compat-note">[[separateCount]]</p>
+      <p class="compat-note" id="target-hint">[[separateCount]]</p>
     </div>
     <div class="plan-field" id="uniform-qty">
       <label for="item-qty" id="qty-label">[[eachSet]]</label>

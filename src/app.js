@@ -93,7 +93,7 @@ $('undo').addEventListener('click',()=>mark('undo',-1));
 $('off-to-plan').addEventListener('click',()=>changeView('plan',{weekday:weekIndex(today)}));
 bindAppearance();bindLanguages();bindWorkout();bindPlanner();bindProgress();bindProfile();bindSettings();bindSetLog();bindRecap();
 restoreTime();draw();tick();nextMidnight();
-bindChallenge();
+bindChallenge();bindKit();
 addEventListener('storage',e=>{if(e.key===storeKey||e.key===null)sync();});
 addEventListener('pageshow',sync);
 addEventListener('focus',sync);

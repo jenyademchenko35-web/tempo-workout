@@ -1,0 +1,87 @@
+<dialog id="presets" aria-labelledby="presets-title">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="presets-title">[[myRoutines]]</h2>
+      <button class="close" data-close aria-label="[[close]]">{{icon:close}}</button>
+    </div>
+    <p class="kit-note" id="presets-about"></p>
+    <div id="routine-slots"></div>
+    <button id="open-paste" class="wide-btn dark" aria-haspopup="dialog">{{icon:import}}[[importRoutine]]</button>
+    <p class="kit-note" role="status" id="slot-feedback" hidden></p>
+  </div>
+</dialog>
+<dialog id="routine-paste" aria-labelledby="paste-title">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="paste-title">[[importRoutine]]</h2>
+      <button class="close" data-close aria-label="[[close]]">{{icon:close}}</button>
+    </div>
+    <label class="kit-note" for="paste-text">[[pasteInstructions]]</label>
+    <textarea id="paste-text" rows="6" maxlength="16000" autocomplete="off" spellcheck="false" aria-describedby="paste-error"></textarea>
+    <label class="art-picker" for="paste-order">[[pairOrder]]
+      <select id="paste-order">
+        <option value="kg">[[kgFirst]]</option>
+        <option value="rep">[[repsFirst]]</option>
+        <option value="count">[[countFirst]]</option>
+      </select>
+      {{icon:caret}}
+    </label>
+    <button class="tiny-link" id="fill-example">{{icon:plus}}[[tryExample]]</button>
+    <div class="error" id="paste-error" role="alert" hidden></div>
+    <button class="wide-btn dark" id="check-paste">[[previewRoutine]]{{icon:arrow}}</button>
+  </div>
+</dialog>
+<dialog id="routine-preview" aria-labelledby="preview-title">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="preview-title"></h2>
+      <button class="close" data-close aria-label="[[close]]">{{icon:close}}</button>
+    </div>
+    <p class="kit-note" id="preview-about"></p>
+    <div id="preview-details"></div>
+    <div id="preview-list"></div>
+    <div id="export-routine" hidden>
+      <input id="routine-link" type="text" aria-label="[[planLink]]" readonly spellcheck="false">
+      <div class="kit-actions">
+        <button id="copy-routine" class="wide-btn dark">{{icon:link}}[[copyPlanLink]]</button>
+        <button id="send-routine" class="wide-btn secondary" hidden>{{icon:export}}[[sendRoutine]]</button>
+      </div>
+      <p class="kit-note" role="status" id="link-feedback" hidden></p>
+    </div>
+    <div id="use-routine">
+      <p class="kit-note" id="preview-warning" hidden>[[replaceDraft]]</p>
+      <button id="apply-routine" class="wide-btn dark"><span></span>{{icon:arrow}}</button>
+    </div>
+    <div class="error" role="alert" id="preview-error" hidden></div>
+  </div>
+</dialog>
+<dialog id="plate-calc" aria-labelledby="plates-title">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="plates-title">[[platesTitle]]</h2>
+      <button class="close" data-close aria-label="[[close]]">{{icon:close}}</button>
+    </div>
+    <div class="set-inputs">
+      <label class="set-input"><span>[[plateTotal]]</span><input id="plate-total" type="text" inputmode="decimal" autocomplete="off" aria-describedby="plate-error"></label>
+      <label class="set-input"><span>[[barWeight]]</span><input id="plate-bar" type="text" inputmode="decimal" autocomplete="off" aria-describedby="plate-error"></label>
+    </div>
+    <div class="error" role="alert" id="plate-error" hidden></div>
+    <div id="plate-result" aria-live="polite">
+      <div class="plate-head"><span id="plate-status"></span><strong id="plate-weight"></strong></div>
+      <div id="loaded-bar" aria-hidden="true"></div>
+      <div class="plate-side"><span>[[perSide]]</span><b id="plate-each"></b></div>
+      <div id="plate-recipe"></div>
+    </div>
+    <details id="inventory">
+      <summary>[[plateInventory]]{{icon:caret}}</summary>
+      <p class="kit-note">[[pairsHint]]</p>
+      <div id="inventory-rows"></div>
+      <div class="kit-actions">
+        <button class="tiny-link" id="add-pair">{{icon:plus}}[[newPlate]]</button>
+        <button class="tiny-link" id="keep-pairs">{{icon:check}}[[keepPairs]]</button>
+      </div>
+      <p class="kit-note" id="pairs-feedback" role="status" hidden></p>
+    </details>
+    <button class="wide-btn dark" id="use-mass" hidden></button>
+  </div>
+</dialog>
