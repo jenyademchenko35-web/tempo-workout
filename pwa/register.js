@@ -1,5 +1,7 @@
-if ('serviceWorker' in navigator && ['https:','http:'].includes(location.protocol)) {
+if ('serviceWorker' in navigator && appRoot) {
   window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
+    navigator.serviceWorker.register(new URL('sw.js',appRoot),{
+      scope:appRoot.href, updateViaCache:'none'
+    }).catch(()=>{});
   },{once:true});
 }

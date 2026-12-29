@@ -36,9 +36,8 @@ function animate(el,name='pulse'){
 }
 function storageIssue(readError=false){
   storageBlocked=true;
-  message($('storage-warning'),readError
-    ? 'Не удалось прочитать файл с историей. Прежние записи не изменены. Новые можно сохранить как копию в настройках.'
-    : 'Не удалось сохранить изменения. Перед закрытием сохрани копию в настройках.');
+  $('storage-warning').dataset.reason=readError?'read':'write';
+  message($('storage-warning'),t(readError?'readError':'saveError'));
 }
 function readStorage(){
   if(storageBlocked)return false;
@@ -64,7 +63,7 @@ function persist(){
 }
 if(macSave){
   document.documentElement.classList.add('mac');
-  $('location-note').textContent='История и герой хранятся на этом Mac. Сохрани копию, чтобы перенести их на другое устройство или в браузер.';
+  $('location-note').textContent=t('macNote');
   if(window.tempoReadError)storageIssue(true);
   addEventListener('tempo-save-error',()=>storageIssue());
 }
@@ -79,9 +78,9 @@ if(!macSave && !lastStored && !storageBlocked){
 function simpleDayButton(key,inWeek=false){
   const day=make('button'), result=stats(key);
   const title=displayDay(key);
-  const progress=result.off?', выходной':result.finished?', цель достигнута':result.percent?', выполнено '+result.percent+'%':'';
+  const progress=result.off?', '+t('off'):result.finished?', '+t('complete'):result.percent?', '+t('dayPercent',{n:result.percent}):'';
   day.type='button';day.dataset.day=key;
-  day.setAttribute('aria-label',(inWeek?shortWeek[weekIndex(key)]+' '+dateOnly(key,false,true):title)+progress);
+  day.setAttribute(inWeek?'aria-description':'aria-label',title+progress);
   day.title=title+progress;
   if(key===today)day.setAttribute('aria-current','date');
   if(key>today||key<firstDay)day.disabled=true;
@@ -109,7 +108,7 @@ function segments(el,fractions,now,max,label){
   el.setAttribute('aria-valuetext',label);
 }
 function drawHeading(){
-  $('day-heading').textContent=selected===today?'Сегодня':selected===shift(today,-1)?'Вчера':'Тренировка';
+  $('day-heading').textContent=selected===today?t('today'):selected===shift(today,-1)?t('yesterday'):t('workout');
   $('go-today').hidden=selected===today;
   document.querySelector('.date-block').classList.toggle('past',selected!==today);
   $('full-date').dateTime=selected;
@@ -141,14 +140,14 @@ function drawCards(day){
   $('exercises').classList.toggle('solo',day.items.length===1);
   for(const item of day.items){
     const {id,n,qty,unit,amount,limit,row}=item;
-    const complete=n>=day.n,mixed=row.some(value=>value!==qty),qtyText=unit==='s'?qty+' с':qty;
+    const complete=n>=day.n,mixed=row.some(value=>value!==qty),qtyText=unit==='s'?qty+' '+t('sec'):qty;
     $(id+'-caption').textContent=mixed
-      ? complete?setsLabel(n)+' · готово':'Ещё '+setsLabel(day.n-n)+' по '+qtyText
-      : setsLabel(day.n)+' по '+qtyText;
+      ? complete?setsLabel(n)+' · '+t('done'):t('setsLeft',{sets:setsLabel(day.n-n),qty:qtyText})
+      : t('setsOf',{sets:setsLabel(day.n),qty:qtyText});
     const displayed=val=>unit==='s' && limit>=600 ? timeText(val):String(val);
     const v=displayed(amount),goal=displayed(limit);
     $(id+'-count').textContent=v;
-    $(id+'-limit').textContent=goal+(unit==='s' && limit<600?' с':'');
+    $(id+'-limit').textContent=goal+(unit==='s' && limit<600?' '+t('sec'):'');
     const length=v.length+goal.length+(unit==='s'&&limit<600?1:0);
     const totals=$(id+'-count').parentElement;
     totals.classList.toggle('long',length>6);
@@ -158,17 +157,17 @@ function drawCards(day){
     $(id+'-card').classList.toggle('timed-card',unit==='s');
     const minus=$(id+'-minus'),plus=$(id+'-plus');
     minus.disabled=n===0;
-    labelButton(minus,item.name+', убрать подход'+(n?' ('+qtyLabel(row[n-1],unit)+')':''));
+    labelButton(minus,item.name+', '+t('removeSet')+(n?' ('+qtyLabel(row[n-1],unit)+')':''));
     plus.disabled=complete;
     iconTo(plus,complete?'check':'plus');
     plus.querySelector('span').textContent=complete?'':unit==='s'&&qty>=600?timeText(qty):qtyText;
-    labelButton(plus,item.name+', '+(complete?'цель достигнута':'добавить подход, '+qtyLabel(qty,unit,true)));
-    const label='Подходов '+n+' из '+day.n+', '+qtyLabel(amount,unit)+' из '+qtyLabel(limit,unit);
+    labelButton(plus,item.name+', '+(complete?t('complete'):t('addSet')+', '+qtyLabel(qty,unit,true)));
+    const label=t('setIndex',{n,total:day.n})+', '+fractionText(qtyLabel(amount,unit),qtyLabel(limit,unit));
     segments($(id+'-segments'),Array.from({length:day.n},(_,i)=>i<n?1:0),amount,limit,label);
   }
 }
 function scoreText(day){
-  return day.off?'День отдыха':('Кругов '+day.done+' из '+day.n+'. '+day.items.map(it=>it.name+' '+qtyLabel(it.amount,it.unit)+' из '+qtyLabel(it.limit,it.unit)).join('. ')+'.');
+  return day.off?t('restDay'):(t('roundIndex',{n:day.done,total:day.n})+'. '+day.items.map(it=>it.name+' '+fractionText(qtyLabel(it.amount,it.unit),qtyLabel(it.limit,it.unit))).join('. ')+'.');
 }
 function draw(){
   drawHeading();
@@ -176,7 +175,7 @@ function draw(){
   const hero=$('hero');
   hero.classList.toggle('complete',day.finished);
   hero.classList.toggle('off',day.off);
-  $('goal-name').textContent=day.off?'Сегодня по плану':day.finished?'Отличная работа!':'Прогресс дня';
+  $('goal-name').textContent=day.off?t('offTitle'):day.finished?t('great'):t('dayProgress');
   iconTo(document.querySelector('.goal-name'),day.off?'rest':day.finished?'star':'target');
   $('day-off').hidden=!day.off;
   $('off-to-plan').hidden=selected!==today;
@@ -188,16 +187,16 @@ function draw(){
   $('percentage').textContent=day.percent+'%';
   segments($('all-segments'),Array.from({length:day.n},(_,i)=>day.counts.filter(n=>n>i).length/day.counts.length),day.percent,100,day.percent+'%. '+scoreText(day));
   $('add-round').disabled=day.finished||day.off;
-  $('round-text').textContent=day.finished?'План выполнен':uneven?'Завершить круг':'Отметить круг';
-  const desc=day.finished?'Все круги выполнены':day.pending.map(it=>it.name+' · '+qtyLabel(it.qty,it.unit,true)).join(', ');
+  $('round-text').textContent=day.finished?t('planDone'):uneven?t('finishRound'):t('logRound');
+  const desc=day.finished?t('allDone'):day.pending.map(it=>it.name+' · '+qtyLabel(it.qty,it.unit,true)).join(', ');
   $('add-round').title=desc;
   $('add-round').setAttribute('aria-description',desc);
   $('undo').hidden=undoStack.length===0;
   $('start-workout').hidden=selected!==today;
   const toProfile=day.finished;
   iconTo($('start-workout'),toProfile?'star':'play');
-  $('start-label').textContent=toProfile?'Награды':session && session.day===today?'Продолжить':'Тренировка';
-  $('start-workout').title=toProfile?'Герой и достижения':'Тренировка по шагам с таймером отдыха';
+  $('start-label').textContent=toProfile?t('rewards'):session && session.day===today?t('resume'):t('workout');
+  $('start-workout').title=toProfile?t('heroAwards'):t('guided');
   $('start-workout').setAttribute('aria-haspopup',String(!toProfile));
   drawRunner($('day-hero'),milestones().look);
   drawCards(day);
@@ -218,7 +217,7 @@ function changeView(view,settings={}){
     if(chosen)btn.setAttribute('aria-current','page');
     else btn.removeAttribute('aria-current');
   }
-  document.title='Темп — '+$('nav-'+view).textContent.trim();
+  document.title=view==='day'?t('seoTitle'):t('brand')+' — '+$('nav-'+view).textContent.trim();
   if(view==='day')showDay(settings.key||today,false);
   if(view==='progress')drawProgress();
   if(view==='plan')openPlanner(settings.weekday);
@@ -275,12 +274,12 @@ function mark(kind,step=1,fromGuide=false){
     if(fresh.length || old.level<now.level){
       $('nav-hero').querySelector('.new-badge').hidden=false;
       if(!fromGuide){
-        if(now.level>old.level)notify('Новый уровень '+now.level+' · '+number(now.xp)+' XP');
-        else notify('Достижение «'+fresh[0].name+'»'+(fresh.length>1?' и ещё '+(fresh.length-1):''));
+        if(now.level>old.level)notify(t('newLevel',{n:now.level})+' · '+number(now.xp)+' XP');
+        else notify(t('unlocked',{name:fresh[0].name})+(fresh.length>1?' '+t('moreAwards',{n:fresh.length-1}):''));
       }
     }
   }
   after.items.forEach((it,i)=>{if(it.amount!==before.items[i].amount)animate($(it.id+'-count'),'bump');});
-  $('status').textContent=(kind==='undo'?'Отменено. ':after.finished?'План выполнен! ':'')+scoreText(after);
+  $('status').textContent=(kind==='undo'?t('undone')+'. ':after.finished?t('planComplete')+' ':'')+scoreText(after);
   return {before,after,old,now,fresh};
 }

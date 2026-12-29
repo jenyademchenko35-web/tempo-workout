@@ -1,46 +1,52 @@
-# Темп
+# Tempo · Workout tracker
 
-[Открыть трекер](https://jenyademchenko35-web.github.io/tempo-workout/)
+[**Open Tempo**](https://jenyademchenko35-web.github.io/tempo-workout/) · [По-русски](README.ru.md) · [Download for offline use](https://github.com/jenyademchenko35-web/tempo-workout/releases/latest)
 
-«Темп» помогает вести домашние тренировки с телефона или компьютера. Начальный план — пять кругов по 20 отжиманий и 10 повторений на пресс. В разделе **План** можно составить свою неделю.
+[![Tempo — Train at your own pace](pwa/cards/en.png)](https://jenyademchenko35-web.github.io/tempo-workout/en/)
 
-![Главный экран «Темпа»](images/tempo.png)
+Tempo is a free workout tracker for the browser. Log a whole round in one tap or follow a guided workout with a rest timer. Your plan, records and hero stay on your device.
 
-## Тренировка
+[English](https://jenyademchenko35-web.github.io/tempo-workout/en/) · [Русский](https://jenyademchenko35-web.github.io/tempo-workout/ru/) · [Українська](https://jenyademchenko35-web.github.io/tempo-workout/uk/) · [Deutsch](https://jenyademchenko35-web.github.io/tempo-workout/de/) · [Français](https://jenyademchenko35-web.github.io/tempo-workout/fr/) · [Español](https://jenyademchenko35-web.github.io/tempo-workout/es/) · [Português](https://jenyademchenko35-web.github.io/tempo-workout/pt/) · [Polski](https://jenyademchenko35-web.github.io/tempo-workout/pl/)
 
-- **Сегодня.** Отмечай весь круг или отдельные подходы. Если часть круга уже записана, кнопка «Завершить круг» добавит только недостающие упражнения.
-- **Тренировка.** Проходи план по шагам и ставь паузы между упражнениями. Таймер отсчитывает время, а подход засчитывается после подтверждения.
-- **План.** Выбери день, число кругов и длину отдыха. Добавляй упражнения на повторения или время, меняй их порядок. Один план можно применить к нескольким дням.
-- **Прогресс.** Сравнивай результаты по неделям, месяцам и годам. Нажми на дату рекорда, чтобы открыть соответствующий день.
-- **Герой.** Каждый подход приносит 10 XP, выполненный план дня даёт ещё 25 XP. У героя семь обликов и девять достижений. Запланированный выходной сохраняет серию.
+## Your first workout
 
-## Установка и данные
+1. Open **Today**. The starter routine has five rounds of 20 push-ups and 10 crunches. Change the exercises, round count, pauses and rest days in **Plan**.
+2. Tap **Workout** to go step by step, or **Log round** to record both exercises. If you have already logged the push-ups, **Finish round** adds just the crunches.
+3. Check **Progress** for weekly, monthly and yearly totals. Select an exercise to chart it, or tap a personal record to see that day.
+4. Visit **Hero** to pick a look and check your achievements. Each set earns 10 XP, plus 25 XP for finishing a daily plan. Planned rest days preserve your streak.
 
-Открой сайт и добавь его на главный экран через меню браузера. После первой полной загрузки приложение может работать без сети. Обновления доступны при следующем подключении.
+[![Today view with round counter, push-ups and crunches](images/tempo.png)](https://jenyademchenko35-web.github.io/tempo-workout/en/)
 
-Данные привязаны к текущему браузеру и устройству. Сайт не отправляет отметки и планы на сервер. Перед очисткой данных браузера или сменой устройства открой **Настройки → Сохранить копию**. На другом устройстве выбери **Настройки → Загрузить**. Загрузка после подтверждения заменяет текущие записи. Поддерживаются файлы из обеих версий «Темпа».
+## Offline use and privacy
 
-## Локальный запуск
+Open the website once while connected. After the cache loads, the tracker works offline. You can also add it to your device’s home screen or download the standalone HTML from [Releases](https://github.com/jenyademchenko35-web/tempo-workout/releases).
 
-Готовая версия для GitHub Pages находится в `docs/`. Запустить её локально можно с помощью Python 3.
+No account is needed. Tempo does not send workout records to a server. The website, the standalone file and different browsers have separate local storage. Before switching devices or clearing browser data, use **Settings → Save backup**. Choose **Import** on the new device. Confirming an import replaces the current data. Keep your backup private.
+
+The globe button switches languages without resetting a workout. **Settings → Copy app link** shares a localized URL without your history.
+
+## Run locally
+
+Serve the ready-to-use site with Python 3 and visit [localhost](http://127.0.0.1:8080/).
 
 ```sh
 python3 -m http.server 8080 --bind 127.0.0.1 --directory docs
 ```
 
-Перейди на [локальный сайт](http://127.0.0.1:8080/).
-
-## Разработка
-
-Шаблоны, стили, логика и векторные иллюстрации находятся в `src/`. Каталог `pwa/` содержит манифест, значки и код для работы без сети. Сборка использует стандартную библиотеку Python 3.
+## Build and test
 
 ```sh
 python3 build.py --standalone
 node test/model.cjs
+python3 test/locales.py
 ```
 
-Команда сборки обновляет `docs/`. С флагом `--standalone` она также создаёт автономный файл `tracker.html`. Тест модели использует встроенные модули Node.js.
+The build uses the Python standard library. The model tests use Node.js built-in modules. The generated web app is in `docs/`. The standalone build is `tracker.html`.
 
-Для публикации на GitHub Pages выбери ветку `main` и папку `/docs`.
+- `src/` contains the UI, data model, chart and timer logic, and original SVG illustrations.
+- `src/locales/` contains eight UTF-8 message catalogs. The build checks for missing keys and mismatched parameters.
+- `pwa/` contains the service worker, manifest, icons and localized link previews.
 
-Шрифт [Onest](https://github.com/googlefonts/onest) распространяется по [SIL Open Font License 1.1](fonts/OFL.txt).
+GitHub Pages serves `main` from `/docs`. If you deploy your own copy, update the public URL in `build.py` and `src/language.js`, then rebuild.
+
+[Onest](https://github.com/googlefonts/onest) is distributed under the [SIL Open Font License 1.1](fonts/OFL.txt).

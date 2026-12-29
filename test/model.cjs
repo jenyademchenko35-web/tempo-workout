@@ -1,7 +1,11 @@
 const vm=require('node:vm');
 const fs=require('node:fs');
 const nodeAssert=require('node:assert/strict');
-const model=fs.readFileSync('src/model.js','utf8');
+const dict=Object.fromEntries(fs.readdirSync('src/locales').map(file=>{
+  const entries=fs.readFileSync('src/locales/'+file,'utf8').trim().split('\n').map(line=>line.split('='));
+  return [file.slice(0,-5),Object.fromEntries(entries)];
+}));
+const model=fs.readFileSync('src/i18n.js','utf8').replace('__TEMPO_TRANSLATIONS__',JSON.stringify(dict))+'\n'+fs.readFileSync('src/model.js','utf8');
 vm.runInNewContext(model+`
 const equal=(x,y,n)=>assert.equal(JSON.stringify(x),JSON.stringify(y),n);
 today='2026-12-29';

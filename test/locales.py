@@ -1,0 +1,51 @@
+"""Check readable language routes, labels, structured data and cached resources."""
+from pathlib import Path
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import build
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.tags={}
+    def handle_starttag(self,tag,attrs):
+        self.tags.setdefault(tag,[]).append(dict(attrs))
+
+catalogs=build.read_strings()
+langs=set(catalogs)
+assert len(langs)==8
+root=build.TARGET
+urls=set()
+for entry in ['',*catalogs]:
+    code=entry or 'ru'
+    folder=root/entry
+    raw=(folder/'index.html').read_text(encoding='utf8')
+    page=Page()
+    page.feed(raw)
+    assert page.tags['html'][0]['lang']==code
+    assert not re.search(r'\[\[\w+\]\]|{{[\w.:-]+}}', raw)
+    links=page.tags['link']
+    alternates={item['hreflang']:item['href'] for item in links if item['rel']=='alternate'}
+    assert set(alternates)==langs|{'x-default'}
+    canonical=next(item['href'] for item in links if item['rel']=='canonical')
+    assert canonical==alternates[entry or 'x-default']
+    urls.add(canonical)
+    graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',raw).group(1))
+    assert graph['inLanguage']==code and graph['url']==canonical
+    assert (root/'cards'/(code+'.png')).stat().st_size>10000
+    manifest=json.loads((folder/'manifest.webmanifest').read_text(encoding='utf8'))
+    assert manifest['lang']==code and (folder/manifest['scope']).resolve()==root.resolve()
+    for icon in manifest['icons']: assert (folder/icon['src']).is_file()
+    assert all((folder/s['src'].split('?')[0]).is_file() for s in page.tags['script'] if 'src' in s)
+    assert not any('http' in s['src'] for s in page.tags['script'] if 'src' in s)
+    assert catalogs[code]['logRound'] in raw
+xml=ET.parse(root/'sitemap.xml')
+assert {item.text for item in xml.findall('.//{*}loc')}==urls
+files=json.loads(re.search(r'const resourceNames=(\[.*?\]);',(root/'sw.js').read_text()).group(1))
+assert all((root/name.split('?')[0]).is_file() for name in files)
+assert all(f'{code}/index.html' in files for code in langs)
+print('Verified',len(langs),'locales,',len(urls),'public URLs, and',len(files),'offline files.')

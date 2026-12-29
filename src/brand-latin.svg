@@ -1,0 +1,10 @@
+<svg class="brand latin-logo" role="img" aria-label="[[brand]]" width="176" height="40" viewBox="0 0 176 40" xmlns="http://www.w3.org/2000/svg" fill="#171916">
+<rect width="40" height="40" rx="13"/>
+<path d="M7 10h7.4l6 10-10 10H3.5l9.8-10 0 0Zm11.6 0H26l6 10-10 10h-7.5l10-10Z" fill="#c1fa58" transform="translate(2 0)"/>
+<g transform="translate(52 8) skewX(-11)">
+<path d="M0 0h22v6.1h-7.4V24H7.4V6.1H0Z"/>
+<path d="M24 0h19v5.6H31v3.6h10.7v5.3H31v3.8h12V24H24Z"/>
+<path d="M45.5 0H55l4.7 13h.12l4.8-13H74v24h-6.7V10.1L62.2 24h-5.3l-5-13.9V24h-6.4Z"/>
+<path fill-rule="evenodd" d="M77 0h12.1q9.3 0 9.3 8.3 0 8.4-9.6 8.4h-4.7V24H77Zm7.1 5.7v5.4h4.1q3 0 3-2.7t-3-2.7Z"/>
+<path fill-rule="evenodd" d="M111.9-.5q12.2 0 12.2 12.5t-12.2 12.5T99.7 12 111.9-.5Zm0 6.2q-4.9 0-4.9 6.3t4.9 6.3 4.9-6.3-4.9-6.3Z"/>
+</g></svg>

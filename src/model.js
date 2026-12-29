@@ -26,51 +26,49 @@ const addMonth = (key,step)=>{
 };
 const lastOf = key=>shift(addMonth(key,1),-1);
 const cap = str=>str[0].toUpperCase()+str.slice(1);
-const weekdays=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
-const shortWeek = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
-const months=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
-const genMonths=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-const tinyMonths=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
-const dateOnly=(key,short=false,includeYear=false)=>Number(key.slice(-2))+' '+(short?tinyMonths:genMonths)[Number(key.slice(5,7))-1]+(includeYear?' '+key.slice(0,4):'');
-const displayDay=(key,withYear=true)=>weekdays[weekIndex(key)]+', '+dateOnly(key,false,withYear);
+const dateOnly=(key,short=false,includeYear=false)=>{
+  const fmt=calendarFormats[(short?2:0)+(includeYear?1:0)];
+  return fmt.format(asDate(key)).replace(/\s+[гр]\.$/u,'').replace(/\.$/,'');
+};
+const displayDay=(key,withYear=true)=>daysFull[weekIndex(key)]+', '+dateOnly(key,false,withYear);
 const displayMonth=key=>months[Number(key.slice(5,7))-1]+' '+key.slice(0,4);
-const plural=(n,one,few,many)=>n%100>=11 && n%100<=14?many:n%10===1?one:n%10>=2 && n%10<=4?few:many;
-const number=n=>n.toLocaleString('ru-RU');
-const setsLabel=n=>number(n)+' '+plural(n,'подход','подхода','подходов');
-const roundWord=n=>plural(n,'круг','круга','кругов');
+const number=n=>countFormatter.format(n);
+const setsLabel=n=>number(n)+' '+noun('setsN',n);
+const roundWord=n=>noun('roundsN',n);
 const roundsLabel=n=>number(n)+' '+roundWord(n);
-const daysLabel=n=>number(n)+' '+plural(n,'день','дня','дней');
-const movesLabel=n=>number(n)+' '+plural(n,'упражнение','упражнения','упражнений');
+const daysLabel=n=>number(n)+' '+noun('daysN',n);
+const movesLabel=n=>number(n)+' '+noun('movesN',n);
 const timeText=s=>two(Math.floor(s/60))+':'+two(s%60);
-const durationText=s=>s<60 ? s+' с' : (s>=3600?Math.floor(s/3600)+' ч ':'')+
- (Math.floor(s%3600/60)?Math.floor(s%3600/60)+' мин ':'')+(s%60?s%60+' с':'');
-const qtyLabel=(n,unit,verbose=false)=>unit==='s'?durationText(n).trim():number(n)+(verbose?' '+plural(n,'раз','раза','раз'):'');
+const durationText=s=>[
+  [Math.floor(s/3600),t('hour')],[Math.floor(s%3600/60),t('min')],[s%60,t('sec')]
+].filter(pair=>pair[0]).map(([v,u])=>v+' '+u).join(' ')||'0 '+t('sec');
+const qtyLabel=(n,unit,verbose=false)=>unit==='s'?durationText(n):number(n)+(verbose?' '+noun('repsN',n):'');
 const sum = row=>row.reduce((a,b)=>a+b,0);
 const firstDay='1900-01-01';
 const MAX_ITEMS=12, MAX_ROUNDS=20;
 const defaults={
-  push:{name:'Отжимания',art:'push',unit:'rep',qty:20},
-  abs:{name:'Пресс',art:'abs',unit:'rep',qty:10},
-  squat:{name:'Приседания',art:'squat',unit:'rep',qty:15},
-  plank:{name:'Планка',art:'plank',unit:'s',qty:30},
-  lunge:{name:'Выпады',art:'lunge',unit:'rep',qty:12},
-  pull:{name:'Подтягивания',art:'pull',unit:'rep',qty:5},
-  jack:{name:'Прыжки',art:'jack',unit:'s',qty:30},
-  bridge:{name:'Ягодичный мост',art:'bridge',unit:'rep',qty:15}
+  push:{get name(){return t('push')},art:'push',unit:'rep',qty:20},
+  abs:{get name(){return t('abs')},art:'abs',unit:'rep',qty:10},
+  squat:{get name(){return t('squat')},art:'squat',unit:'rep',qty:15},
+  plank:{get name(){return t('plank')},art:'plank',unit:'s',qty:30},
+  lunge:{get name(){return t('lunge')},art:'lunge',unit:'rep',qty:12},
+  pull:{get name(){return t('pull')},art:'pull',unit:'rep',qty:5},
+  jack:{get name(){return t('jack')},art:'jack',unit:'s',qty:30},
+  bridge:{get name(){return t('bridge')},art:'bridge',unit:'rep',qty:15}
 };
 const arts=[...Object.keys(defaults),'dumbbell','stopwatch'];
 const looks=[
-  {id:'base',title:'Классика',level:1,color:'#c1fa58',trim:'#fdfefa'},
-  {id:'sky',title:'Волна',level:1,color:'#72deff',trim:'#fcffff'},
-  {id:'speed',title:'Турбо',level:2,color:'#ffae59',trim:'#fffaf3'},
-  {id:'phones',title:'Ритм',level:3,color:'#c5a6ff',trim:'#ffffff'},
-  {id:'cap',title:'Капитан',level:5,color:'#96efcc',trim:'#fffefa'},
-  {id:'crown',title:'Чемпион',level:8,color:'#ffde54',trim:'#fff9da'},
-  {id:'cosmos',title:'Космос',level:12,color:'#ffa3da',trim:'#fffefa'}
+  {id:'base',get title(){return t('look_base')},level:1,color:'#c1fa58',trim:'#fdfefa'},
+  {id:'sky',get title(){return t('look_sky')},level:1,color:'#72deff',trim:'#fcffff'},
+  {id:'speed',get title(){return t('look_speed')},level:2,color:'#ffae59',trim:'#fffaf3'},
+  {id:'phones',get title(){return t('look_phones')},level:3,color:'#c5a6ff',trim:'#ffffff'},
+  {id:'cap',get title(){return t('look_cap')},level:5,color:'#96efcc',trim:'#fffefa'},
+  {id:'crown',get title(){return t('look_crown')},level:8,color:'#ffde54',trim:'#fff9da'},
+  {id:'cosmos',get title(){return t('look_cosmos')},level:12,color:'#ffa3da',trim:'#fffefa'}
 ];
 const stock=(n=5,p=20,a=10,rest=60)=>({rounds:n,rest,off:false,items:[{id:'push',qty:p},{id:'abs',qty:a}]});
 const standard=stock();
-const makeState=()=>({format:'temp-2',rules:{},days:{},custom:{},hero:{name:'Темп',look:'auto'},rest:60,sound:true});
+const makeState=()=>({format:'temp-2',rules:{},days:{},custom:{},hero:{name:'Темп',look:'auto',named:false},rest:60,sound:true});
 let state=makeState();
 let today=newDay(), selected=today, currentView='day', activeMonth=firstOf(today);
 let undoStack=[];
@@ -116,7 +114,7 @@ const object=v=>!!v && typeof v==='object' && !Array.isArray(v);
 const tidyText=(s,max)=>typeof s==='string' && s.trim().length>0 && s.length<=max && !/[\x00-\x1f\x7f]/.test(s);
 const validArt=art=>arts.includes(art);
 const validCustomId=id=>/^u[a-z0-9]{6,30}$/.test(id);
-function check(ok){if(!ok) throw Error('Некорректная копия');}
+function check(ok){if(!ok) throw Error('Invalid backup');}
 function classic(raw){
   const legacy=JSON.parse(raw);
   check(legacy.format==='temp-1' && object(legacy.plans) && object(legacy.days) && [30,60,90,120].includes(legacy.rest));
@@ -155,7 +153,7 @@ function decode(raw){
   check([30,60,90,120].includes(file.rest) && typeof file.sound==='boolean' && tidyText(file.hero.name,24));
   check(file.hero.look==='auto'||looks.some(l=>l.id===file.hero.look));
   const data=makeState();
-  data.hero={name:file.hero.name.trim(),look:file.hero.look};data.sound=file.sound;data.rest=file.rest;
+  data.hero={name:file.hero.name.trim(),look:file.hero.look,named:file.hero.named===true||file.hero.name!=='Темп'};data.sound=file.sound;data.rest=file.rest;
   for(const [id,item] of Object.entries(file.custom)){
     check(validCustomId(id) && object(item) && tidyText(item.name,36) && validArt(item.art) &&
       ['rep','s'].includes(item.unit) && whole(item.qty,qtyMax(item.unit)));
@@ -191,15 +189,15 @@ function levelFor(xp){
   return level;
 }
 const awardCatalog=[
-  {id:'go',name:'Старт',desc:'Отметь первый подход',goal:1,key:'sets',icon:'bolt'},
-  {id:'done',name:'Первый финиш',desc:'Выполни план дня целиком',goal:1,key:'fullDays',icon:'flag'},
-  {id:'five',name:'Дай пять',desc:'Заверши 5 кругов за всё время',goal:5,key:'rounds',icon:'hand'},
-  {id:'mix',name:'Универсал',desc:'Попробуй 3 разных упражнения',goal:3,key:'variety',icon:'mix'},
-  {id:'chain',name:'В ритме',desc:'Выполни план 3 тренировочных дня подряд',goal:3,key:'bestStreak',icon:'fire'},
-  {id:'hundred',name:'Сотня',desc:'Сделай 100 повторений за всё время',goal:100,key:'reps',icon:'hundred'},
-  {id:'week',name:'Великолепная семёрка',desc:'Заверши 7 тренировочных дней',goal:7,key:'fullDays',icon:'medal'},
-  {id:'orbit',name:'На орбите',desc:'Заверши 50 кругов за всё время',goal:50,key:'rounds',icon:'planet'},
-  {id:'champ',name:'Чемпион',desc:'Выполни план 30 дней за всё время',goal:30,key:'fullDays',icon:'cup'}
+  {id:'go',get name(){return t('award_go')},get desc(){return t('goal_go')},goal:1,key:'sets',icon:'bolt'},
+  {id:'done',get name(){return t('award_done')},get desc(){return t('goal_done')},goal:1,key:'fullDays',icon:'flag'},
+  {id:'five',get name(){return t('award_five')},get desc(){return t('goal_five')},goal:5,key:'rounds',icon:'hand'},
+  {id:'mix',get name(){return t('award_mix')},get desc(){return t('goal_mix')},goal:3,key:'variety',icon:'mix'},
+  {id:'chain',get name(){return t('award_chain')},get desc(){return t('goal_chain')},goal:3,key:'bestStreak',icon:'fire'},
+  {id:'hundred',get name(){return t('award_hundred')},get desc(){return t('goal_hundred')},goal:100,key:'reps',icon:'hundred'},
+  {id:'week',get name(){return t('award_week')},get desc(){return t('goal_week')},goal:7,key:'fullDays',icon:'medal'},
+  {id:'orbit',get name(){return t('award_orbit')},get desc(){return t('goal_orbit')},goal:50,key:'rounds',icon:'planet'},
+  {id:'champ',get name(){return t('award_champ')},get desc(){return t('goal_champ')},goal:30,key:'fullDays',icon:'cup'}
 ];
 function hasTraining(from,before){
   if(!from||from>=before) return false;

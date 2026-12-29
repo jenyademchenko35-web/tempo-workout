@@ -22,7 +22,7 @@ function showAward(award){
   $('award-picture').replaceChildren(awardArt(award));
   $('award-title').textContent=award.name;
   $('award-desc').textContent=award.desc+'.';
-  $('award-status').textContent=obtained?'Получено '+dateOnly(obtained,false,true):number(Math.min(award.goal,score[award.key]))+' из '+number(award.goal);
+  $('award-status').textContent=obtained?t('earned',{date:dateOnly(obtained,false,true)}):fractionText(number(Math.min(award.goal,score[award.key])),number(award.goal));
   $('award-status').classList.toggle('earned',!!obtained);
   openPanel('award-info');
 }
@@ -32,13 +32,13 @@ function drawProfile(lookId=null){
   const showing=looks.find(s=>s.id===lookId)||score.look;
   drawRunner($('profile-art'),showing);
   $('profile-banner').classList.toggle('preview',!!lookId);
-  $('level-number').textContent=lookId?'Примерка':'Уровень '+level;
+  $('level-number').textContent=lookId?t('preview'):t('level',{n:level});
   $('xp-total').textContent=number(score.xp)+' XP';
-  $('pet-name').textContent=state.hero.name;
+  $('pet-name').textContent=state.hero.named?state.hero.name:t('brand');
   $('pet-name').classList.toggle('long-name',state.hero.name.length>9);
   $('pet-name').classList.toggle('longest-name',state.hero.name.length>15);
-  $('streak').querySelector('span').textContent='Серия · '+daysLabel(score.streak);
-  $('xp-caption').textContent=number(high-score.xp)+' XP до уровня '+(level+1);
+  $('streak').querySelector('span').textContent=t('streak')+' · '+daysLabel(score.streak);
+  $('xp-caption').textContent=t('xpNext',{xp:number(high-score.xp),n:level+1});
   const bar=$('xp-bar');
   bar.setAttribute('aria-valuemin',String(low));
   bar.setAttribute('aria-valuemax',String(high));
@@ -56,8 +56,8 @@ function drawProfile(lookId=null){
     lookArt.append(runnerArt(look,true));
     if(locked||main)lookArt.append(icon(locked?'lock':'check'));
     button.append(lookArt,make('span','',look.title));
-    button.title=locked?'Примерить · с уровня '+look.level:main?'Текущий облик':'Выбрать облик';
-    if(locked)button.setAttribute('aria-label',look.title+', примерить, откроется на уровне '+look.level);
+    button.title=locked?t('tryOn',{n:look.level}):main?t('currentLook'):t('chooseLook');
+    if(locked)button.setAttribute('aria-label',look.title+', '+t('tryOn',{n:look.level}));
     button.addEventListener('click',()=>{
       if(readStorage()){onDataChange();return;}
       if(locked)drawProfile(look.id===previewLook?null:look.id);
@@ -71,8 +71,8 @@ function drawProfile(lookId=null){
   });
   $('looks').replaceChildren(...choices);
   const upcoming=looks.find(s=>s.level>level);
-  $('look-note').textContent=lookId?'«'+showing.title+'» можно примерить сейчас. Откроется на уровне '+showing.level+'.':
-    upcoming?'Следующий облик «'+upcoming.title+'» откроется на уровне '+upcoming.level+'.':'Все облики открыты!';
+  $('look-note').textContent=lookId?t('previewHint',{name:showing.title,n:showing.level}):
+    upcoming?t('nextLook',{name:upcoming.title,n:upcoming.level}):t('allLooks');
   const unlocks=Object.keys(score.unlocked).length;
   $('awards-total').textContent=unlocks+' / '+awardCatalog.length;
   const badges=awardCatalog.map(award=>{
@@ -82,7 +82,7 @@ function drawProfile(lookId=null){
     const disc=make('span','disc');
     disc.append(awardArt(award));
     const info=make('span','medal-copy');
-    info.append(make('strong','',award.name),make('small','',unlocked?dateOnly(unlocked,false,true):number(score[award.key])+' из '+number(award.goal)));
+    info.append(make('strong','',award.name),make('small','',unlocked?dateOnly(unlocked,false,true):fractionText(number(score[award.key]),number(award.goal))));
     button.title=award.desc;
     button.append(disc,info,icon(unlocked?'check':'lock'));
     button.addEventListener('click',()=>showAward(award));
@@ -92,7 +92,7 @@ function drawProfile(lookId=null){
 }
 function bindProfile(){
   $('name-change').addEventListener('click',()=>{
-    $('name-input').value=state.hero.name;
+    $('name-input').value=state.hero.named?state.hero.name:t('brand');
     openPanel('rename');$('name-input').select();
   });
   $('rename-form').addEventListener('submit',e=>{
@@ -100,12 +100,12 @@ function bindProfile(){
     if(readStorage()){onDataChange();return;}
     const name=$('name-input').value.trim().replace(/\s+/g,' ');
     if(!tidyText(name,24)){$('name-input').focus();return;}
-    state.hero.name=name;persist();$('rename').close();drawProfile();
+    state.hero.name=name;state.hero.named=true;persist();$('rename').close();drawProfile();
   });
   $('about-xp').addEventListener('click',()=>{
     const day=stats(today);
-    $('experience-example').textContent=day.off?'Сегодня выходной, он не прерывает серию.':
-      'Сегодня в плане '+setsLabel(day.total)+'. За полностью выполненный день можно получить '+(day.total*10+25)+' XP.';
+    $('experience-example').textContent=day.off?t('restToday'):
+      t('xpExample',{sets:setsLabel(day.total),xp:number(day.total*10+25)});
     openPanel('about-level');
   });
   $('auto-look').addEventListener('change',()=>{

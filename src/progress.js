@@ -15,7 +15,7 @@ function bucketsFor(start,end){
     const startNum=Number(key.slice(-2)),endNum=Number(last.slice(-2));
     const label=period==='week'?shortWeek[weekIndex(key)]:period==='year'?tinyMonths[Number(key.slice(5,7))-1]:
       key===last?String(startNum):startNum+'–'+endNum;
-    const tag=period==='week'?dateOnly(key):period==='year'?displayMonth(key):label+' '+genMonths[Number(key.slice(5,7))-1];
+    const tag=period==='week'?dateOnly(key):period==='year'?displayMonth(key):dateOnly(key,true)+(key===last?'':' – '+dateOnly(last,true));
     sections.push({start:key,end:last,label,tag,value:0,planned:0,done:0,sets:0,active:0,counts:{}});
     key=shift(last,1);
   }
@@ -24,8 +24,13 @@ function bucketsFor(start,end){
 function periodName(start,end){
   if(period==='year')return start.slice(0,4);
   if(period==='month')return displayMonth(start);
-  const a=start.slice(0,7)===end.slice(0,7)?Number(start.slice(-2)):dateOnly(start,true);
-  return a+' – '+dateOnly(end,true,end.slice(0,4)!==today.slice(0,4));
+  const sameMonth=start.slice(0,7)===end.slice(0,7);
+  const otherYear=end.slice(0,4)!==today.slice(0,4);
+  if(lang==='en' && sameMonth){
+    return dateOnly(start,true)+'–'+Number(end.slice(-2))+(otherYear?', '+end.slice(0,4):'');
+  }
+  const first=sameMonth?Number(start.slice(-2))+(lang==='de'?'.':''):dateOnly(start,true);
+  return first+' – '+dateOnly(end,true,otherYear);
 }
 function changePeriod(by){
   const [start]=rangeFor(periodFocus,period);
@@ -35,8 +40,8 @@ function changePeriod(by){
 }
 function metricUnit(count){
   if(metric==='rounds')return roundWord(count);
-  if(metric==='sets')return plural(count,'подход','подхода','подходов');
-  return namesOf(metric).unit==='s'?'':' '+plural(count,'повторение','повторения','повторений');
+  if(metric==='sets')return noun('setsN',count);
+  return namesOf(metric).unit==='s'?'':' '+noun('repetitionsN',count);
 }
 function metricValue(value){
   if(metric==='rounds')return roundsLabel(value);
@@ -61,7 +66,7 @@ function drawProgress(){
     }
   }
   for(const key of Object.keys(score.best))ids.add(key);
-  const variants=[['rounds','Круги'],['sets','Подходы'],...[...ids].map(id=>[id,namesOf(id).name])];
+  const variants=[['rounds',t('rounds')],['sets',t('sets')],...[...ids].map(id=>[id,namesOf(id).name])];
   if(!variants.some(([key])=>key===metric))metric='rounds';
   const selector=$('metric');
   selector.replaceChildren(...variants.map(([id,text])=>new Option(text,id)));
@@ -82,10 +87,10 @@ function drawProgress(){
     groups.slice().reverse().find(g=>g.value>0)||groups[0];
   const choose=group=>{
     selectedBucket=group.start;
-    const range=group.start===today?'Сегодня':group.tag;
+    const range=group.start===today?t('today'):group.tag;
     const detail=$('chart-detail');
-    detail.querySelector('span').textContent=range+' · '+(!group.planned?'выходной':metricValue(group.value));
-    detail.title=period==='week'?'Открыть тренировку':period==='year'?'Перейти к месяцу':'Перейти к неделе';
+    detail.querySelector('span').textContent=range+' · '+(!group.planned?t('off'):metricValue(group.value));
+    detail.title=period==='week'?t('openDay'):period==='year'?t('openMonth'):t('openWeek');
     detail.onclick=()=>{
       if(period==='week')changeView('day',{key:group.start});
       else{
@@ -98,7 +103,7 @@ function drawProgress(){
   const bars=groups.map(g=>{
     const col=make('button','bucket');
     const rail=make('span','bar-rail'),bar=make('span','bar-part');
-    const display=timed ? g.value>=60?Math.round(g.value/60)+'′':g.value+'″':g.value>9999?(g.value/1000).toFixed(1)+'к':g.value;
+    const display=timed ? g.value>=60?Math.round(g.value/60)+'′':g.value+'″':g.value>9999?(g.value/1000).toFixed(1)+'k':g.value;
     const label=make('span','bucket-label',g.label);
     const val=make('span','bucket-tip',g.value?display:'');
     bar.style.height=String(Math.max(g.value>0?4:0,g.value/maximum*100))+'%';
@@ -107,7 +112,7 @@ function drawProgress(){
     col.disabled=g.start>today;
     if(!g.planned)col.classList.add('no-plan');
     col.title=g.tag+' · '+metricValue(g.value);
-    col.setAttribute('aria-description',g.tag+' · '+(g.planned?metricValue(g.value):'выходной'));
+    col.setAttribute('aria-description',g.tag+' · '+(g.planned?metricValue(g.value):t('off')));
     col.addEventListener('click',()=>choose(g));return col;
   });
   $('plot').replaceChildren(...bars);choose(current);
@@ -115,30 +120,30 @@ function drawProgress(){
   $('best-chain').textContent=daysLabel(score.bestStreak);
   $('best-day').textContent=number(score.bestRounds);
   $('full-total').textContent=number(score.fullDays);
-  $('stats-awards').textContent='Достижения · '+Object.keys(score.unlocked).length+' / '+awardCatalog.length;
-  $('period-moves').textContent='Упражнение';
-  $('total-label').textContent=period==='week'?'За неделю':period==='month'?'За месяц':'За год';
+  $('stats-awards').textContent=t('awards')+' · '+Object.keys(score.unlocked).length+' / '+awardCatalog.length;
+  $('period-moves').textContent=t('exercise');
+  $('total-label').textContent=period==='week'?t('thisWeek'):period==='month'?t('thisMonth'):t('thisYear');
   const rows=[];
   for(const id of ids){
     const it=namesOf(id);
     const row=make('div','move-columns move-stats');
     const name=make('button','move-name');
     name.append(exerciseArt(it.art),make('strong','',it.name));
-    name.title='Показать на графике';
+    name.title=t('showChart');
     name.addEventListener('click',()=>{metric=id;drawProgress();$('metric').focus({preventScroll:true});$('view-progress').scrollIntoView({block:'start'});});
     const best=make('button','best-record');
     best.disabled=!score.best[id];
     best.append(make('strong','',qtyLabel(score.best[id]||0,it.unit)));
     if(score.best[id]){
       best.append(make('small','',dateOnly(score.dates[id],true,score.dates[id].slice(0,4)!==today.slice(0,4))));
-      best.title='Открыть день рекорда';
+      best.title=t('openRecord');
       best.addEventListener('click',()=>changeView('day',{key:score.dates[id]}));
     }
     const currentPeriod=make('strong','period-value',qtyLabel(totals[id]||0,it.unit));
     row.append(name,currentPeriod,best,make('span','all-value',qtyLabel(score.totals[id]||0,it.unit)));
     rows.push(row);
   }
-  if(!rows.length)rows.push(make('p','no-exercises','В этом периоде запланирован отдых.'));
+  if(!rows.length)rows.push(make('p','no-exercises',t('noPlan')));
   $('progress-items').replaceChildren(...rows);
 }
 function drawMonth(){
@@ -159,7 +164,7 @@ function drawMonth(){
     }
   }
   $('calendar').replaceChildren(...days);
-  $('month-stats').replaceChildren(...[['Дни занятий',sessions],['Круги',rounds],['Подходы',sets]].map(([label,n])=>{
+  $('month-stats').replaceChildren(...[[t('activeDays'),sessions],[t('rounds'),rounds],[t('sets'),sets]].map(([label,n])=>{
     const el=make('div');el.append(make('dt','',label),make('dd','',number(n)));return el;
   }));
   $('history-today').hidden=currentView==='day' && selected===today && start===firstOf(today);

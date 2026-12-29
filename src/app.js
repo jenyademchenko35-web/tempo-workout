@@ -1,7 +1,7 @@
 let incoming=null,dayAlarm=0;
 function saveCopy(){
   if(readStorage())onDataChange();
-  const text=JSON.stringify(state,null,2),name='Темп-2-'+today+'.json';
+  const text=JSON.stringify(state,null,2),name=t('brand')+'-3-'+today+'.json';
   if(window.webkit?.messageHandlers?.tempoBackup){
     window.webkit.messageHandlers.tempoBackup.postMessage({text,name});return;
   }
@@ -13,7 +13,7 @@ function saveCopy(){
 }
 function bindSettings(){
   $('open-settings').addEventListener('click',()=>{
-    sync();soundUI();message($('file-error'),'');openPanel('settings');
+    sync();soundUI();message($('file-error'),'');$('public-link').hidden=true;openPanel('settings');
   });
   $('settings-plan').addEventListener('click',()=>{$('settings').close();changeView('plan');});
   $('timer-audio').addEventListener('change',e=>setSound(e.target.checked));
@@ -29,9 +29,9 @@ function bindSettings(){
       if(!$('settings').open)return;
       incoming=data;
       const n=Object.keys(data.days).length;
-      $('restore-count').textContent='В копии '+daysLabel(n)+' с записями.';
+      $('restore-count').textContent=t('restoreCount',{days:daysLabel(n)});
       openPanel('restore');
-    }catch{message($('file-error'),'Не удалось прочитать копию. Выбери JSON, сохранённый в «Темпе».');}
+    }catch{message($('file-error'),t('badFile'));}
   });
   $('restore').addEventListener('close',()=>{incoming=null;});
   $('confirm-load').addEventListener('click',()=>{
@@ -42,7 +42,7 @@ function bindSettings(){
     undoStack=[];draft=null;
     resetSolo();periodFocus=today;period='week';metric='rounds';selectedBucket=null;
     $('restore').close();$('settings').close();changeView('day');
-    notify(saved?'План и история восстановлены':'Данные открыты на эту сессию');
+    notify(saved?t('restored'):t('sessionOnly'));
   });
 }
 function nextMidnight(){
@@ -61,14 +61,14 @@ function refreshDay(){
   if($('apply-plan').open)$('apply-plan').close();
   if(!draft?.changed)draft=null;
   endSession();invalidateSummary();rerender();nextMidnight();
-  notify('Новый день · '+dateOnly(today));
+  notify(t('newDay')+' · '+dateOnly(today));
   return true;
 }
 function onDataChange(){
   endSession();undoStack=[];draft=null;
   for(const panel of $$('dialog[open]'))if(panel.id!=='history')panel.close();
   resetSolo();rerender();
-  notify('Обновлено в другом окне');
+  notify(t('synced'));
 }
 function sync(){
   if(readStorage())onDataChange();
@@ -89,7 +89,7 @@ $('go-today').addEventListener('click',()=>changeView('day'));
 $('add-round').addEventListener('click',()=>mark('round'));
 $('undo').addEventListener('click',()=>mark('undo',-1));
 $('off-to-plan').addEventListener('click',()=>changeView('plan',{weekday:weekIndex(today)}));
-bindWorkout();bindPlanner();bindProgress();bindProfile();bindSettings();
+bindLanguages();bindWorkout();bindPlanner();bindProgress();bindProfile();bindSettings();
 restoreTime();draw();tick();nextMidnight();
 addEventListener('storage',e=>{if(e.key===storeKey||e.key===null)sync();});
 addEventListener('pageshow',sync);

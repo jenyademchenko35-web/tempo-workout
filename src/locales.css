@@ -1,0 +1,165 @@
+html[data-script=cyrl] .latin-logo,html[data-script=latn] .cyrl-logo{display:none!important}
+.brand.latin-logo{width:156px}
+.toolbar #open-language.tool{width:auto;min-width:66px;gap:6px;padding:0 12px;font-size:13px;font-weight:650;letter-spacing:-.01em}
+.toolbar #open-language svg{width:19px;height:19px}
+#language{width:min(calc(100vw - 28px),474px)}
+#language-name{font-size:14px;color:var(--subtle);margin-top:5px}
+#language-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.locale-choice{font-size:15px;min-height:62px;gap:9px;justify-content:flex-start;background:#f4f6f1;border-radius:16px;min-width:0;padding:0 14px;letter-spacing:-.02em}
+.locale-choice:first-child{grid-column:span 2;min-height:54px;margin-bottom:6px;gap:9px}
+.locale-choice:first-child small{font-size:13px;font-weight:460;color:#646b5e;margin-left:auto}
+.locale-choice:first-child[aria-pressed=true] small{color:#d2d7cd}
+.locale-choice[aria-pressed=true]{color:white;background:var(--ink)}
+.locale-choice .icon:last-child{width:18px;height:18px;stroke-width:2.6;color:var(--green);margin-left:auto}
+.locale-choice:first-child .icon:last-child{margin-left:3px}
+.locale-letters{font-size:11px;letter-spacing:0;font-weight:670;background:white;border-radius:9px;min-width:31px;height:28px;display:inline-grid;place-items:center;line-height:1;color:#484f41}
+.locale-choice[aria-pressed=true] .locale-letters{background:var(--green);color:var(--ink)}
+#active-language{margin-left:auto;font-size:14px;color:#686e65;font-weight:490}
+#settings-language .icon:last-child{margin-left:0}
+#copy-link{border:0}
+.share-hint{margin:0 0 16px}
+.backup-box{border-top:1px solid var(--stroke)}
+#public-link{margin:0 0 12px}
+#settings .setting-link{overflow-wrap:anywhere;text-align:left}
+#settings .backup-line button{white-space:normal;flex-shrink:1;min-width:0}
+#coach .dialog-top h2{overflow-wrap:anywhere}
+#view-progress .record-list dd{flex-shrink:0}
+.profile-banner .pet-name button{flex-shrink:0}
+#view-hero .medal-copy small{overflow-wrap:anywhere;line-height:1.28}
+#history .stats dt{overflow-wrap:anywhere}
+#history .legend span{line-height:1.15}
+#history .legend i{flex:none}
+#view-day .goal-name{flex:none}
+#view-plan .schedule-day small{flex-shrink:0}
+#name-input:invalid{box-shadow:none}
+#view-plan .control-group{min-width:0}
+#view-plan .control-group label{line-height:1.2}
+#view-progress .move-headings{overflow-wrap:anywhere}
+#view-progress .move-name strong{overflow-wrap:anywhere}
+#week .week-day small{font-weight:550}
+#view-day .goal-line{position:relative}
+#view-day .hero .goal-box{min-width:0}
+#coach .next-move{overflow-wrap:anywhere}
+#coach .reward-line{line-height:1.3}
+@media(min-width:761px) and (max-width:1075px){
+ .toolbar #open-language.tool{min-width:0;width:42px;padding:0}
+ #lang-code{display:none}
+ .brand.latin-logo{width:133px}
+ .tabs button{padding-inline:11px}
+ .toolbar .tool{width:42px;height:42px}
+ .toolbar{gap:5px}
+ .toolbar #open-timer.ticking .icon,.toolbar #open-timer.rang .icon{display:none}
+ #open-timer.ticking,#open-timer.rang{padding-inline:8px;font-size:13px;width:auto}
+}
+@media(min-width:761px) and (max-width:930px){
+ .masthead{grid-template-columns:1fr max-content 1.15fr;gap:7px}
+ .tabs button{padding-inline:10px;font-size:14px;gap:5px}
+ .tabs .icon{display:none}
+ .brand.latin-logo{width:120px}
+ .toolbar .tool:not(.ticking):not(.rang),.toolbar #open-language.tool{width:38px;height:38px}
+ .toolbar{gap:5px}
+ .new-badge{right:4px;top:6px}
+ .date-block.past .day-line{gap:8px;flex-wrap:wrap}
+ .date-block.past h1{font-size:30px}
+ .date-block.past time{font-size:15px}
+ .exercise-card .totals{min-width:0}
+ .record-list dt{font-size:14px;gap:6px}
+ .personal .podium{top:12px;right:4px;width:32%}
+ .personal h2{font-size:24px}
+}
+@media(max-width:760px){
+ .masthead .latin-logo{width:131px}
+ .toolbar #open-language.tool{height:44px}
+ #view-plan .day-short{font-size:14px}
+ .schedule-day.off small{font-size:11px}
+ .date-block time{text-align:right}
+ .date-block.past time{text-align:left}
+ .goal-line:has(#undo:not([hidden])) .goal-name .icon{display:none}
+ .profile-banner .goal-box{min-width:0}
+ #view-hero .medal-copy strong{overflow-wrap:normal;hyphens:auto}
+ .personal .record-list dt{line-height:1.2}
+ .head-row.hero-heading h1{overflow-wrap:anywhere}
+ #week .week-day small{font-size:12px}
+}
+@media(max-width:540px){
+ .toolbar{gap:5px}
+ .masthead .latin-logo{width:118px}
+ .toolbar #open-language.tool{min-width:0;padding:0;width:44px}
+ .toolbar #open-language .icon{height:21px;width:21px}
+ .toolbar #lang-code{display:none}
+ .locale-choice{gap:7px;min-height:57px;font-size:14px;padding-inline:10px}
+ .locale-choice:first-child{font-size:14px;gap:7px}
+ #language-list{gap:7px}
+ #language .dialog-body{padding:18px}
+ .tabs button{letter-spacing:-.02em}
+ .setting-link{font-size:15px}
+ #view-day #hero .goal-line{width:53%}
+ #view-day #hero .goal-name{font-size:12.5px}
+ #view-day .day-head .date-block:not(.past){gap:13px;align-items:center}
+ #view-day .date-block:not(.past) time{max-width:56%;line-height:1.24}
+ #view-day .day-line h1{font-size:clamp(26px,7.6vw,32px)}
+ #view-day .hero .goal-box{width:100%}
+ #view-day #hero .hero-actions .cta,#view-day #hero .guide-launch{font-size:clamp(13px,3.55vw,15px)}
+ #view-day .out-of{font-size:.54em}
+ #view-hero .medal-copy strong{font-size:12px}
+ #view-hero .look{font-size:clamp(11px,3vw,13px)}
+ #view-hero .profile-banner .hero-level{flex-wrap:wrap}
+ .personal-caption{max-width:65%}
+ #view-progress .move-headings{font-size:12px}
+ #view-progress .metric-select select{font-size:14px}
+ #view-progress .record-list dt{font-size:14px}
+ #view-plan .schedule-day small{line-height:1.1}
+ #view-plan .editor-heading h2{font-size:21px}
+ .backup-line{flex-wrap:wrap}
+ #history .stats dt{font-size:12px}
+ #view-plan .control-group label{font-size:13px;text-align:center}
+ #move .art-picker{font-size:14px}
+ .chart-toolbar .picker{min-width:0}
+ #view-day .hero.off #day-off h2{font-size:clamp(23px,6.65vw,32px)}
+ .editor-foot .wide-btn{max-width:61%;white-space:normal}
+ .one-line,.time-picks{white-space:nowrap}
+ .choose-group button{font-size:13px;padding:0 10px}
+ #view-plan .schedule-day.off small{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:400px){
+ .toolbar #open-timer.ticking,.toolbar #open-timer.rang{padding:0 10px;font-size:13px}
+ .toolbar #open-timer.ticking .icon,.toolbar #open-timer.rang .icon{display:none}
+ .profile-banner .hero-level #level-number{font-size:11px}
+ #view-day #hero .goal-line{width:53%}
+ #view-day .hero-actions .cta .icon{display:none}
+ #lang-code{display:none}
+ #settings .setting-link{font-size:15px}
+ .hero-heading .plan-preview{font-size:13px}
+ .locale-letters{min-width:27px;height:25px;font-size:10px}
+ #view-day .day-line h1{letter-spacing:-.06em}
+ #view-progress .move-headings{font-size:11px}
+ #history .legend{font-size:12px;gap:10px}
+}
+@media(max-width:365px){
+ .masthead .latin-logo{width:101px}
+ .toolbar{gap:3px}
+ .toolbar #open-timer.ticking,.toolbar #open-timer.rang{padding:0 7px;font-size:12px}
+ .toolbar .tool:not(.ticking):not(.rang),.toolbar #open-language.tool{width:41px;height:43px}
+ .tabs button{font-size:11px}
+ #view-plan .day-short{font-size:13px}
+ #view-plan .schedule-day.off small{font-size:10px}
+ #view-day #hero .goal-line{width:54%}
+ #view-day #hero .goal-name{font-size:11.5px}
+ #view-day #hero .goal-name .icon{display:none}
+ #view-day #hero .hero-actions .cta,#view-day #hero .guide-launch{font-size:12.5px;letter-spacing:-.025em}
+ #view-day .week-day small{font-size:11px}
+ #view-hero .look{font-size:10.5px}
+ #language .dialog-body{padding:15px}
+ .locale-choice{gap:6px;font-size:13px;padding-inline:7px}
+ .locale-choice .icon:last-child{width:15px}
+ .locale-letters{font-size:10px;min-width:23px}
+ .locale-choice:first-child small{display:none}
+ #view-progress .record-list dt{font-size:13px}
+ #view-day .day-head .date-block:not(.past){gap:5px}
+ #view-day .day-head h1{font-size:25px}
+ #view-day .date-block:not(.past) time{font-size:12px}
+ .name-field{min-width:0}
+}
+@media(hover:hover){
+  .locale-choice:not([aria-pressed=true]):hover{background:#e8ede2}
+}

@@ -1,46 +1,46 @@
 <section id="view-plan" class="view" aria-labelledby="planner-title" hidden>
   <div class="head-row">
-    <div><h1 id="planner-title">План недели</h1><p class="subtitle">Расписание повторяется каждую неделю</p></div>
-    <button class="secondary plan-preview" id="open-overview" aria-label="Обзор недели" title="Обзор недели">{{icon:calendar}}<span>Обзор недели</span></button>
+    <div><h1 id="planner-title">[[weeklyPlan]]</h1><p class="subtitle">[[repeats]]</p></div>
+    <button class="secondary plan-preview" id="open-overview" aria-label="[[overview]]" title="[[overview]]">{{icon:calendar}}<span>[[overview]]</span></button>
   </div>
   <div class="planner-grid">
-    <aside class="paper schedule-panel" aria-label="Расписание">
-      <h2>Дни недели</h2>
-      <nav class="schedule-list" id="schedule-days" aria-label="Выбрать день для настройки"></nav>
+    <aside class="paper schedule-panel" aria-label="[[schedule]]">
+      <h2>[[weekDays]]</h2>
+      <nav class="schedule-list" id="schedule-days" aria-label="[[selectDay]]"></nav>
     </aside>
     <div class="paper editor-panel">
       <div class="editor-heading">
         <h2 id="editing-day"></h2>
-        <label class="toggle">Выходной<input id="plan-off" type="checkbox" role="switch"><span></span></label>
+        <label class="toggle">[[off]]<input id="plan-off" type="checkbox" role="switch"><span></span></label>
       </div>
       <div id="routine">
         <div class="plan-controls">
           <div class="control-group">
-            <label for="plan-rounds">Круги</label>
+            <label for="plan-rounds">[[rounds]]</label>
             <div class="stepper">
-              <button data-field="rounds" data-delta="-1" aria-label="Уменьшить число кругов">{{icon:minus}}</button>
+              <button data-field="rounds" data-delta="-1" aria-label="[[lessRounds]]">{{icon:minus}}</button>
               <input id="plan-rounds" type="number" step="1" min="1" max="20" inputmode="numeric" required>
-              <button data-field="rounds" data-delta="1" aria-label="Увеличить число кругов">{{icon:plus}}</button>
+              <button data-field="rounds" data-delta="1" aria-label="[[moreRounds]]">{{icon:plus}}</button>
             </div>
           </div>
           <div class="control-group">
-            <label for="plan-rest">Отдых, сек</label>
+            <label for="plan-rest">[[restSec]]</label>
             <div class="stepper">
-              <button data-field="rest" data-delta="-15" aria-label="Сократить отдых">{{icon:minus}}</button>
+              <button data-field="rest" data-delta="-15" aria-label="[[lessRest]]">{{icon:minus}}</button>
               <input id="plan-rest" type="number" step="1" min="0" max="600" inputmode="numeric" required>
-              <button data-field="rest" data-delta="15" aria-label="Продлить отдых">{{icon:plus}}</button>
+              <button data-field="rest" data-delta="15" aria-label="[[moreRest]]">{{icon:plus}}</button>
             </div>
           </div>
         </div>
-        <div class="list-heading"><h3>В каждом круге</h3><button class="tiny-link" id="sort-items">{{icon:sort}}Порядок</button></div>
+        <div class="list-heading"><h3>[[eachRound]]</h3><button class="tiny-link" id="sort-items">{{icon:sort}}[[order]]</button></div>
         <div id="routine-items"></div>
-        <button id="new-item" class="add-item">{{icon:plus}}Добавить упражнение</button>
+        <button id="new-item" class="add-item">{{icon:plus}}[[addMove]]</button>
       </div>
-      <div id="off-message" class="off-msg" hidden>{{icon:rest}}<h3>День отдыха</h3><p>Этот день не прерывает серию. Упражнения сохранятся, если снова включишь тренировку.</p></div>
+      <div id="off-message" class="off-msg" hidden>{{icon:rest}}<h3>[[restDay]]</h3><p>[[offNote]]</p></div>
       <p class="error" id="edit-error" role="alert" hidden></p>
       <div class="editor-foot">
         <span id="routine-size"></span>
-        <button id="choose-days" class="wide-btn dark">Сохранить план{{icon:arrow}}</button>
+        <button id="choose-days" class="wide-btn dark">[[savePlan]]{{icon:arrow}}</button>
       </div>
     </div>
   </div>

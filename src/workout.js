@@ -68,7 +68,7 @@ function paintClock(){
   const time=timeText(clockSeconds(solo));
   $('timer-display').textContent=time;
   $('countdown').style.strokeDashoffset=String(100-100*solo.left/solo.length);
-  $('timer-start').textContent=({running:'Пауза',paused:'Продолжить',ended:'Ещё раз',idle:'Старт'})[solo.status];
+  $('timer-start').textContent=({running:t('pause'),paused:t('resume'),ended:t('again'),idle:t('start')})[solo.status];
   for(const btn of $$('.time-picks [data-seconds]'))btn.setAttribute('aria-pressed',String(Number(btn.dataset.seconds)===state.rest));
   const launch=$('open-timer'),label=$('timer-label');
   const current=session?session.timer:solo;
@@ -77,24 +77,24 @@ function paintClock(){
   launch.classList.toggle('ticking',on||!!session);
   launch.classList.toggle('rang',end);
   launch.classList.toggle('paused',current?.status==='paused');
-  const main=session?'Тренировка':'Таймер отдыха';
-  const value=on?timeText(clockSeconds(current)):end?'Готово':session?'Вернуться':'Таймер';
+  const main=session?t('workout'):t('restTimer');
+  const value=on?timeText(clockSeconds(current)):end?t('done'):session?t('return'):t('timer');
   label.textContent=value;
-  labelButton(launch,on?main+', '+value+(current.status==='paused'?', пауза':''):end?'Время вышло':main);
+  labelButton(launch,on?main+', '+value+(current.status==='paused'?', '+t('pause'):''):end?t('timeUp'):main);
   if(!session||!current)return;
   const remaining=timeText(clockSeconds(current)),running=current.status==='running';
   if(session.phase==='rest'){
     $('rest-value').textContent=remaining;
     $('rest-ring').style.strokeDashoffset=String(100-100*current.left/current.length);
     iconTo($('rest-toggle'),running?'pause':'play');
-    $('rest-toggle').querySelector('span').textContent=running?'Пауза':'Продолжить';
+    $('rest-toggle').querySelector('span').textContent=running?t('pause'):t('resume');
     $('rest-add').disabled=current.length>=600000;
   }else if(session.phase==='move'){
     $('coach-amount').textContent=remaining;
     $('coach-amount').classList.toggle('time-over',end);
-    $('timed-toggle').querySelector('span').textContent=running?'Пауза':current.status==='paused'?'Продолжить':end?'Повторить':'Запустить таймер';
+    $('timed-toggle').querySelector('span').textContent=running?t('pause'):current.status==='paused'?t('resume'):end?t('repeat'):t('startTimer');
     iconTo($('timed-toggle'),running?'pause':'play');
-    if(end)$('coach-done').querySelector('span').textContent='Засчитать подход';
+    if(end)$('coach-done').querySelector('span').textContent=t('logSet');
   }
 }
 function tick(){
@@ -107,16 +107,16 @@ function tick(){
       ding();
       if(session && session.phase==='rest'){
         prepareMove();
-        $('status').textContent='Отдых закончен. '+stats(today).pending[0].name;
-        if(!$('coach').open)notify('Отдых закончен · '+stats(today).pending[0].name);
+        $('status').textContent=t('restOver')+'. '+stats(today).pending[0].name;
+        if(!$('coach').open)notify(t('restOver')+' · '+stats(today).pending[0].name);
         return;
       }
       if(session){
-        $('status').textContent='Время вышло. Подтверди подход.';
-        if(!$('coach').open)notify('Время вышло · подтверди подход');
+        $('status').textContent=t('confirmSet');
+        if(!$('coach').open)notify(t('confirmSet'));
       }else{
-        $('status').textContent='Отдых закончен';
-        if(!$('timer').open)notify('Отдых закончен');
+        $('status').textContent=t('restOver');
+        if(!$('timer').open)notify(t('restOver'));
         clearTimeout(ringTimeout);
         ringTimeout=setTimeout(()=>{if(solo.status==='ended'&&!$('timer').open)resetSolo();},12000);
       }
@@ -131,7 +131,7 @@ function resetSolo(){
 function soundUI(){
   $('timer-audio').checked=state.sound;
   iconTo($('coach-sound'),state.sound?'sound':'muted');
-  labelButton($('coach-sound'),state.sound?'Выключить сигнал таймера':'Включить сигнал таймера');
+  labelButton($('coach-sound'),state.sound?t('mute'):t('unmute'));
   $('coach-sound').setAttribute('aria-pressed',String(state.sound));
 }
 function setSound(enabled){
@@ -157,7 +157,7 @@ function paintCoach(){
   if(!session)return;
   const day=stats(today),mode=session.phase,item=day.pending[0];
   $('coach').dataset.phase=mode;
-  $('coach-title').textContent=mode==='rest'?'Отдых':mode==='end'?'Финиш':'Круг '+(day.done+1)+' из '+day.n;
+  $('coach-title').textContent=mode==='rest'?t('rest'):mode==='end'?t('finish'):t('roundIndex',{n:day.done+1,total:day.n});
   for(const phase of ['move','rest','end'])$('coach-'+phase).hidden=mode!==phase;
   $('session-foot').hidden=mode==='end';
   $('coach-undo').hidden=!session.canUndo||!undoStack.length;
@@ -169,20 +169,20 @@ function paintCoach(){
     drawRunner($('end-art'),result.look);animate($('coach-celebrate'));
     $('coach-result').textContent=roundsLabel(day.done)+' · '+setsLabel(day.sets);
     const earned=day.sets*10+25;
-    $('coach-reward').textContent='+'+number(earned)+' XP за день · Уровень '+result.level;
+    $('coach-reward').textContent=t('earnedDay',{n:number(earned),level:result.level});
   }else if(mode==='rest'){
     $('rest-art').replaceChildren(exerciseArt(item.art));
     $('rest-next').textContent=item.name+' · '+qtyLabel(item.qty,item.unit,true);
   }else{
     const next=day.pending[1]||(day.done+1<day.n?day.items.find(it=>it.id===item.id||it.n===day.done+1):null);
     $('exercise-figure').replaceChildren(exerciseArt(item.art));
-    $('coach-set').textContent='Подход '+(day.sets+1)+' из '+day.total;
+    $('coach-set').textContent=t('setIndex',{n:day.sets+1,total:day.total});
     $('coach-name').textContent=item.name;
     $('coach-amount').classList.remove('time-over');
     $('coach-amount').textContent=item.unit==='s'?timeText(item.qty):qtyLabel(item.qty,'rep',true);
-    $('coach-next').textContent=next?'Дальше · '+next.name+' · '+qtyLabel(next.qty,next.unit,true):'Последний подход';
+    $('coach-next').textContent=next?t('next')+' · '+next.name+' · '+qtyLabel(next.qty,next.unit,true):t('lastSet');
     $('timed-controls').hidden=item.unit!=='s';
-    $('coach-done').querySelector('span').textContent=item.unit==='s'?'Подход выполнен':'Готово · +'+item.qty;
+    $('coach-done').querySelector('span').textContent=item.unit==='s'?t('setDone'):t('done')+' · +'+item.qty;
   }
   soundUI();paintClock();
   $('coach').scrollTop=0;
