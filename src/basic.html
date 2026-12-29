@@ -42,6 +42,9 @@
     <button class="setting-link" id="settings-language">{{icon:globe}}[[language]]<small id="active-language"></small>{{icon:next}}</button>
     <button class="setting-link" id="settings-plan">{{icon:plan}}[[weeklyPlan]]{{icon:next}}</button>
     <label class="toggle setting-link">{{icon:sound}}[[sound]]<input type="checkbox" role="switch" id="timer-audio"><span></span></label>
+    <a class="setting-link channel-link" id="settings-telegram" href="{{channel-url}}" target="_blank" rel="noopener noreferrer">
+      {{icon:telegram}}<span class="channel-id">[[channelName]]<small>{{channel-handle}}</small></span>{{icon:external}}
+    </a>
     <button class="setting-link" id="copy-link">{{icon:link}}<span id="copy-link-title">[[share]]</span>{{icon:next}}</button>
     <input id="public-link" class="text-field" type="text" aria-label="[[share]]" readonly hidden>
     <p class="compat-note share-hint" id="share-hint">[[shareInfo]]</p>

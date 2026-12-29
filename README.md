@@ -1,6 +1,6 @@
 # Tempo · Workout tracker
 
-[**Open Tempo**](https://jenyademchenko35-web.github.io/tempo-workout/) · [По-русски](README.ru.md) · [Download for offline use](https://github.com/jenyademchenko35-web/tempo-workout/releases/latest)
+[**Open Tempo**](https://jenyademchenko35-web.github.io/tempo-workout/) · [Telegram (RU)](https://t.me/tempo_workout_app) · [По-русски](README.ru.md) · [Download for offline use](https://github.com/jenyademchenko35-web/tempo-workout/releases/latest)
 
 [![Tempo — Train at your own pace](pwa/cards/en.png)](https://jenyademchenko35-web.github.io/tempo-workout/en/)
 

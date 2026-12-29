@@ -1,6 +1,6 @@
 # Темп
 
-[**Открыть «Темп»**](https://jenyademchenko35-web.github.io/tempo-workout/ru/) · [English](README.md) · [Скачать автономную версию](https://github.com/jenyademchenko35-web/tempo-workout/releases/latest)
+[**Открыть «Темп»**](https://jenyademchenko35-web.github.io/tempo-workout/ru/) · [Челленджи и новости в Telegram](https://t.me/tempo_workout_app) · [English](README.md) · [Скачать](https://github.com/jenyademchenko35-web/tempo-workout/releases/latest)
 
 «Темп» помогает вести домашние тренировки с телефона или компьютера. Начальный план — пять кругов по 20 отжиманий и 10 повторений на пресс. В разделе **План** можно составить свою неделю.
 

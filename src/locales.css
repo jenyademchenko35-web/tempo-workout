@@ -165,3 +165,48 @@ html[data-script=cyrl] .latin-logo,html[data-script=latn] .cyrl-logo{display:non
 }
 #language-list>.locale-choice:nth-child(8):last-child{grid-column:span 2}
 #language-list>.locale-choice:nth-child(8):last-child .icon{margin-left:auto}
+/* Keep the footer clear of the mobile navigation for a standard two-move day. */
+@media(max-width:760px) and (min-height:766px) and (max-height:937px){
+  #view-day:has(.exercise:nth-child(2):last-child){--breathe:clamp(0px, calc((100dvh - 810px) / 16), 6px);padding-bottom:2px}
+  #view-day .channel-footer{margin-top:calc(1px + var(--breathe,5px))}
+  #view-day .day-head{margin:calc(10px + var(--breathe,4px)) 0;gap:8px}
+  #view-day .week-day{height:calc(51px + var(--breathe,5px))}
+  #view-day .week-day:after{bottom:3px}
+  #view-day #hero{padding-block:calc(13px + var(--breathe,5px))}
+  #view-day #hero .big-score{font-size:calc(42px + var(--breathe,6px));margin-block:8px}
+  #view-day #hero .big-score.double{font-size:clamp(29px,9vw,42px)}
+  #view-day #hero .hero-actions{margin-top:calc(12px + var(--breathe,4px))}
+  #view-day .exercise{padding-block:calc(10px + var(--breathe,4px)) calc(12px + var(--breathe,4px))}
+  #view-day .exercise-top{min-height:calc(54px + var(--breathe,5px))}
+  #view-day .exercise-art{max-width:calc(106px + 3 * var(--breathe,6px))}
+  #view-day .exercise .segments{margin-block:calc(8px + var(--breathe,3px)) calc(10px + var(--breathe,3px))}
+}
+@media(min-width:541px) and (max-width:760px) and (max-height:900px){
+  #view-day .day-head{margin-top:12px}
+  #view-day #hero .big-score{font-size:48px}
+  #view-day #hero .big-score.double{font-size:40px}
+  #view-day .exercise-top{min-height:55px}
+  #view-day .exercise .segments{margin-block:9px}
+  #view-day .exercise-art{max-width:111px}
+}
+@media(min-width:761px) and (min-height:756px) and (max-height:837px){
+  .shell:has(#view-day:not([hidden])){padding-top:19px}
+  #view-day .day-head{margin:23px 0 19px}
+  #view-day #hero{padding-block:25px}
+  #view-day #hero .hero-actions{margin-top:21px}
+  #view-day .exercise{padding-block:19px 21px}
+  #view-day .exercise .segments{margin-block:17px}
+}
+@media(min-width:761px) and (max-height:755px){
+  .shell:has(#view-day:not([hidden])){padding-top:16px;padding-bottom:7px}
+  #view-day #hero{padding-block:22px}
+  #view-day .channel-footer{margin-top:5px}
+}
+@media(max-width:540px) and (min-height:725px) and (max-height:765px){
+  #view-day .day-head{margin-block:8px;gap:6px}
+  #view-day .week-day{height:47px}
+  #view-day .exercise .segments{margin-block:6px 7px}
+  #view-day .exercise{padding-block:9px}
+  #view-day .channel-footer{margin-top:1px}
+  #view-day{padding-bottom:0}
+}

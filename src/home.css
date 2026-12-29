@@ -106,3 +106,43 @@ html{scroll-padding-bottom:16px}
 }
 @media(prefers-reduced-motion:no-preference){.view:not([hidden]){animation:appear .24s ease-out}}
 @keyframes appear{from{opacity:.42;transform:translateY(3px)}to{opacity:1;transform:none}}
+/* A regular outbound link keeps Telegram separate from the workout and its timer. */
+.channel-footer{display:flex;justify-content:center;margin-top:12px}
+a.channel-link{display:flex;align-items:center;text-decoration:none;min-height:44px;color:var(--subtle);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.channel-footer .channel-link{justify-content:center;gap:8px;line-height:1.28;text-align:center;padding:6px 12px;font-size:14px;font-weight:515;letter-spacing:-.012em;border-radius:20px}
+.channel-link .icon:first-child{width:21px;height:21px}
+.channel-link .icon:last-child{width:16px;height:16px}
+.channel-lang{color:var(--subtle);font-size:10px;line-height:1;font-weight:660;letter-spacing:.025em;border-radius:5px;padding:4px 5px;border:1px solid var(--stroke)}
+html[lang=ru] .channel-lang{display:none}
+#settings .channel-link{min-height:67px;color:var(--ink);font-weight:560;padding-block:9px}
+#settings .channel-link .channel-id{margin-left:0;display:grid;gap:3px;line-height:1.22}
+.channel-id small{color:var(--subtle);font-size:13px;font-weight:450;letter-spacing:0}
+#settings .channel-link .icon:last-child{width:19px;height:19px;color:var(--subtle)}
+@media(hover:hover){
+  .channel-link:hover{color:var(--ink)}
+  .channel-link:hover .icon:last-child{transform:translate(1px,-1px)}
+  .channel-link:hover span,.channel-link:hover small:not(.channel-lang){text-decoration:underline;text-underline-offset:3px}
+}
+@media(min-width:761px){
+  .shell:has(#view-day:not([hidden])){padding-bottom:14px}
+  .channel-link .icon:last-child{transition:transform .15s ease-out}
+}
+@media(min-width:761px) and (max-height:845px){
+  .channel-footer{margin-top:7px}
+  #view-day .day-head{margin-top:30px}
+}
+@media(min-width:761px) and (max-height:755px){
+  #view-day .day-head{margin-block:17px}
+  #view-day .exercise{padding-block:15px 17px}
+  #view-day .exercise .segments{margin-block:13px}
+  .channel-footer{margin-top:4px}
+}
+@media(max-width:760px){
+  .channel-footer{margin-top:6px}
+  .channel-footer .channel-link{font-size:13.5px;gap:6px;padding-inline:4px}
+  #settings .channel-link{min-height:60px}
+}
+@media(max-width:370px){
+  .channel-footer .channel-link{font-size:12px;gap:5px}
+}
+@media print{.channel-footer{display:none}}

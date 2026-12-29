@@ -18,6 +18,7 @@ def render():
     for tag in ('theme-boot.js','basic.html','progress.html','plan.html','hero.html','workout.html','planner-dialogs.html'):
         page=page.replace('{{'+tag+'}}',read(tag))
     page=page.replace('{{trophy.svg}}',read('art/trophy.svg'))
+    page=page.replace('{{channel-url}}',CHANNEL_URL).replace('{{channel-handle}}','@'+CHANNEL_HANDLE)
     styles='\n'.join(read(f) for f in ('base.css','home.css','planner.css','progress.css','profile.css','workout.css','mobile.css','locales.css','theme.css'))
     scripts='\n'.join(read(f) for f in ('i18n.js','model.js','core.js','planner.js','progress.js','profile.js','workout.js','language.js','theme.js','app.js'))
     page=page.replace('{{styles}}',styles).replace('{{scripts}}',scripts)
@@ -44,6 +45,8 @@ def render():
     return '\n'.join(line.rstrip() for line in page.splitlines())+'\n'
 
 ROOT='https://jenyademchenko35-web.github.io/tempo-workout/'
+CHANNEL_HANDLE='tempo_workout_app'
+CHANNEL_URL='https://t.me/'+CHANNEL_HANDLE
 REGIONS={'ru':'ru_RU','en':'en_US','de':'de_DE','es':'es_ES','fr':'fr_FR','pl':'pl_PL','pt':'pt_BR'}
 PWA=base/'pwa'
 TARGET=base/'docs'
@@ -127,7 +130,7 @@ def build_site(template,translations):
                         'availableLanguage':list(REGIONS),'isAccessibleForFree':True,
                         'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'},
                         'image':ROOT+'cards/'+code+'.png',
-                        'sameAs':['https://github.com/jenyademchenko35-web/tempo-workout']})
+                        'sameAs':['https://github.com/jenyademchenko35-web/tempo-workout',CHANNEL_URL]})
         meta=head.format(brand=html.escape(values['brand']),canonical=url,relative=relative,
                          alternates=alternates,region=REGIONS[code],image=ROOT+'cards/'+code+'.png',
                          schema=schema,**{k:html.escape(values[k]) for k in ('seoTitle','seoDescription','promoTitle')})

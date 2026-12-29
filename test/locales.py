@@ -36,6 +36,11 @@ for entry in ['',*catalogs]:
     urls.add(canonical)
     graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',raw).group(1))
     assert graph['inLanguage']==code and graph['url']==canonical
+    channel='https://t.me/tempo_workout_app'
+    assert channel in graph['sameAs']
+    channel_links=[a for a in page.tags['a'] if a.get('href')==channel]
+    assert {a['id'] for a in channel_links}=={'day-telegram','settings-telegram'}
+    assert all(a['target']=='_blank' and 'noreferrer' in a['rel'] for a in channel_links)
     assert (root/'cards'/(code+'.png')).stat().st_size>10000
     manifest=json.loads((folder/'manifest.webmanifest').read_text(encoding='utf8'))
     assert manifest['lang']==code and (folder/manifest['scope']).resolve()==root.resolve()
