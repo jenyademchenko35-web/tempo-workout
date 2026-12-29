@@ -127,7 +127,9 @@ function cardFor(it){
   card.querySelector('.segments').setAttribute('aria-label',it.name);
   card.dataset.key=it.id;
   card.querySelector('.subtract').addEventListener('click',()=>mark(it.id,-1));
-  card.querySelector('.add').addEventListener('click',()=>mark(it.id,1));
+  card.querySelector('.add').addEventListener('click',()=>startLog(it.id));
+  card.querySelector('.edit-sets').addEventListener('click',()=>openSetLog(it.id));
+  card.querySelector('.logged-load').addEventListener('click',()=>openSetLog(it.id,'history'));
   return card;
 }
 function drawCards(day){
@@ -140,10 +142,27 @@ function drawCards(day){
   $('exercises').classList.toggle('solo',day.items.length===1);
   for(const item of day.items){
     const {id,n,qty,unit,amount,limit,row}=item;
-    const complete=n>=day.n,mixed=row.some(value=>value!==qty),qtyText=unit==='s'?qty+' '+t('sec'):qty;
+    const complete=n>=item.goalN,mixed=row.some(value=>value!==qty),qtyText=unit==='s'?qty+' '+t('sec'):qty;
     $(id+'-caption').textContent=mixed
-      ? complete?setsLabel(n)+' · '+t('done'):t('setsLeft',{sets:setsLabel(day.n-n),qty:qtyText})
-      : t('setsOf',{sets:setsLabel(day.n),qty:qtyText});
+      ? complete?setsLabel(n)+' · '+t('done'):t('setsLeft',{sets:setsLabel(item.goalN-n),qty:qtyText})
+      : t('setsOf',{sets:setsLabel(item.goalN),qty:qtyText});
+    if(item.targets){
+      $(id+'-caption').textContent=complete?setsLabel(n)+' · '+t('done'):
+        t('setIndex',{n:n+1,total:item.goalN})+' · '+setLabel(qty,unit,item.kg);
+    }else if(item.kg!=null)$(id+'-caption').textContent+=' · '+kgLabel(item.kg);
+    labelButton($(id+'-sets'),item.name+' · '+$(id+'-caption').textContent+' · '+t('editSets'));
+    const logged=$(id+'-load');
+    logged.hidden=!(item.hasLoads||item.trackWeight&&n);
+    if(!logged.hidden){
+      const last=setLabel(row[n-1],unit,item.loads[n-1]),summary=make('span','load-summary');
+      const vary=item.hasLoads&&item.loads.every(v=>v!=null)&&new Set(item.loads).size>1;
+      const list=item.loads.map(v=>v==null?'—':number(v));
+      const progression=(list.length>5?[list[0],'…',...list.slice(-3)]:list).join(' → ')+' '+t('kg');
+      summary.append(make('strong','',vary?progression:t('lastSetLogged')+' · '+last));
+      if(item.hasLoads)summary.append(make('span','',t('volume')+' · '+kgLabel(item.volume/100)));
+      logged.replaceChildren(summary,icon('next'));
+      labelButton(logged,item.name+' · '+t('editSets')+' · '+Array.from(summary.children,part=>part.textContent).join(', '));
+    }
     const displayed=val=>unit==='s' && limit>=600 ? timeText(val):String(val);
     const v=displayed(amount),goal=displayed(limit);
     $(id+'-count').textContent=v;
@@ -157,13 +176,13 @@ function drawCards(day){
     $(id+'-card').classList.toggle('timed-card',unit==='s');
     const minus=$(id+'-minus'),plus=$(id+'-plus');
     minus.disabled=n===0;
-    labelButton(minus,item.name+', '+t('removeSet')+(n?' ('+qtyLabel(row[n-1],unit)+')':''));
+    labelButton(minus,item.name+', '+t('removeSet')+(n?' ('+setLabel(row[n-1],unit,item.loads[n-1],false)+')':''));
     plus.disabled=complete;
     iconTo(plus,complete?'check':'plus');
     plus.querySelector('span').textContent=complete?'':unit==='s'&&qty>=600?timeText(qty):qtyText;
-    labelButton(plus,item.name+', '+(complete?t('complete'):t('addSet')+', '+qtyLabel(qty,unit,true)));
-    const label=t('setIndex',{n,total:day.n})+', '+fractionText(qtyLabel(amount,unit),qtyLabel(limit,unit));
-    segments($(id+'-segments'),Array.from({length:day.n},(_,i)=>i<n?1:0),amount,limit,label);
+    labelButton(plus,item.name+', '+(complete?t('complete'):t('addSet')+', '+setLabel(qty,unit,item.kg)));
+    const label=t('setIndex',{n,total:item.goalN})+', '+fractionText(qtyLabel(amount,unit),qtyLabel(limit,unit));
+    segments($(id+'-segments'),Array.from({length:item.goalN},(_,i)=>i<n?1:0),item.trackWeight?n:amount,item.trackWeight?item.goalN:limit,label);
   }
 }
 function scoreText(day){
@@ -171,7 +190,7 @@ function scoreText(day){
 }
 function draw(){
   drawHeading();
-  const day=stats(selected),uneven=day.pending.length<day.items.length;
+  const day=stats(selected),uneven=day.items.some(it=>it.goalN>day.done&&it.n>day.done);
   const hero=$('hero');
   hero.classList.toggle('complete',day.finished);
   hero.classList.toggle('off',day.off);
@@ -185,10 +204,10 @@ function draw(){
   $('rounds-unit').textContent=roundWord(day.n);
   $('big-score').classList.toggle('double',day.n>9);
   $('percentage').textContent=day.percent+'%';
-  segments($('all-segments'),Array.from({length:day.n},(_,i)=>day.counts.filter(n=>n>i).length/day.counts.length),day.percent,100,day.percent+'%. '+scoreText(day));
+  segments($('all-segments'),Array.from({length:day.n},(_,i)=>day.items.filter(it=>it.n>i).length/day.items.filter(it=>it.goalN>i).length),day.percent,100,day.percent+'%. '+scoreText(day));
   $('add-round').disabled=day.finished||day.off;
   $('round-text').textContent=day.finished?t('planDone'):uneven?t('finishRound'):t('logRound');
-  const desc=day.finished?t('allDone'):day.pending.map(it=>it.name+' · '+qtyLabel(it.qty,it.unit,true)).join(', ');
+  const desc=day.finished?t('allDone'):day.pending.map(it=>it.name+' · '+setLabel(it.qty,it.unit,it.kg)).join(', ');
   $('add-round').title=desc;
   $('add-round').setAttribute('aria-description',desc);
   $('undo').hidden=undoStack.length===0;
@@ -243,7 +262,7 @@ function rerender(){
   if(currentView==='plan')openPlanner();
   if($('history').open)drawMonth();
 }
-function mark(kind,step=1,fromGuide=false){
+function mark(kind,step=1,fromGuide=false,actual=null){
   if(readStorage()){onDataChange();return null;}
   if(refreshDay())return null;
   if(selected>today)return null;
@@ -257,20 +276,32 @@ function mark(kind,step=1,fromGuide=false){
   }else{
     if(kind==='round'){
       if(before.finished)return null;
-      for(const item of before.pending)(next[item.id]??=[]).push(item.qty);
+      for(const item of before.pending){
+        const value=actual?actual.values[item.id]:makeSet(item.qty,item.kg);
+        if(!validSet(value,item.unit))return null;
+        (next[item.id]??=[]).push(value);
+      }
     }else{
       const item=before.items.find(it=>it.id===kind);
       if(!item)return null;
       const row=next[kind]??=[];
       if(step<0 && row.length)row.pop();
-      else if(step>0 && row.length<before.n)row.push(item.qty);
-      else return null;
+      else if(step>0){
+        const value=actual?actual.values[kind]:makeSet(item.qty,item.kg);
+        if(!validSet(value,item.unit))return null;
+        if(actual?.index!=null){
+          if(!whole(actual.index,row.length-1,0))return null;
+          row[actual.index]=value;
+        }else if(row.length<item.goalN)row.push(value);
+        else return null;
+      }else return null;
       if(!row.length)delete next[kind];
     }
     undoStack.push(copy(before.record));
     if(undoStack.length>300)undoStack.shift();
   }
   if(Object.keys(next).length)state.days[selected]=next;else delete state.days[selected];
+  if(Object.values(next).some(row=>row.some(v=>typeof v!=='number')))state.format='temp-3';
   if(!fromGuide && selected===today && session)endSession();
   persist();
   draw();

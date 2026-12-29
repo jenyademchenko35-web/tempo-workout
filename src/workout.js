@@ -172,17 +172,21 @@ function paintCoach(){
     $('coach-reward').textContent=t('earnedDay',{n:number(earned),level:result.level});
   }else if(mode==='rest'){
     $('rest-art').replaceChildren(exerciseArt(item.art));
-    $('rest-next').textContent=item.name+' · '+qtyLabel(item.qty,item.unit,true);
+    $('rest-next').textContent=item.name+' · '+setLabel(item.qty,item.unit,item.kg);
   }else{
-    const next=day.pending[1]||(day.done+1<day.n?day.items.find(it=>it.id===item.id||it.n===day.done+1):null);
+    const candidate=day.items.find(it=>it.goalN>day.done+1&&(it.id===item.id||it.n===day.done+1));
+    const target=candidate&&targetAt(candidate,day.done+1);
+    const next=day.pending[1]||(candidate?{...candidate,qty:target.qty,kg:target.kg}:null);
     $('exercise-figure').replaceChildren(exerciseArt(item.art));
     $('coach-set').textContent=t('setIndex',{n:day.sets+1,total:day.total});
     $('coach-name').textContent=item.name;
     $('coach-amount').classList.remove('time-over');
-    $('coach-amount').textContent=item.unit==='s'?timeText(item.qty):qtyLabel(item.qty,'rep',true);
-    $('coach-next').textContent=next?t('next')+' · '+next.name+' · '+qtyLabel(next.qty,next.unit,true):t('lastSet');
+    $('coach-amount').textContent=item.unit==='s'?timeText(item.qty):setLabel(item.qty,item.unit,item.kg);
+    $('coach-amount').classList.toggle('has-kg',item.kg!=null);
+    $('coach-next').textContent=next?t('next')+' · '+next.name+' · '+setLabel(next.qty,next.unit,next.kg):t('lastSet');
+    $('coach-actual').hidden=item.unit==='s'||item.trackWeight;
     $('timed-controls').hidden=item.unit!=='s';
-    $('coach-done').querySelector('span').textContent=item.unit==='s'?t('setDone'):t('done')+' · +'+item.qty;
+    $('coach-done').querySelector('span').textContent=item.unit==='s'?t('setDone'):item.trackWeight?t('actualReps'):t('done')+' · +'+item.qty;
   }
   soundUI();paintClock();
   $('coach').scrollTop=0;
@@ -201,11 +205,12 @@ function startSession(){
   draw();
   openPanel('coach');
 }
-function logGuided(){
+function logGuided(actual=null){
   if(!session||session.phase!=='move'||session.day!==today||selected!==today)return;
   const item=stats(today).pending[0];
   if(!item)return;
-  const result=mark(item.id,1,true);
+  if(item.trackWeight&&!actual){openSetLog(item.id,'guide');return;}
+  const result=mark(item.id,1,true,actual);
   if(!result||!session)return;
   session.canUndo=true;
   const day=result.after;
@@ -233,7 +238,11 @@ function bindWorkout(){
   $('timer-start').addEventListener('click',()=>toggleClock(solo));
   $('timer-reset').addEventListener('click',resetSolo);
   $('start-workout').addEventListener('click',startSession);
-  $('coach-done').addEventListener('click',logGuided);
+  $('coach-done').addEventListener('click',()=>logGuided());
+  $('coach-actual').addEventListener('click',()=>{
+    const item=stats(today).pending[0];
+    if(item&&session?.phase==='move')openSetLog(item.id,'guide');
+  });
   $('coach').addEventListener('close',()=>{
     if(session?.phase==='end')endSession();
     draw();

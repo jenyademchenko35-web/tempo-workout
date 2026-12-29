@@ -38,20 +38,34 @@ function changePeriod(by){
   if(next>today||next<firstDay)return;
   periodFocus=next;selectedBucket=null;drawProgress();
 }
+const loadMetric=key=>key==='volume'||key.startsWith('peak:');
+function fitChartNumbers(){
+  const plot=$('plot');
+  if(!plot.clientWidth)return;
+  plot.classList.remove('hide-values');
+  const crowded=$$('.bucket-tip',plot).some(el=>el.scrollWidth>el.parentElement.clientWidth-5);
+  // The detail button and each bar's accessible description keep the exact value.
+  if(crowded)plot.classList.add('hide-values');
+}
 function metricUnit(count){
+  if(loadMetric(metric))return ' '+t('kg');
   if(metric==='rounds')return roundWord(count);
   if(metric==='sets')return noun('setsN',count);
   return namesOf(metric).unit==='s'?'':' '+noun('repetitionsN',count);
 }
 function metricValue(value){
+  if(loadMetric(metric))return kgLabel(value/100);
   if(metric==='rounds')return roundsLabel(value);
   if(metric==='sets')return setsLabel(value);
   return qtyLabel(value,namesOf(metric).unit,true);
 }
 function drawProgress(){
   const score=milestones(),[start,end]=rangeFor(periodFocus,period);
+  drawRecapButton(period==='week'?start:mondayOf(today));
+  const volumes={};
   const groups=bucketsFor(start,end),totals={},ids=new Set();
   for(const g of groups){
+    g.volume=0;
     for(let d=g.start;d<=g.end;d=shift(d,1)){
       const day=stats(d);
       if(!day.off)g.planned++;
@@ -60,6 +74,12 @@ function drawProgress(){
       if(day.sets)g.active++;
       g.done+=day.done;g.sets+=day.sets;
       for(const item of day.items){
+        g.volume+=item.volume;
+        volumes[item.id]=(volumes[item.id]||0)+item.volume;
+        if(item.hasLoads){
+          const key='peak:'+item.id;
+          g.counts[key]=Math.max(g.counts[key]||0,...item.loads.map(v=>Math.round((v??0)*100)));
+        }
         g.counts[item.id]=(g.counts[item.id]||0)+item.amount;
         totals[item.id]=(totals[item.id]||0)+item.amount;
       }
@@ -67,19 +87,22 @@ function drawProgress(){
   }
   for(const key of Object.keys(score.best))ids.add(key);
   const variants=[['rounds',t('rounds')],['sets',t('sets')],...[...ids].map(id=>[id,namesOf(id).name])];
+  if(Object.keys(score.heaviest).length)variants.splice(2,0,['volume',t('volume')+' · '+t('kg')]);
+  for(const id of ids)if(score.heaviest[id])variants.push(['peak:'+id,namesOf(id).name+' · '+t('maxLoad')]);
   if(!variants.some(([key])=>key===metric))metric='rounds';
   const selector=$('metric');
   selector.replaceChildren(...variants.map(([id,text])=>new Option(text,id)));
   selector.value=metric;
-  const timed=metric!=='rounds' && metric!=='sets' && namesOf(metric).unit==='s';
-  for(const s of groups)s.value=metric==='rounds'?s.done:metric==='sets'?s.sets:s.counts[metric]||0;
+  const timed=metric!=='rounds' && metric!=='sets' && !loadMetric(metric) && namesOf(metric).unit==='s';
+  for(const s of groups)s.value=metric==='rounds'?s.done:metric==='sets'?s.sets:metric==='volume'?s.volume:s.counts[metric]||0;
   const maximum=Math.max(1,...groups.map(g=>g.value));
-  const total=sum(groups.map(g=>g.value));
+  const total=metric.startsWith('peak:')?Math.max(0,...groups.map(g=>g.value)):sum(groups.map(g=>g.value));
   $('period-label').textContent=periodName(start,end);
   $('chart-prev').disabled=start<=firstDay;
   $('chart-next').disabled=end>=today;
   $('period-today').hidden=end>=today;
-  $('metric-total').textContent=timed?durationText(total).trim():number(total);
+  $('metric-total').textContent=timed?durationText(total).trim():number(loadMetric(metric)?total/100:total);
+  $('metric-total').classList.toggle('volume-number',loadMetric(metric));
   $('metric-total').classList.toggle('is-long',String($('metric-total').textContent).length>6);
   $('metric-unit').textContent=metricUnit(total);
   $('plot').dataset.period=period;
@@ -103,7 +126,7 @@ function drawProgress(){
   const bars=groups.map(g=>{
     const col=make('button','bucket');
     const rail=make('span','bar-rail'),bar=make('span','bar-part');
-    const display=timed ? g.value>=60?Math.round(g.value/60)+'′':g.value+'″':g.value>9999?(g.value/1000).toFixed(1)+'k':g.value;
+    const display=loadMetric(metric)?compactLoad(g.value):timed ? g.value>=60?Math.round(g.value/60)+'′':g.value+'″':g.value>9999?(g.value/1000).toFixed(1)+'k':g.value;
     const label=make('span','bucket-label',g.label);
     const val=make('span','bucket-tip',g.value?display:'');
     bar.style.height=String(Math.max(g.value>0?4:0,g.value/maximum*100))+'%';
@@ -116,6 +139,7 @@ function drawProgress(){
     col.addEventListener('click',()=>choose(g));return col;
   });
   $('plot').replaceChildren(...bars);choose(current);
+  fitChartNumbers();
   for(const btn of $$('button[data-period]'))btn.setAttribute('aria-pressed',String(btn.dataset.period===period));
   $('best-chain').textContent=daysLabel(score.bestStreak);
   $('best-day').textContent=number(score.bestRounds);
@@ -142,6 +166,20 @@ function drawProgress(){
     const currentPeriod=make('strong','period-value',qtyLabel(totals[id]||0,it.unit));
     row.append(name,currentPeriod,best,make('span','all-value',qtyLabel(score.totals[id]||0,it.unit)));
     rows.push(row);
+    const peak=score.heaviest[id];
+    if(peak){
+      const info=make('div','load-stats'),weight=make('button','max-load');
+      weight.append(icon('chart'),make('strong','',t('maxLoad')+' · '+kgLabel(peak.kg)));
+      weight.dataset.peak=id;
+      labelButton(weight,it.name+' · '+t('showChart')+' · '+t('maxLoad'));
+      weight.addEventListener('click',()=>{metric='peak:'+id;drawProgress();$('metric').focus({preventScroll:true});$('view-progress').scrollIntoView({block:'start'});});
+      const date=make('button','max-load');
+      date.append(make('span','',dateOnly(peak.date,true,peak.date.slice(0,4)!==today.slice(0,4))),icon('next'));
+      labelButton(date,it.name+' · '+t('openRecord')+' · '+date.textContent);
+      date.addEventListener('click',()=>changeView('day',{key:peak.date}));
+      info.append(make('span','',t('volume')+' · '+kgLabel((volumes[id]||0)/100)),weight,date);
+      rows.push(info);
+    }
   }
   if(!rows.length)rows.push(make('p','no-exercises',t('noPlan')));
   $('progress-items').replaceChildren(...rows);
@@ -170,6 +208,8 @@ function drawMonth(){
   $('history-today').hidden=currentView==='day' && selected===today && start===firstOf(today);
 }
 function bindProgress(){
+  window.addEventListener('resize',()=>{if(currentView==='progress')fitChartNumbers()});
+  document.fonts?.ready.then(()=>{if(currentView==='progress')fitChartNumbers()});
   for(const btn of $$('[data-period]'))btn.addEventListener('click',()=>{
     if(btn.dataset.period===period)return;
     const [start,end]=rangeFor(periodFocus,period);

@@ -22,6 +22,7 @@
 .bucket[aria-pressed=true] .bucket-label:after{content:'';position:absolute;width:5px;height:5px;border-radius:5px;bottom:-6px;background:var(--ink);left:calc(50% - 2.5px)}
 .bucket.no-plan .bar-rail{background:repeating-linear-gradient(130deg,#f1f2ed 0 6px,#e6e9e1 6px 9px)}
 .bucket-tip{font-size:14px;min-height:17px;line-height:1.1;font-weight:640;letter-spacing:-.04em}
+#plot.hide-values .bucket-tip{display:none}
 .bucket-label{font-size:13px;letter-spacing:-.015em;position:relative;color:#656c60;min-height:17px;line-height:1.2;font-weight:500;white-space:nowrap;display:inline-grid;place-items:center}
 .bucket:disabled{opacity:.59}
 #plot[data-period=year] .bucket-tip{font-size:12px}

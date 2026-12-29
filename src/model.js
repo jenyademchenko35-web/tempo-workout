@@ -43,6 +43,32 @@ const durationText=s=>[
   [Math.floor(s/3600),t('hour')],[Math.floor(s%3600/60),t('min')],[s%60,t('sec')]
 ].filter(pair=>pair[0]).map(([v,u])=>v+' '+u).join(' ')||'0 '+t('sec');
 const qtyLabel=(n,unit,verbose=false)=>unit==='s'?durationText(n):number(n)+(verbose?' '+noun('repsN',n):'');
+// Weight is optional. Leave it absent when the user has not recorded a load.
+const validKg=kg=>Number.isFinite(kg)&&kg>=0&&kg<=9999.99&&Math.round(kg*100)/100===kg;
+function readKg(value){
+  const raw=value.trim();
+  if(!raw)return undefined;
+  if(!/^(?:\d+(?:[.,]\d{0,2})?|[.,]\d{1,2})$/.test(raw))return NaN;
+  const kg=Number(raw.replace(',','.'));
+  return validKg(kg)?kg:NaN;
+}
+const kgLabel=kg=>number(kg)+' '+t('kg');
+const kgInput=kg=>kg==null?'':kg.toLocaleString(tag,{useGrouping:false,maximumFractionDigits:2});
+const setLabel=(qty,unit,kg,verbose=true)=>kg==null?qtyLabel(qty,unit,verbose):number(qty)+' × '+kgLabel(kg);
+const makeSet=(qty,kg)=>kg==null?qty:{qty,kg};
+const setQty=value=>typeof value==='number'?value:value.qty;
+const setWeight=value=>typeof value==='number'?undefined:value.kg;
+const plannedSets=(item,plan)=>item.targets?.length??plan.rounds;
+const scheduledRounds=plan=>Math.max(0,...plan.items.map(item=>plannedSets(item,plan)));
+const plannedTotal=plan=>plan.items.reduce((total,it)=>total+plannedSets(it,plan),0);
+const targetAt=(item,index)=>item.targets?.[Math.min(index,item.targets.length-1)]??item;
+function goalsLabel(item,unit){
+  if(!item.targets)return setLabel(item.qty,unit,item.kg);
+  const weights=item.targets.map(s=>s.kg).filter(w=>w!=null);
+  if(!weights.length)return setsLabel(item.targets.length);
+  const min=Math.min(...weights),max=Math.max(...weights);
+  return setsLabel(item.targets.length)+' · '+(min===max?'':number(min)+'–')+kgLabel(max);
+}
 const sum = row=>row.reduce((a,b)=>a+b,0);
 const firstDay='1900-01-01';
 const MAX_ITEMS=12, MAX_ROUNDS=20;
@@ -54,7 +80,11 @@ const defaults={
   lunge:{get name(){return t('lunge')},art:'lunge',unit:'rep',qty:12},
   pull:{get name(){return t('pull')},art:'pull',unit:'rep',qty:5},
   jack:{get name(){return t('jack')},art:'jack',unit:'s',qty:30},
-  bridge:{get name(){return t('bridge')},art:'bridge',unit:'rep',qty:15}
+  bridge:{get name(){return t('bridge')},art:'bridge',unit:'rep',qty:15},
+  bench:{get name(){return t('bench')},art:'bench',unit:'rep',qty:10,strength:true},
+  overhead:{get name(){return t('overhead')},art:'overhead',unit:'rep',qty:10,strength:true},
+  deadlift:{get name(){return t('deadlift')},art:'deadlift',unit:'rep',qty:10,strength:true},
+  curl:{get name(){return t('curl')},art:'curl',unit:'rep',qty:10,strength:true}
 };
 const arts=[...Object.keys(defaults),'dumbbell','stopwatch'];
 const looks=[
@@ -98,15 +128,24 @@ function planOn(key,source=state,weekday=weekIndex(key)){
 }
 function stats(key,source=state){
   const plan=planOn(key,source),record=source.days[key]||{};
-  const items=plan.off?[]:plan.items.map(({id,qty})=>{
-    const row=record[id]||[],n=row.length,amount=sum(row),limit=amount+(plan.rounds-n)*qty;
-    return {...namesOf(id,source),id,qty,row,n,amount,limit};
+  const items=plan.off?[]:plan.items.map(goal=>{
+    const {id,targets}=goal,goalN=plannedSets(goal,plan);
+    const meta=namesOf(id,source),entries=record[id]||[],row=entries.map(setQty);
+    const n=row.length,amount=sum(row);
+    const {qty,kg}=targetAt(goal,n);
+    const loads=entries.map(setWeight),hasLoads=loads.some(v=>v!=null);
+    // Sum integer hundredths of kg so 3 × 1.15 kg is exactly 3.45 kg.
+    const volume=loads.reduce((total,v,i)=>total+(v==null?0:Math.round(v*100)*row[i]),0);
+    const trackWeight=meta.unit==='rep' && (!!targets||meta.strength||kg!=null||hasLoads||!!defaults[meta.art]?.strength);
+    const limit=targets?sum(targets.map(s=>s.qty)):trackWeight?goalN*qty:amount+(goalN-n)*qty;
+    return {...meta,id,qty,kg,targets,goalN,row,loads,hasLoads,volume,trackWeight,n,amount,limit};
   });
-  const n=plan.off?0:plan.rounds;
+  const n=plan.off?0:scheduledRounds(plan);
   const counts=items.map(item=>item.n);
-  const sets=sum(counts),total=n*items.length,finished=!!total && sets===total;
-  const done=items.length?Math.min(...counts):0;
-  const pending=items.filter(item=>item.n===done && done<n);
+  const sets=sum(counts),total=plan.off?0:plannedTotal(plan),finished=!!total && sets===total;
+  // A shorter exercise drops out after its own last set.
+  const done=items.reduce((round,it)=>it.n<it.goalN?Math.min(round,it.n):round,n);
+  const pending=items.filter(item=>item.n===done&&item.n<item.goalN);
   const percent=finished?100:total?Math.min(99,Math.round(100*sets/total)):0;
   return {key,plan,record,items,n,counts,sets,total,finished,done,pending,percent,off:plan.off};
 }
@@ -116,6 +155,16 @@ const object=v=>!!v && typeof v==='object' && !Array.isArray(v);
 const tidyText=(s,max)=>typeof s==='string' && s.trim().length>0 && s.length<=max && !/[\x00-\x1f\x7f]/.test(s);
 const validArt=art=>arts.includes(art);
 const validCustomId=id=>/^u[a-z0-9]{6,30}$/.test(id);
+function validSet(value,unit){
+  if(typeof value==='number')return whole(value,qtyMax(unit));
+  return unit==='rep'&&object(value)&&whole(value.qty,qtyMax('rep'))&&validKg(value.kg);
+}
+function readPlanItem(item,unit){
+  check(whole(item.qty,qtyMax(unit)));
+  if(item.kg===undefined)return {qty:item.qty};
+  check(unit==='rep'&&validKg(item.kg));
+  return {qty:item.qty,kg:item.kg};
+}
 function check(ok){if(!ok) throw Error('Invalid backup');}
 function classic(raw){
   const legacy=JSON.parse(raw);
@@ -142,8 +191,17 @@ function validatePlan(plan,source){
   const used=new Set();
   const items=plan.items.map(item=>{
     check(object(item) && typeof item.id==='string' && (Object.hasOwn(defaults,item.id)||Object.hasOwn(source.custom,item.id)));
-    check(!used.has(item.id) && whole(item.qty,qtyMax(namesOf(item.id,source).unit)));
-    used.add(item.id);return {id:item.id,qty:item.qty};
+    check(!used.has(item.id));
+    used.add(item.id);
+    const unit=namesOf(item.id,source).unit;
+    if(item.targets!==undefined){
+      check(unit==='rep' && Array.isArray(item.targets) && whole(item.targets.length,MAX_ROUNDS));
+      const targets=item.targets.map(target=>{
+        check(object(target));return readPlanItem(target,unit);
+      });
+      return {id:item.id,...targets[0],targets};
+    }
+    return {id:item.id,...readPlanItem(item,unit)};
   });
   return {rounds:plan.rounds,off:plan.off,rest:plan.rest,items};
 }
@@ -156,23 +214,27 @@ function decode(raw){
   const file=JSON.parse(raw);
   check(object(file));
   if (file.format==='temp-1') return classic(raw);
-  check(file.format==='temp-2' && object(file.rules) && object(file.days) && object(file.custom) && object(file.hero));
+  check(['temp-2','temp-3'].includes(file.format) && object(file.rules) && object(file.days) && object(file.custom) && object(file.hero));
   check([30,60,90,120].includes(file.rest) && typeof file.sound==='boolean' && tidyText(file.hero.name,24));
   check(file.hero.look==='auto'||looks.some(l=>l.id===file.hero.look));
   const data=makeState();
+  data.format=file.format;
   data.hero={name:file.hero.name.trim(),look:file.hero.look,named:file.hero.named===true||file.hero.name!=='Темп'};data.sound=file.sound;data.rest=file.rest;
   if(file.hero.look==='neon' && file.hero.variant==='newyear')data.hero.look='newyear';
   for(const [id,item] of Object.entries(file.custom)){
     check(validCustomId(id) && object(item) && tidyText(item.name,36) && validArt(item.art) &&
       ['rep','s'].includes(item.unit) && whole(item.qty,qtyMax(item.unit)));
-    data.custom[id]={name:item.name.trim(),art:item.art,unit:item.unit,qty:item.qty};
+    data.custom[id]={name:item.name.trim(),art:item.art,unit:item.unit,...readPlanItem(item,item.unit)};
+    if(item.kg!==undefined||defaults[item.art]?.strength)data.format='temp-3';
   }
   for(const [key,changes] of Object.entries(file.rules)){
     check(validDay(key) && object(changes));
     data.rules[key]={};
     for(const [index,plan] of Object.entries(changes)){
       check(/^[0-6]$/.test(index));
-      data.rules[key][index]=validatePlan(plan,data);
+      const clean=validatePlan(plan,data);
+      data.rules[key][index]=clean;
+      if(clean.items.some(it=>it.targets||it.kg!==undefined||defaults[it.id]?.strength))data.format='temp-3';
     }
   }
   for(const [key,record] of Object.entries(file.days)){
@@ -181,9 +243,15 @@ function decode(raw){
     check(!plan.off);
     const newRecord={};
     for(const [id,row] of Object.entries(record)){
-      check(plan.items.some(it=>it.id===id) && Array.isArray(row) && row.length<=plan.rounds);
-      check(row.every(v=>whole(v,qtyMax(namesOf(id,data).unit))));
-      if(row.length)newRecord[id]=row;
+      const item=plan.items.find(it=>it.id===id);
+      check(item && Array.isArray(row) && row.length<=plannedSets(item,plan));
+      const unit=namesOf(id,data).unit;
+      check(row.every(v=>validSet(v,unit)));
+      if(row.length)newRecord[id]=row.map(v=>{
+        if(typeof v==='number')return v;
+        data.format='temp-3';
+        return makeSet(v.qty,v.kg);
+      });
     }
     if(Object.keys(newRecord).length)data.days[key]=newRecord;
   }
@@ -217,7 +285,7 @@ function invalidateSummary(){summaryMemo=null;}
 function milestones(){
   if(summaryMemo && summaryMemo.date===today)return summaryMemo;
   const score={date:today,sets:0,rounds:0,reps:0,seconds:0,fullDays:0,activeDays:0,variety:0,streak:0,bestStreak:0,bestRounds:0,
-    days:[],totals:{},best:{},dates:{},unlocked:{},xp:0};
+    days:[],totals:{},best:{},dates:{},heaviest:{},unlocked:{},xp:0};
   let lastWin=null;
   for(const key of Object.keys(state.days).sort()){
     if(key>today) break;
@@ -234,6 +302,11 @@ function milestones(){
       if(it.unit==='s')score.seconds+=it.amount;
       else score.reps+=it.amount;
       if(it.amount>(score.best[it.id]||0)){score.best[it.id]=it.amount;score.dates[it.id]=key;}
+      it.loads.forEach((kg,i)=>{
+        const best=score.heaviest[it.id];
+        if(kg!=null&&(!best||kg>best.kg||kg===best.kg&&it.row[i]>best.qty))
+          score.heaviest[it.id]={kg,qty:it.row[i],date:key};
+      });
     }
     score.variety=Object.keys(score.totals).length;
     if(day.finished){

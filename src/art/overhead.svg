@@ -1,0 +1,20 @@
+<path d="M54 97h88" stroke-width="2.5"/>
+<path d="M80 55h37l-3 17 1 18h-10l-6-21h-2l-5 22H81l3-21Z" fill="#fff"/>
+<path d="m80 53 5-13-15-11-6-15 6-2 12 15 9 3h15l9-4 10-15 7 3-6 15-13 12 4 13Z" fill="#fff"/>
+<path d="m88 29 10 3 11-3 7 11-4 6 3 11H82l3-12-5-6Z" fill="#c1fa58"/>
+<path d="m89 45 2 7m13 1 5-3" stroke-width="1.9"/>
+<path d="m87 18 2-5 9-3 10 5 1 9-4 6-1 4-6 3-6-4-1-4Z" fill="#fff"/>
+<path d="M89 25q-8-10 0-13 3-5 12-3l7-1q7 2 0 10l-7-2q-4 4-10 3Z" fill="#191a18"/>
+<path d="M95 23v.5m7-.5v.5m-6 5h5" stroke-width="1.7"/>
+<path d="M81 55h34l4 14-16 4-5-9-4 9-15-4Z" fill="#191a18"/>
+<path d="M82 66l9 3m15 0 9-3" stroke-width="2" stroke="#fff"/>
+<path d="M82 88h10l-1 7H70q-1-4 5-5Zm23 0h10l7 3q5 1 4 4h-21Z" fill="#191a18"/>
+<path d="m82 82 10 1m14 0 8-1" stroke-width="2"/>
+<path d="M37 9h122v5H37Z" fill="#fff"/>
+<g fill="#191a18">
+ <rect x="43" y="4" width="7" height="17" rx="2"/><rect x="50" y="2" width="9" height="22" rx="2"/>
+ <rect x="146" y="4" width="7" height="17" rx="2"/><rect x="137" y="2" width="9" height="22" rx="2"/>
+</g>
+<path d="M54 6v11m87-11v11" stroke="#c1fa58" stroke-width="1.9"/>
+<path d="M63 14V8l3-3 5 2 2 6-3 4Zm62 2-2-6 4-5 5 2 1 6-3 4Z" fill="#fff" stroke-width="2.3"/>
+<path d="m66 21 7-3m51 0 6 4M51 40l6 2m-5-12 7 4m79 0 6-5m-4 13 7-1" stroke-width="2.2"/>

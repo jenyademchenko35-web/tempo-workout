@@ -2,10 +2,11 @@
   <div class="exercise-top">
     <div class="exercise-info">
       <h2 id="{{id}}-title">{{label}}</h2>
-      <p id="{{id}}-caption"></p>
+      <button class="edit-sets" type="button" id="{{id}}-sets"><span id="{{id}}-caption"></span>{{icon:edit}}</button>
     </div>
     {{art}}
   </div>
+  <button class="logged-load" type="button" hidden id="{{id}}-load"></button>
   <div class="segments" id="{{id}}-segments" role="progressbar" aria-label="{{label}}" aria-valuemin="0"></div>
   <div class="exercise-bottom">
     <div class="totals">

@@ -17,6 +17,10 @@
   <div class="dialog-body">
     <div class="dialog-top"><h2 id="library-title">[[exercises]]</h2><button class="close" data-close aria-label="[[close]]">{{icon:close}}</button></div>
     <button class="wide-btn dark" id="create-own">{{icon:plus}}[[custom]]</button>
+    <div id="library-filter" class="segmented" role="group" aria-label="[[exercises]]">
+      <button type="button" data-equipment="all" aria-pressed="true">[[allMoves]]</button>
+      <button type="button" data-equipment="weights" aria-pressed="false">[[withWeight]]</button>
+    </div>
     <div id="library-options"></div>
   </div>
 </dialog>
@@ -34,12 +38,29 @@
       </div>
       <label class="art-picker">[[illustration]]<select id="custom-art"></select>{{icon:caret}}</label>
     </div>
-    <div class="plan-field">
+    <div class="segmented" id="target-mode" role="group" aria-label="[[sets]]">
+      <button type="button" data-target-mode="same" aria-pressed="true">[[sameSets]]</button>
+      <button type="button" data-target-mode="each" aria-pressed="false">[[eachTarget]]</button>
+    </div>
+    <div id="target-editor" hidden>
+      <div class="targets-head"><span>№</span><span>[[reps]]</span><span>[[weightKg]]</span></div>
+      <div id="target-list"></div>
+      <button type="button" class="add-item" id="target-add">{{icon:plus}}[[addSet]]</button>
+      <p class="compat-note">[[separateCount]]</p>
+    </div>
+    <div class="plan-field" id="uniform-qty">
       <label for="item-qty" id="qty-label">[[eachSet]]</label>
       <div class="stepper">
         <button type="button" id="qty-minus" aria-label="[[less]]">{{icon:minus}}</button>
         <input id="item-qty" type="number" step="1" min="1" max="999" inputmode="numeric" required>
         <button type="button" id="qty-plus" aria-label="[[more]]">{{icon:plus}}</button>
+      </div>
+    </div>
+    <div id="move-load" class="plan-field">
+      <label for="item-kg">[[weight]]<small>[[optionalWeight]]</small></label>
+      <div class="weight-box">
+        <input id="item-kg" type="text" inputmode="decimal" autocomplete="off" placeholder="—" aria-describedby="move-error">
+        <span>[[kg]]</span>
       </div>
     </div>
     <p id="move-note" class="compat-note" hidden></p>

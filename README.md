@@ -19,6 +19,18 @@ Log at least one set on three different days in any seven-day window to unlock *
 3. Check **Progress** for weekly, monthly and yearly totals. Select an exercise to chart it, or tap a personal record to see that day.
 4. Visit **Hero** to pick a look and check your achievements. Each set earns 10 XP, plus 25 XP for finishing a daily plan. Planned rest days preserve your streak.
 
+## Strength training
+
+Open **Plan → Add exercise → Weights** for the bench press, overhead press, deadlift and biceps curl. You can also use weights with your own rep-based exercises. Pick **Per set** to plan different reps and loads for each set. Add or remove rows to vary the number of sets independently of the rest of the routine.
+
+Confirm the reps and total external weight in kilograms when logging each set. Leave the weight blank for a bodyweight set. Tap the pencil on an exercise card to correct a previous entry. **Progress** charts total volume (reps × kg for each logged set with a weight) and the top weight for individual exercises.
+
+## Weekly recap
+
+Under **Progress → Weekly recap**, the current week is compared with the same weekdays one week earlier. Completed weeks use all seven days. The report starts with totals and no personal name. You can opt in to adding up to five exercises, including their names and results. Preview the message before opening Telegram to select a recipient, or copy it instead.
+
+Existing workout backups can still be imported. Backups with per-set goals, new strength exercises or recorded weights require Tempo 3.3 or later.
+
 <a href="https://jenyademchenko35-web.github.io/tempo-workout/en/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/tempo-dark.png">

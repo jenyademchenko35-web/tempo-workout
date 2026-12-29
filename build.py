@@ -15,12 +15,12 @@ def render():
     page=page.replace('{{fonts}}',defs).replace('{{license}}','<!--\n'+(fonts/'OFL.txt').read_text()+'\n-->').replace('{{favicon}}',uri(src/'favicon.svg','image/svg+xml'))
     page=page.replace('{{wordmarks}}',read('brand.svg')+'\n'+read('brand-latin.svg'))
     page=page.replace('{{language-dialog}}',read('language.html'))
-    for tag in ('theme-boot.js','basic.html','challenge.html','progress.html','plan.html','hero.html','workout.html','planner-dialogs.html'):
+    for tag in ('theme-boot.js','basic.html','challenge.html','progress.html','plan.html','hero.html','workout.html','planner-dialogs.html','sets.html','recap.html'):
         page=page.replace('{{'+tag+'}}',read(tag))
     page=page.replace('{{trophy.svg}}',read('art/trophy.svg'))
     page=page.replace('{{channel-url}}',CHANNEL_URL).replace('{{channel-handle}}','@'+CHANNEL_HANDLE)
-    styles='\n'.join(read(f) for f in ('base.css','home.css','planner.css','progress.css','profile.css','workout.css','mobile.css','locales.css','theme.css','challenge.css'))
-    scripts='\n'.join(read(f) for f in ('i18n.js','model.js','core.js','planner.js','progress.js','profile.js','workout.js','language.js','theme.js','challenge.js','app.js'))
+    styles='\n'.join(read(f) for f in ('base.css','home.css','planner.css','progress.css','profile.css','workout.css','mobile.css','locales.css','theme.css','challenge.css','sets.css','recap.css'))
+    scripts='\n'.join(read(f) for f in ('i18n.js','model.js','core.js','planner.js','progress.js','profile.js','workout.js','language.js','theme.js','challenge.js','sets.js','recap.js','app.js'))
     page=page.replace('{{styles}}',styles).replace('{{scripts}}',scripts)
     runner=read('runner.svg')
     deps=re.search(r'<defs>(.*?)</defs>',runner,re.S).group(1)
@@ -34,7 +34,7 @@ def render():
     page=page.replace('{{symbols}}',defs)
     cards=read('exercise.html').replace('{{id}}','@@').replace('{{label}}','').replace('{{art}}','')
     fragments={'runner-template':runner,'face-template':head,'card-template':cards}
-    for art in ['push','abs','squat','plank','lunge','pull','jack','bridge','dumbbell','stopwatch']:
+    for art in ['push','abs','squat','plank','lunge','pull','jack','bridge','bench','overhead','deadlift','curl','dumbbell','stopwatch']:
         if art in ('push','abs'):drawing=read(art+'.svg')
         else:drawing='<svg class="exercise-art '+art+'" viewBox="0 0 196 104" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="#181a18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.65">'+read('art/'+art+'.svg')+'</svg>'
         ET.fromstring(drawing)

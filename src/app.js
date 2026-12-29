@@ -59,6 +59,8 @@ function refreshDay(){
   if(periodFocus===old||periodFocus>today){periodFocus=today;selectedBucket=null;}
   if(activeMonth===firstOf(old)||activeMonth>today)activeMonth=firstOf(today);
   if($('apply-plan').open)$('apply-plan').close();
+  if($('set-log').open)$('set-log').close();
+  for(const id of ['week-share','recap'])if($(id).open)$(id).close();
   if(!draft?.changed)draft=null;
   endSession();invalidateSummary();rerender();nextMidnight();
   notify(t('newDay')+' · '+dateOnly(today));
@@ -86,10 +88,10 @@ $('week').addEventListener('click',event=>{
   const btn=event.target.closest('button[data-day]');if(btn&&!btn.disabled)showDay(btn.dataset.day);
 });
 $('go-today').addEventListener('click',()=>changeView('day'));
-$('add-round').addEventListener('click',()=>mark('round'));
+$('add-round').addEventListener('click',()=>startLog('round'));
 $('undo').addEventListener('click',()=>mark('undo',-1));
 $('off-to-plan').addEventListener('click',()=>changeView('plan',{weekday:weekIndex(today)}));
-bindAppearance();bindLanguages();bindWorkout();bindPlanner();bindProgress();bindProfile();bindSettings();
+bindAppearance();bindLanguages();bindWorkout();bindPlanner();bindProgress();bindProfile();bindSettings();bindSetLog();bindRecap();
 restoreTime();draw();tick();nextMidnight();
 bindChallenge();
 addEventListener('storage',e=>{if(e.key===storeKey||e.key===null)sync();});

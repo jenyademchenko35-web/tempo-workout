@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 // The build embeds all dictionaries so switching languages works offline.
-const translations={"ru":{"brand":"Темп","language":"Язык","automatic":"Как на устройстве","history":"История","weekShort":"Пн,Вт,Ср,Чт,Пт,Сб,Вс","complete":"Цель достигнута","partial":"Частично","thisMonth":"За месяц","todayLink":"К сегодняшней тренировке","settings":"Настройки","weeklyPlan":"План недели","sound":"Сигнал таймера","backup":"Резервная копия","storageNote":"Данные хранятся в этом браузере. Для переноса на другое устройство сохрани копию и загрузи её там.","export":"Сохранить копию","import":"Загрузить","legacy":"Подходят копии из всех версий «Темпа».","restoreTitle":"Загрузить копию?","restoreNote":"Копия заменит текущий план, историю и героя. Можно сначала сохранить копию своих данных.","saveCurrent":"Сохранить текущие данные","replaceData":"Заменить данные","restTimer":"Таймер отдыха","start":"Старт","heroName":"Имя героя","save":"Сохранить","howLevels":"Как растёт герой","perSet":"За каждый подход","perDay":"За весь план дня","streak":"Серия","streakNote":"Заверши все круги в запланированный день, чтобы продлить серию. Выходные её не прерывают.","looksAndAwards":"Облики и достижения","levelNote":"Новые облики открываются с уровнем. Нажми на награду, чтобы узнать её условие. Если исправишь отметку, опыт и награды пересчитаются.","gotIt":"Понятно","award":"Достижение","done":"Готово","closeHistory":"Закрыть историю","prevMonth":"Предыдущий месяц","nextMonth":"Следующий месяц","closeSettings":"Закрыть настройки","close":"Закрыть","minimizeTimer":"Свернуть таймер","restDuration":"Длительность отдыха","resetTimer":"Сбросить таймер","heroPlaceholder":"Например, Темп","removeSet":"Убрать подход","myHero":"Мой герой","howGrow":"Как расти","looks":"Облики","autoLook":"Автовыбор","awards":"Достижения","heroLevel":"Уровень героя","toNextLevel":"До следующего уровня","autoHint":"Надевать последний открытый облик","today":"Сегодня","progress":"Прогресс","plan":"План","hero":"Герой","timer":"Таймер","noScript":"Для работы трекера включи JavaScript в браузере.","dayProgress":"Прогресс дня","undo":"Отменить","roundMany":"кругов","logRound":"Отметить круг","workout":"Тренировка","off":"Выходной","keepStreak":"Серия сохраняется.","editPlan":"Изменить план","sections":"Разделы","tools":"Инструменты","workoutHistory":"История тренировок","weekDays":"Дни недели","roundsDay":"Круги за день","undoLast":"Отменить последнее действие","overall":"Общий прогресс за день","exercises":"Упражнения","repeats":"Расписание повторяется каждую неделю","overview":"Обзор недели","rounds":"Круги","restSec":"Отдых, сек","eachRound":"В каждом круге","order":"Порядок","addMove":"Добавить упражнение","restDay":"День отдыха","offNote":"Этот день не прерывает серию. Упражнения сохранятся, если снова включишь тренировку.","savePlan":"Сохранить план","schedule":"Расписание","selectDay":"Выбрать день для настройки","lessRounds":"Уменьшить число кругов","moreRounds":"Увеличить число кругов","lessRest":"Сократить отдых","moreRest":"Продлить отдых","savedWeek":"Сохранённое расписание на ближайшие семь дней.","unsaved":"План не сохранён","unsavedNote":"Если перейти к другому дню сейчас, изменения пропадут.","backPlan":"Вернуться к плану","discard":"Перейти без сохранения","custom":"Своё упражнение","exercise":"Упражнение","name":"Название","reps":"Повторения","seconds":"Секунды","illustration":"Иллюстрация","eachSet":"За подход","add":"Добавить","whichDays":"На какие дни?","allWeek":"Вся неделя","weekdays":"Будни","movePlaceholder":"Например, подъёмы на носки","setType":"Тип подхода","less":"Уменьшить","more":"Увеличить","removeFromPlan":"Убрать из плана","week":"Неделя","month":"Месяц","year":"Год","records":"Рекорды","allTime":"За всё время","bestStreak":"Лучшая серия","bestRounds":"Кругов за день","fullDays":"Выполнено планов","currentPeriod":"Текущий период","bestDay":"Лучший день","period":"Период","previous":"Предыдущий период","nextPeriod":"Следующий период","metric":"Показатель","dataByDate":"Показатели по датам","startTimer":"Запустить таймер","pause":"Пауза","plus15":"+15 с","next":"Дальше","skipRest":"Пропустить отдых","planComplete":"План выполнен!","myProgress":"Мой прогресс","undoSet":"Отменить подход","exit":"Выйти","minWorkout":"Свернуть тренировку","minKeep":"Свернуть, сохранив прогресс","sets":"Подходы","restart":"В начало","setsN":"подход~подхода~подходов","roundsN":"круг~круга~кругов","daysN":"день~дня~дней","movesN":"упражнение~упражнения~упражнений","repsN":"раз~раза~раз","repetitionsN":"повторение~повторения~повторений","sec":"с","min":"мин","hour":"ч","push":"Отжимания","abs":"Пресс","squat":"Приседания","plank":"Планка","lunge":"Выпады","pull":"Подтягивания","jack":"Прыжки","bridge":"Ягодичный мост","dumbbell":"Гантель","stopwatch":"Секундомер","look_base":"Классика","look_sky":"Волна","look_speed":"Турбо","look_phones":"Ритм","look_cap":"Капитан","look_crown":"Чемпион","look_cosmos":"Космос","award_go":"Старт","award_done":"Первый финиш","award_five":"Дай пять","award_mix":"Универсал","award_chain":"В ритме","award_hundred":"Сотня","award_week":"Великолепная семёрка","award_orbit":"На орбите","award_champ":"Чемпион","goal_go":"Отметь первый подход","goal_done":"Выполни план дня целиком","goal_five":"Заверши 5 кругов за всё время","goal_mix":"Попробуй 3 разных упражнения","goal_chain":"Выполни план 3 тренировочных дня подряд","goal_hundred":"Сделай 100 повторений за всё время","goal_week":"Заверши 7 тренировочных дней","goal_orbit":"Заверши 50 кругов за всё время","goal_champ":"Выполни план 30 дней за всё время","again":"Ещё раз","resume":"Продолжить","return":"Вернуться","timeUp":"Время вышло","repeat":"Повторить","logSet":"Засчитать подход","restOver":"Отдых закончен","confirmSet":"Время вышло. Подтверди подход.","mute":"Выключить сигнал таймера","unmute":"Включить сигнал таймера","rest":"Отдых","finish":"Финиш","roundIndex":"Круг {n} из {total}","setIndex":"Подход {n} из {total}","earnedDay":"+{n} XP за день · Уровень {level}","lastSet":"Последний подход","setDone":"Подход выполнен","earned":"Получено {date}","outOf":"{n} из {total}","preview":"Примерка","level":"Уровень {n}","xpNext":"{xp} XP до уровня {n}","tryOn":"Примерить · с уровня {n}","currentLook":"Текущий облик","chooseLook":"Выбрать облик","previewHint":"«{name}» можно примерить сейчас. Откроется на уровне {n}.","nextLook":"Следующий облик «{name}» откроется на уровне {n}.","allLooks":"Все облики открыты!","restToday":"Сегодня выходной, он не прерывает серию.","xpExample":"Сегодня в плане {sets}. За весь день можно получить {xp} XP.","readError":"Не удалось прочитать историю. Прежние записи не изменены. Новые можно сохранить как копию в настройках.","saveError":"Не удалось сохранить изменения. Перед закрытием сохрани копию в настройках.","macNote":"История и герой хранятся на этом Mac. Сохрани копию, чтобы перенести их на другое устройство или в браузер.","dayPercent":"Выполнено {n}%","yesterday":"Вчера","setsOf":"{sets} по {qty}","setsLeft":"Ещё {sets} по {qty}","addSet":"Добавить подход","offTitle":"Сегодня по плану","great":"Отличная работа!","planDone":"План выполнен","finishRound":"Завершить круг","allDone":"Все круги выполнены","rewards":"Награды","heroAwards":"Герой и достижения","guided":"Тренировка по шагам с таймером отдыха","newLevel":"Новый уровень {n}","unlocked":"Достижение «{name}»","moreAwards":"и ещё {n}","undone":"Отменено","applyTo":"Применить к дням","invalidRounds":"Укажи целое число кругов от 1 до 20.","invalidRest":"Укажи целое число секунд от 0 до 600. Для тренировки без пауз поставь 0.","emptyPlan":"Добавь хотя бы одно упражнение или выбери выходной.","setsDay":"{sets} за день","moveDown":"Переместить вниз","moveUp":"Переместить вверх","already":"Уже в плане","moveNote":"Имя и рисунок изменятся во всех днях. Количество относится к выбранному плану.","repsSet":"Повторов за подход","secsSet":"Секунд за подход","needName":"Введи название упражнения.","duplicate":"Такое упражнение уже есть. Выбери его в списке или измени название.","badQty":"Укажи целое число от 1 до {max}.","restFor":"{time} отдыха","noRest":"без пауз","pickDay":"Выбери хотя бы один день.","defer":"Сегодня уже есть отметки. Для сегодняшнего дня изменения начнут действовать со следующей недели. Остальные выбранные дни обновятся сразу.","todayPlan":"План изменится с сегодняшнего дня. Сделанные повторения сохранятся, объём оставшихся подходов обновится.","weeklyNote":"Это расписание будет повторяться каждую неделю. Прошлые тренировки сохранятся.","onlyDay":"Только {day}","invalidPlan":"План не сохранён. Проверь упражнения и количество подходов. Твои отметки не изменились.","tempPlan":"План изменён на эту сессию","savedDelay":"План сохранён. Сегодняшние отметки на месте","planSaved":"План сохранён","openDay":"Открыть тренировку","openMonth":"Перейти к месяцу","openWeek":"Перейти к неделе","thisWeek":"За неделю","thisYear":"За год","showChart":"Показать на графике","openRecord":"Открыть день рекорда","noPlan":"В этом периоде запланирован отдых.","activeDays":"Дни занятий","restoreCount":"В копии {days} с записями.","badFile":"Не удалось прочитать копию. Выбери JSON, сохранённый в «Темпе».","restored":"План и история восстановлены","sessionOnly":"Данные открыты на эту сессию","newDay":"Новый день","synced":"Обновлено в другом окне","seoTitle":"Темп — трекер домашних тренировок и таймер отдыха","seoDescription":"Записывай подходы, настраивай план на неделю и следи за рекордами. В «Темпе» есть таймер отдыха, достижения и режим без сети. Бесплатно, без регистрации.","promoTitle":"Тренировки в твоём темпе","promoLine":"План недели · Таймер · Рекорды","share":"Скопировать ссылку","shareInfo":"Ссылка открывает трекер без твоих данных.","copied":"Ссылка скопирована","appName":"Темп — трекер тренировок","nativeAbout":"О приложении «Темп»","nativeHide":"Скрыть «Темп»","nativeQuit":"Завершить «Темп»","nativeEdit":"Правка","cut":"Вырезать","copy":"Скопировать","paste":"Вставить","allText":"Выбрать всё","nativeGuided":"Тренировка по шагам","window":"Окно","minimize":"Свернуть","open":"Открыть","theme":"Тема","system":"Система","light":"Светлая","dark":"Тёмная","channelNews":"Челленджи и новости в Telegram","channelName":"«Темп» в Telegram","challenge":"Челлендж","threeOfSeven":"3 из 7","challengeRule":"Отметь хотя бы один подход в три разных дня за любые семь дней. Дни отдыха можно выбирать самому.","look_neon":"Неон","look_newyear":"Новый год","neonGift":"Два облика в награду","neonEarned":"Оба облика открыты!","neonDays":"Тренировочных дней","neonDaysDone":"Три дня засчитаны. Оба облика останутся в коллекции. Выбери, какой надеть.","challengeStart":"Открыть тренировку","wearLook":"Выбрать «{name}»","invite":"Позвать друга","inviteCopy":"Приглашение скопировано","inviteMessage":"Давай в «3 из 7»? Выбираем по одному упражнению и отмечаем хотя бы один подход в три разных дня за неделю. Каждый в своём темпе.","inviteIntro":"Челлендж «3 из 7» — Темп","wd0":"Пн","wd1":"Вт","wd2":"Ср","wd3":"Чт","wd4":"Пт","wd5":"Сб","wd6":"Вс"},"en":{"brand":"Tempo","language":"Language","automatic":"Device language","history":"History","weekShort":"Mon,Tue,Wed,Thu,Fri,Sat,Sun","complete":"Goal met","partial":"In progress","thisMonth":"Month total","todayLink":"Go to today’s workout","settings":"Settings","weeklyPlan":"Weekly plan","sound":"Timer sound","backup":"Backup","storageNote":"Your data stays in this browser. To move it to another device, export a backup and import it there.","export":"Save backup","import":"Import","legacy":"Backups from all Tempo versions are supported.","restoreTitle":"Restore backup?","restoreNote":"This will replace your plan, history and hero. You can save a backup of your current data first.","saveCurrent":"Save current data","replaceData":"Replace data","restTimer":"Rest timer","start":"Start","heroName":"Hero name","save":"Save","howLevels":"How to level up","perSet":"For each set","perDay":"For finishing the day’s plan","streak":"Streak","streakNote":"Finish all rounds on a scheduled workout day to extend your streak. Planned rest days keep it going.","looksAndAwards":"Looks & achievements","levelNote":"Level up to unlock new looks. Tap an achievement to see its goal. Editing a set updates your XP and awards.","gotIt":"Got it","award":"Achievement","done":"Done","closeHistory":"Close history","prevMonth":"Previous month","nextMonth":"Next month","closeSettings":"Close settings","close":"Close","minimizeTimer":"Minimize timer","restDuration":"Rest duration","resetTimer":"Reset timer","heroPlaceholder":"For example, Tempo","removeSet":"Remove set","myHero":"My hero","howGrow":"Leveling up","looks":"Looks","autoLook":"Auto-select","awards":"Achievements","heroLevel":"Hero level","toNextLevel":"To next level","autoHint":"Use the latest unlocked look","today":"Today","progress":"Progress","plan":"Plan","hero":"Hero","timer":"Timer","noScript":"Enable JavaScript to use this tracker.","dayProgress":"Daily progress","undo":"Undo","roundMany":"rounds","logRound":"Log round","workout":"Workout","off":"Day off","keepStreak":"Your streak is safe.","editPlan":"Edit plan","sections":"Sections","tools":"Tools","workoutHistory":"Workout history","weekDays":"Days of the week","roundsDay":"Daily rounds","undoLast":"Undo last action","overall":"Overall daily progress","exercises":"Exercises","repeats":"Your schedule repeats every week","overview":"Week overview","rounds":"Rounds","restSec":"Rest, sec","eachRound":"Each round","order":"Reorder","addMove":"Add exercise","restDay":"Rest day","offNote":"Your streak continues. Your exercises will be here when you switch training back on.","savePlan":"Save plan","schedule":"Schedule","selectDay":"Choose a day to edit","lessRounds":"Fewer rounds","moreRounds":"More rounds","lessRest":"Shorter rest","moreRest":"Longer rest","savedWeek":"Saved schedule for the next seven days.","unsaved":"Unsaved plan","unsavedNote":"Switching days now will discard your changes.","backPlan":"Back to plan","discard":"Discard changes","custom":"Custom exercise","exercise":"Exercise","name":"Name","reps":"Reps","seconds":"Seconds","illustration":"Illustration","eachSet":"Per set","add":"Add","whichDays":"Which days?","allWeek":"All week","weekdays":"Weekdays","movePlaceholder":"e.g. calf raises","setType":"Set type","less":"Decrease","more":"Increase","removeFromPlan":"Remove from plan","week":"Week","month":"Month","year":"Year","records":"Records","allTime":"All time","bestStreak":"Best streak","bestRounds":"Rounds in a day","fullDays":"Daily goals met","currentPeriod":"Current period","bestDay":"Best day","period":"Period","previous":"Previous period","nextPeriod":"Next period","metric":"Metric","dataByDate":"Results by date","startTimer":"Start timer","pause":"Pause","plus15":"+15 s","next":"Up next","skipRest":"Skip rest","planComplete":"Plan complete!","myProgress":"My progress","undoSet":"Undo set","exit":"Exit","minWorkout":"Minimize workout","minKeep":"Minimize and keep progress","sets":"Sets","restart":"Restart","setsN":"set~sets","roundsN":"round~rounds","daysN":"day~days","movesN":"exercise~exercises","repsN":"rep~reps","repetitionsN":"rep~reps","sec":"s","min":"min","hour":"h","push":"Push-ups","abs":"Crunches","squat":"Squats","plank":"Plank","lunge":"Lunges","pull":"Pull-ups","jack":"Jumping jacks","bridge":"Glute bridges","dumbbell":"Dumbbell","stopwatch":"Stopwatch","look_base":"Classic","look_sky":"Wave","look_speed":"Turbo","look_phones":"Rhythm","look_cap":"Captain","look_crown":"Champion","look_cosmos":"Cosmos","award_go":"First step","award_done":"First finish","award_five":"High five","award_mix":"All-rounder","award_chain":"In rhythm","award_hundred":"Triple digits","award_week":"Lucky seven","award_orbit":"In orbit","award_champ":"Champion","goal_go":"Log your first set","goal_done":"Complete a full daily plan","goal_five":"Complete 5 rounds in total","goal_mix":"Try 3 different exercises","goal_chain":"Meet your goal on 3 consecutive training days","goal_hundred":"Log 100 reps in total","goal_week":"Complete 7 training days","goal_orbit":"Complete 50 rounds in total","goal_champ":"Reach your daily goal on 30 days in total","again":"Again","resume":"Resume","return":"Return","timeUp":"Time’s up","repeat":"Repeat","logSet":"Log set","restOver":"Rest complete","confirmSet":"Time’s up. Confirm your set.","mute":"Mute timer","unmute":"Unmute timer","rest":"Rest","finish":"Finish","roundIndex":"Round {n} of {total}","setIndex":"Set {n} of {total}","earnedDay":"+{n} XP today · Level {level}","lastSet":"Last set","setDone":"Set complete","earned":"Earned {date}","outOf":"{n} of {total}","preview":"Preview","level":"Level {n}","xpNext":"{xp} XP to level {n}","tryOn":"Try on · Level {n}","currentLook":"Current look","chooseLook":"Choose look","previewHint":"Preview “{name}” now. It unlocks at level {n}.","nextLook":"Unlock “{name}” at level {n}.","allLooks":"All looks unlocked!","restToday":"Today is a rest day. Your streak continues.","xpExample":"Today’s plan has {sets}. Finish it to earn {xp} XP in total.","readError":"Couldn’t read your history. Existing records are unchanged. Save a copy of new entries in Settings.","saveError":"Couldn’t save changes. Export a backup in Settings before closing.","macNote":"Your history and hero stay on this Mac. Save a backup to transfer them to a browser or another device.","dayPercent":"{n}% complete","yesterday":"Yesterday","setsOf":"{sets} of {qty}","setsLeft":"{sets} of {qty} left","addSet":"Add a set","offTitle":"Today’s plan","great":"Great work!","planDone":"Plan complete","finishRound":"Finish round","allDone":"All rounds complete","rewards":"Rewards","heroAwards":"Hero and achievements","guided":"Guided workout with rest timer","newLevel":"Level {n} unlocked","unlocked":"Unlocked “{name}”","moreAwards":"and {n} more","undone":"Undone","applyTo":"Choose days","invalidRounds":"Enter a whole number of rounds from 1 to 20.","invalidRest":"Enter 0 to 600 whole seconds. Use 0 for no rest.","emptyPlan":"Add an exercise or choose a rest day.","setsDay":"{sets} per day","moveDown":"Move down","moveUp":"Move up","already":"In your plan","moveNote":"The name and picture change everywhere. The amount applies to the selected plan.","repsSet":"Reps per set","secsSet":"Seconds per set","needName":"Enter an exercise name.","duplicate":"That exercise already exists. Select it from the list or choose another name.","badQty":"Enter a whole number from 1 to {max}.","restFor":"{time} rest","noRest":"no rest","pickDay":"Choose at least one day.","defer":"You’ve already logged sets today. Changes for this weekday start next week. Other selected days update now.","todayPlan":"The plan changes today. Logged sets stay as they are. The remaining sets will use the new targets.","weeklyNote":"This schedule repeats weekly. Past workouts stay unchanged.","onlyDay":"{day} only","invalidPlan":"Plan not saved. Check your exercises and set counts. Your logs are unchanged.","tempPlan":"Plan changed for this session","savedDelay":"Plan saved. Today’s sets are unchanged","planSaved":"Plan saved","openDay":"Open workout","openMonth":"View month","openWeek":"View week","thisWeek":"Week total","thisYear":"Year total","showChart":"Show on chart","openRecord":"Open record day","noPlan":"This is a planned rest period.","activeDays":"Active days","restoreCount":"This backup contains {days} of history.","badFile":"Couldn’t read this backup. Choose a JSON file exported from Tempo.","restored":"Plan and history restored","sessionOnly":"Loaded for this session only","newDay":"New day","synced":"Updated in another window","seoTitle":"Tempo — Home Workout Tracker & Rest Timer","seoDescription":"Log sets, plan your week and track personal records. Tempo is a free workout tracker with a rest timer, achievements and offline access. No sign-up needed.","promoTitle":"Train at your own pace","promoLine":"Weekly plan · Timer · Records","share":"Copy app link","shareInfo":"The link opens the app without your data.","copied":"Link copied","appName":"Tempo — Workout Tracker","nativeAbout":"About Tempo","nativeHide":"Hide Tempo","nativeQuit":"Quit Tempo","nativeEdit":"Edit","cut":"Cut","copy":"Copy","paste":"Paste","allText":"Select All","nativeGuided":"Guided Workout","window":"Window","minimize":"Minimize","open":"Open","theme":"Theme","system":"System","light":"Light","dark":"Dark","channelNews":"Challenges and updates on Telegram","channelName":"Tempo on Telegram","challenge":"Challenge","threeOfSeven":"3 in 7","challengeRule":"Log at least one set on three different days in any seven-day window. Rest whenever you like.","look_neon":"Neon","look_newyear":"New Year","neonGift":"Earn both looks","neonEarned":"Both looks unlocked!","neonDays":"Training days","neonDaysDone":"Three days logged. Both looks are yours to keep. Choose one to wear.","challengeStart":"Go to workout","wearLook":"Wear {name}","invite":"Invite a friend","inviteCopy":"Invitation copied","inviteMessage":"Join me for 3 in 7! Let’s each pick an exercise and log a set on three different days in a week, at our own pace.","inviteIntro":"3 in 7 challenge — Tempo","wd0":"Mon","wd1":"Tue","wd2":"Wed","wd3":"Thu","wd4":"Fri","wd5":"Sat","wd6":"Sun"},"de":{"brand":"Tempo","language":"Sprache","automatic":"Gerätesprache","history":"Verlauf","weekShort":"Mo,Di,Mi,Do,Fr,Sa,So","complete":"Ziel erreicht","partial":"Teilweise","thisMonth":"Im Monat","todayLink":"Zum heutigen Training","settings":"Einstellungen","weeklyPlan":"Wochenplan","sound":"Timer-Ton","backup":"Datensicherung","storageNote":"Deine Daten bleiben in diesem Browser. Für den Gerätewechsel exportiere eine Sicherung und importiere sie auf dem neuen Gerät.","export":"Sichern","import":"Importieren","legacy":"Sicherungen aus allen Tempo-Versionen sind kompatibel.","restoreTitle":"Daten laden?","restoreNote":"Der Import ersetzt deinen Plan, deinen Verlauf und deine Figur. Du kannst vorher eine Sicherung erstellen.","saveCurrent":"Aktuelle Daten sichern","replaceData":"Daten ersetzen","restTimer":"Pausentimer","start":"Start","heroName":"Name der Figur","save":"Speichern","howLevels":"So steigst du auf","perSet":"Pro Satz","perDay":"Für den ganzen Tagesplan","streak":"Serie","streakNote":"Schließe an jedem Trainingstag alle Runden ab, um deine Serie zu verlängern. Geplante Ruhetage unterbrechen sie nicht.","looksAndAwards":"Outfits und Erfolge","levelNote":"Mit höheren Leveln schaltest du Outfits frei. Tippe auf einen Erfolg, um das Ziel zu sehen. Bei Korrekturen werden XP und Erfolge neu berechnet.","gotIt":"Verstanden","award":"Erfolg","done":"Fertig","closeHistory":"Verlauf schließen","prevMonth":"Vorheriger Monat","nextMonth":"Nächster Monat","closeSettings":"Einstellungen schließen","close":"Schließen","minimizeTimer":"Timer minimieren","restDuration":"Pausenlänge","resetTimer":"Timer zurücksetzen","heroPlaceholder":"Zum Beispiel Tempo","removeSet":"Satz entfernen","myHero":"Meine Figur","howGrow":"Level-Info","looks":"Outfits","autoLook":"Automatisch","awards":"Erfolge","heroLevel":"Level der Figur","toNextLevel":"Bis zum nächsten Level","autoHint":"Neuestes freigeschaltetes Outfit tragen","today":"Heute","progress":"Fortschritt","plan":"Plan","hero":"Figur","timer":"Timer","noScript":"Aktiviere JavaScript in deinem Browser, um den Tracker zu nutzen.","dayProgress":"Tagesfortschritt","undo":"Zurück","roundMany":"Runden","logRound":"Runde zählen","workout":"Training","off":"Ruhetag","keepStreak":"Deine Serie bleibt erhalten.","editPlan":"Plan ändern","sections":"Bereiche","tools":"Werkzeuge","workoutHistory":"Trainingsverlauf","weekDays":"Wochentage","roundsDay":"Runden pro Tag","undoLast":"Letzte Aktion rückgängig machen","overall":"Gesamter Tagesfortschritt","exercises":"Übungen","repeats":"Dein Plan wiederholt sich wöchentlich","overview":"Wochenübersicht","rounds":"Runden","restSec":"Pause, Sek.","eachRound":"Pro Runde","order":"Sortieren","addMove":"Übung hinzufügen","restDay":"Ruhetag","offNote":"Deine Serie bleibt erhalten. Wenn du das Training wieder einschaltest, sind deine Übungen noch da.","savePlan":"Plan speichern","schedule":"Zeitplan","selectDay":"Tag zum Bearbeiten auswählen","lessRounds":"Weniger Runden","moreRounds":"Mehr Runden","lessRest":"Pause verkürzen","moreRest":"Pause verlängern","savedWeek":"Gespeicherter Plan für die nächsten sieben Tage.","unsaved":"Nicht gespeichert","unsavedNote":"Beim Wechsel zu einem anderen Tag gehen deine Änderungen verloren.","backPlan":"Zurück zum Plan","discard":"Änderungen verwerfen","custom":"Eigene Übung","exercise":"Übung","name":"Name","reps":"Wiederholungen","seconds":"Sekunden","illustration":"Illustration","eachSet":"Pro Satz","add":"Hinzufügen","whichDays":"Welche Tage?","allWeek":"Alle Tage","weekdays":"Mo–Fr","movePlaceholder":"Z. B. Wadenheben","setType":"Art des Satzes","less":"Verringern","more":"Erhöhen","removeFromPlan":"Aus dem Plan entfernen","week":"Woche","month":"Monat","year":"Jahr","records":"Rekorde","allTime":"Insgesamt","bestStreak":"Längste Serie","bestRounds":"Runden am Tag","fullDays":"Tagesziele erreicht","currentPeriod":"Aktuell","bestDay":"Bester Tag","period":"Zeitraum","previous":"Vorheriger Zeitraum","nextPeriod":"Nächster Zeitraum","metric":"Messwert","dataByDate":"Werte nach Datum","startTimer":"Timer starten","pause":"Pause","plus15":"+15 s","next":"Als Nächstes","skipRest":"Pause überspringen","planComplete":"Ziel erreicht!","myProgress":"Mein Fortschritt","undoSet":"Satz zurücknehmen","exit":"Beenden","minWorkout":"Training minimieren","minKeep":"Minimieren und Fortschritt behalten","sets":"Sätze","restart":"Neu starten","setsN":"Satz~Sätze","roundsN":"Runde~Runden","daysN":"Tag~Tage","movesN":"Übung~Übungen","repsN":"Wdh.~Wdh.","repetitionsN":"Wiederholung~Wiederholungen","sec":"s","min":"min","hour":"h","push":"Liegestütze","abs":"Crunches","squat":"Kniebeugen","plank":"Unterarmstütz","lunge":"Ausfallschritte","pull":"Klimmzüge","jack":"Hampelmänner","bridge":"Beckenheben","dumbbell":"Hantel","stopwatch":"Stoppuhr","look_base":"Klassik","look_sky":"Welle","look_speed":"Turbo","look_phones":"Beat","look_cap":"Kapitän","look_crown":"Champion","look_cosmos":"Kosmos","award_go":"Los geht’s","award_done":"Erstes Ziel","award_five":"High Five","award_mix":"Allrounder","award_chain":"Im Takt","award_hundred":"Hunderter","award_week":"Glückszahl 7","award_orbit":"Im Orbit","award_champ":"Champion","goal_go":"Trage deinen ersten Satz ein","goal_done":"Schließe einen ganzen Tagesplan ab","goal_five":"Schließe insgesamt 5 Runden ab","goal_mix":"Probiere 3 verschiedene Übungen aus","goal_chain":"Erreiche dein Ziel an 3 Trainingstagen in Folge","goal_hundred":"Schaffe insgesamt 100 Wiederholungen","goal_week":"Schließe 7 Trainingstage ab","goal_orbit":"Schließe insgesamt 50 Runden ab","goal_champ":"Erreiche an insgesamt 30 Tagen dein Tagesziel","again":"Erneut","resume":"Fortsetzen","return":"Zurück","timeUp":"Zeit ist um","repeat":"Wiederholen","logSet":"Satz zählen","restOver":"Pause vorbei","confirmSet":"Zeit ist um. Bestätige deinen Satz.","mute":"Timer stummschalten","unmute":"Timer-Ton einschalten","rest":"Pause","finish":"Ziel","roundIndex":"Runde {n} von {total}","setIndex":"Satz {n} von {total}","earnedDay":"+{n} XP heute · Level {level}","lastSet":"Letzter Satz","setDone":"Satz geschafft","earned":"Erreicht am {date}","outOf":"{n} von {total}","preview":"Vorschau","level":"Level {n}","xpNext":"{xp} XP bis Level {n}","tryOn":"Anprobieren · Ab Level {n}","currentLook":"Aktuelles Outfit","chooseLook":"Outfit wählen","previewHint":"Du probierst „{name}“ an. Ab Level {n} verfügbar.","nextLook":"„{name}“ wird auf Level {n} freigeschaltet.","allLooks":"Alle Outfits freigeschaltet!","restToday":"Heute ist Ruhetag. Deine Serie bleibt erhalten.","xpExample":"Für heute sind {sets} geplant. Insgesamt kannst du {xp} XP verdienen.","readError":"Verlauf nicht lesbar. Vorhandene Einträge bleiben unverändert. Sichere neue Daten über die Einstellungen.","saveError":"Änderungen nicht gespeichert. Sichere die Daten vor dem Schließen über die Einstellungen.","macNote":"Dein Verlauf und deine Figur bleiben auf diesem Mac. Über eine Sicherung kannst du sie in einen Browser oder auf ein anderes Gerät übertragen.","dayPercent":"{n} % geschafft","yesterday":"Gestern","setsOf":"{sets} à {qty}","setsLeft":"Noch {sets} à {qty}","addSet":"Satz hinzufügen","offTitle":"Heute geplant","great":"Gut gemacht!","planDone":"Ziel erreicht","finishRound":"Abschließen","allDone":"Alle Runden geschafft","rewards":"Erfolge","heroAwards":"Figur und Erfolge","guided":"Geführtes Training mit Pausentimer","newLevel":"Level {n} erreicht","unlocked":"Erfolg „{name}“","moreAwards":"und {n} weitere","undone":"Rückgängig gemacht","applyTo":"Tage wählen","invalidRounds":"Gib eine ganze Rundenzahl von 1 bis 20 ein.","invalidRest":"Gib 0 bis 600 Sekunden als ganze Zahl ein. Wähle 0 für ein Training ohne Pause.","emptyPlan":"Füge eine Übung hinzu oder wähle einen Ruhetag.","setsDay":"{sets} pro Tag","moveDown":"Nach unten","moveUp":"Nach oben","already":"Bereits im Plan","moveNote":"Name und Bild ändern sich für alle Tage. Die Anzahl gilt für den gewählten Plan.","repsSet":"Wdh. pro Satz","secsSet":"Sekunden pro Satz","needName":"Gib einen Übungsnamen ein.","duplicate":"Die Übung existiert bereits. Wähle sie in der Liste oder ändere den Namen.","badQty":"Gib eine ganze Zahl von 1 bis {max} ein.","restFor":"{time} Pause","noRest":"ohne Pause","pickDay":"Wähle mindestens einen Tag.","defer":"Du hast heute bereits Sätze erfasst. Für diesen Wochentag gilt die Änderung ab nächster Woche, für die anderen ab sofort.","todayPlan":"Der Plan gilt ab heute. Erfasste Sätze bleiben erhalten. Für die übrigen Sätze gelten die neuen Ziele.","weeklyNote":"Dieser Plan wiederholt sich wöchentlich. Vergangene Trainings bleiben erhalten.","onlyDay":"Nur {day}","invalidPlan":"Plan nicht gespeichert. Prüfe Übungen und Sätze. Deine Einträge bleiben erhalten.","tempPlan":"Plan für diese Sitzung geändert","savedDelay":"Plan gespeichert. Heutige Einträge bleiben erhalten","planSaved":"Plan gespeichert","openDay":"Training öffnen","openMonth":"Monat anzeigen","openWeek":"Woche anzeigen","thisWeek":"Pro Woche","thisYear":"Im Jahr","showChart":"Im Diagramm zeigen","openRecord":"Rekordtag öffnen","noPlan":"In diesem Zeitraum ist Erholung geplant.","activeDays":"Aktive Tage","restoreCount":"Die Sicherung enthält Einträge für {days}.","badFile":"Sicherung nicht lesbar. Wähle eine aus Tempo exportierte JSON-Datei.","restored":"Plan und Verlauf wiederhergestellt","sessionOnly":"Nur für diese Sitzung geladen","newDay":"Neuer Tag","synced":"In anderem Fenster aktualisiert","seoTitle":"Tempo – Trainingsplan und Pausentimer für zu Hause","seoDescription":"Plane dein Training, erfasse Sätze und verfolge deine Bestleistungen. Tempo bietet Pausentimer und Erfolge, auch offline. Kostenlos und ohne Anmeldung.","promoTitle":"Dein Training, dein Tempo","promoLine":"Wochenplan · Timer · Rekorde","share":"Link kopieren","shareInfo":"Der Link öffnet die App ohne deine Daten.","copied":"Link kopiert","appName":"Tempo – Trainingstagebuch","nativeAbout":"Über Tempo","nativeHide":"Tempo ausblenden","nativeQuit":"Tempo beenden","nativeEdit":"Bearbeiten","cut":"Ausschneiden","copy":"Kopieren","paste":"Einsetzen","allText":"Alles auswählen","nativeGuided":"Geführtes Training","window":"Fenster","minimize":"Minimieren","open":"Öffnen","theme":"Design","system":"System","light":"Hell","dark":"Dunkel","channelNews":"Challenges und News auf Telegram","channelName":"Tempo auf Telegram","challenge":"Challenge","threeOfSeven":"3 aus 7","challengeRule":"Trage in sieben Tagen an drei verschiedenen Tagen mindestens einen Satz ein. Die Ruhetage wählst du selbst.","look_neon":"Neon","look_newyear":"Neujahr","neonGift":"Zwei Outfits als Belohnung","neonEarned":"Beide Outfits freigeschaltet!","neonDays":"Trainingstage","neonDaysDone":"Drei Tage geschafft. Beide Outfits bleiben in deiner Sammlung. Wähle eins aus.","challengeStart":"Zum Training","wearLook":"{name} anziehen","invite":"Einladen","inviteCopy":"Einladung kopiert","inviteMessage":"Mach mit bei 3 aus 7! Wir wählen je eine Übung und tragen an drei Tagen in einer Woche einen Satz ein. Jeder im eigenen Tempo.","inviteIntro":"3 aus 7 – Tempo","wd0":"Mo","wd1":"Di","wd2":"Mi","wd3":"Do","wd4":"Fr","wd5":"Sa","wd6":"So"},"es":{"brand":"Tempo","language":"Idioma","automatic":"Idioma del dispositivo","history":"Historial","weekShort":"Lun,Mar,Mié,Jue,Vie,Sáb,Dom","complete":"Meta cumplida","partial":"Parcial","thisMonth":"Este mes","todayLink":"Entrenamiento de hoy","settings":"Ajustes","weeklyPlan":"Plan semanal","sound":"Sonido del temporizador","backup":"Copia de seguridad","storageNote":"Tus datos se guardan en este navegador. Para pasarlos a otro dispositivo, exporta una copia e impórtala allí.","export":"Guardar copia","import":"Importar","legacy":"Acepta copias de todas las versiones de Tempo.","restoreTitle":"¿Restaurar copia?","restoreNote":"La copia sustituirá tu plan, historial y personaje. Primero puedes guardar tus datos actuales.","saveCurrent":"Guardar datos actuales","replaceData":"Reemplazar datos","restTimer":"Temporizador de descanso","start":"Iniciar","heroName":"Nombre del personaje","save":"Guardar","howLevels":"Cómo subir de nivel","perSet":"Por cada serie","perDay":"Por completar el plan del día","streak":"Racha","streakNote":"Completa todas las rondas en los días de entrenamiento para alargar tu racha. Los descansos programados la mantienen.","looksAndAwards":"Estilos y logros","levelNote":"Sube de nivel para desbloquear estilos. Toca un logro para ver su objetivo. Si corriges una serie, se actualizan los XP y los logros.","gotIt":"Entendido","award":"Logro","done":"Listo","closeHistory":"Cerrar historial","prevMonth":"Mes anterior","nextMonth":"Mes siguiente","closeSettings":"Cerrar ajustes","close":"Cerrar","minimizeTimer":"Minimizar temporizador","restDuration":"Tiempo de descanso","resetTimer":"Reiniciar temporizador","heroPlaceholder":"Por ejemplo, Tempo","removeSet":"Eliminar serie","myHero":"Mi personaje","howGrow":"Subir de nivel","looks":"Estilos","autoLook":"Automático","awards":"Logros","heroLevel":"Nivel del personaje","toNextLevel":"Hasta el siguiente nivel","autoHint":"Usar el último estilo desbloqueado","today":"Hoy","progress":"Progreso","plan":"Plan","hero":"Héroe","timer":"Temporizador","noScript":"Activa JavaScript en tu navegador para usar la aplicación.","dayProgress":"Progreso de hoy","undo":"Deshacer","roundMany":"rondas","logRound":"Anotar ronda","workout":"Entrenar","off":"Descanso","keepStreak":"Tu racha se mantiene.","editPlan":"Editar plan","sections":"Secciones","tools":"Herramientas","workoutHistory":"Historial de entrenamientos","weekDays":"Días de la semana","roundsDay":"Rondas del día","undoLast":"Deshacer la última acción","overall":"Progreso total del día","exercises":"Ejercicios","repeats":"El plan se repite cada semana","overview":"Vista semanal","rounds":"Rondas","restSec":"Pausa, s","eachRound":"En cada ronda","order":"Reordenar","addMove":"Añadir ejercicio","restDay":"Día de descanso","offNote":"Conservas tu racha. Tus ejercicios seguirán aquí si reactivas el entrenamiento.","savePlan":"Guardar plan","schedule":"Horario","selectDay":"Elegir un día para editar","lessRounds":"Menos rondas","moreRounds":"Más rondas","lessRest":"Acortar el descanso","moreRest":"Alargar el descanso","savedWeek":"Plan guardado para los próximos siete días.","unsaved":"Plan sin guardar","unsavedNote":"Si cambias de día ahora, perderás los cambios.","backPlan":"Volver al plan","discard":"Descartar cambios","custom":"Ejercicio propio","exercise":"Ejercicio","name":"Nombre","reps":"Repeticiones","seconds":"Segundos","illustration":"Ilustración","eachSet":"Por serie","add":"Añadir","whichDays":"¿Qué días?","allWeek":"Toda la semana","weekdays":"Lun–Vie","movePlaceholder":"Ej. elevación de talones","setType":"Tipo de serie","less":"Reducir","more":"Aumentar","removeFromPlan":"Quitar del plan","week":"Semana","month":"Mes","year":"Año","records":"Récords","allTime":"Histórico","bestStreak":"Mejor racha","bestRounds":"Rondas en un día","fullDays":"Metas cumplidas","currentPeriod":"Periodo actual","bestDay":"Mejor día","period":"Periodo","previous":"Periodo anterior","nextPeriod":"Periodo siguiente","metric":"Métrica","dataByDate":"Resultados por fecha","startTimer":"Iniciar temporizador","pause":"Pausa","plus15":"+15 s","next":"Siguiente","skipRest":"Saltar descanso","planComplete":"¡Plan completado!","myProgress":"Mi progreso","undoSet":"Deshacer serie","exit":"Salir","minWorkout":"Minimizar entrenamiento","minKeep":"Minimizar y guardar el progreso","sets":"Series","restart":"Reiniciar","setsN":"serie~series","roundsN":"ronda~rondas","daysN":"día~días","movesN":"ejercicio~ejercicios","repsN":"rep.~reps.","repetitionsN":"repetición~repeticiones","sec":"s","min":"min","hour":"h","push":"Flexiones","abs":"Abdominales","squat":"Sentadillas","plank":"Plancha","lunge":"Zancadas","pull":"Dominadas","jack":"Saltos de tijera","bridge":"Puente de glúteos","dumbbell":"Mancuerna","stopwatch":"Cronómetro","look_base":"Clásico","look_sky":"Ola","look_speed":"Turbo","look_phones":"Ritmo","look_cap":"Capitán","look_crown":"Campeón","look_cosmos":"Cosmos","award_go":"Primer paso","award_done":"Primera meta","award_five":"Choca esos cinco","award_mix":"Todoterreno","award_chain":"A buen ritmo","award_hundred":"Un centenar","award_week":"Siete días","award_orbit":"En órbita","award_champ":"Campeón","goal_go":"Registra tu primera serie","goal_done":"Completa el plan de un día","goal_five":"Completa 5 rondas en total","goal_mix":"Prueba 3 ejercicios diferentes","goal_chain":"Cumple tu meta 3 días de entrenamiento seguidos","goal_hundred":"Haz 100 repeticiones en total","goal_week":"Completa 7 días de entrenamiento","goal_orbit":"Completa 50 rondas en total","goal_champ":"Cumple tu meta diaria 30 veces","again":"Otra vez","resume":"Continuar","return":"Volver","timeUp":"Se acabó el tiempo","repeat":"Repetir","logSet":"Registrar serie","restOver":"Fin del descanso","confirmSet":"Se acabó el tiempo. Confirma la serie.","mute":"Silenciar temporizador","unmute":"Activar sonido del temporizador","rest":"Pausa","finish":"Fin","roundIndex":"Ronda {n} de {total}","setIndex":"Serie {n} de {total}","earnedDay":"+{n} XP hoy · Nivel {level}","lastSet":"Última serie","setDone":"Serie completada","earned":"Logrado el {date}","outOf":"{n} de {total}","preview":"Vista previa","level":"Nivel {n}","xpNext":"{xp} XP para el nivel {n}","tryOn":"Probar · Nivel {n}","currentLook":"Estilo actual","chooseLook":"Elegir estilo","previewHint":"Estás probando «{name}». Se desbloquea en el nivel {n}.","nextLook":"El estilo «{name}» se desbloquea en el nivel {n}.","allLooks":"¡Todos los estilos desbloqueados!","restToday":"Hoy toca descansar. Tu racha se mantiene.","xpExample":"Hoy tienes {sets}. Completa el plan para ganar {xp} XP en total.","readError":"No se pudo leer el historial. Los registros anteriores siguen intactos. Guarda una copia de los nuevos en Ajustes.","saveError":"No se guardaron los cambios. Exporta una copia en Ajustes antes de cerrar.","macNote":"Tu historial y tu personaje se guardan en este Mac. Guarda una copia para pasarlos al navegador o a otro dispositivo.","dayPercent":"{n} % completado","yesterday":"Ayer","setsOf":"{sets} de {qty}","setsLeft":"Quedan {sets} de {qty}","addSet":"Añadir serie","offTitle":"Plan de hoy","great":"¡Muy bien!","planDone":"Meta cumplida","finishRound":"Cerrar ronda","allDone":"Todas las rondas listas","rewards":"Premios","heroAwards":"Personaje y logros","guided":"Entrenamiento guiado con temporizador de descanso","newLevel":"Nivel {n} desbloqueado","unlocked":"Logro «{name}»","moreAwards":"y {n} más","undone":"Acción deshecha","applyTo":"Elegir días","invalidRounds":"Introduce un número entero de rondas entre 1 y 20.","invalidRest":"Introduce entre 0 y 600 segundos sin decimales. Usa 0 para entrenar sin pausas.","emptyPlan":"Añade un ejercicio o elige un día de descanso.","setsDay":"{sets} al día","moveDown":"Bajar","moveUp":"Subir","already":"Ya en tu plan","moveNote":"El nombre y la imagen se actualizan en todos los días. La cantidad se aplica al plan seleccionado.","repsSet":"Reps. por serie","secsSet":"Segundos por serie","needName":"Escribe un nombre para el ejercicio.","duplicate":"Ese ejercicio ya existe. Elígelo en la lista o cambia el nombre.","badQty":"Escribe un número entero del 1 al {max}.","restFor":"{time} de descanso","noRest":"sin descansos","pickDay":"Elige al menos un día.","defer":"Ya has anotado series hoy. Para este día los cambios se aplicarán la próxima semana. Los demás días seleccionados se actualizan ahora.","todayPlan":"El plan cambia desde hoy. Se conservan las series completadas. Las que faltan usarán los nuevos objetivos.","weeklyNote":"El plan se repite cada semana. Los entrenamientos anteriores se mantienen.","onlyDay":"Solo {day}","invalidPlan":"No se guardó el plan. Revisa los ejercicios y las series. Tus registros siguen intactos.","tempPlan":"Plan modificado para esta sesión","savedDelay":"Plan guardado. Se mantienen los registros de hoy","planSaved":"Plan guardado","openDay":"Abrir entrenamiento","openMonth":"Ver mes","openWeek":"Ver semana","thisWeek":"Semana","thisYear":"Año","showChart":"Mostrar en el gráfico","openRecord":"Ver día del récord","noPlan":"Hay descanso programado para este periodo.","activeDays":"Días activos","restoreCount":"La copia contiene {days} de actividad.","badFile":"No se pudo leer la copia. Elige un archivo JSON exportado desde Tempo.","restored":"Plan e historial restaurados","sessionOnly":"Datos cargados para esta sesión","newDay":"Nuevo día","synced":"Actualizado en otra ventana","seoTitle":"Tempo — Registro de entrenamientos en casa","seoDescription":"Planifica la semana, registra tus series y sigue tus récords. Tempo incluye temporizador de descanso y logros. Gratis, sin registro y sin conexión.","promoTitle":"Entrena a tu ritmo","promoLine":"Plan semanal · Tiempo · Récords","share":"Copiar enlace","shareInfo":"El enlace abre la aplicación sin tus datos.","copied":"Enlace copiado","appName":"Tempo — Diario de entrenamiento","nativeAbout":"Acerca de Tempo","nativeHide":"Ocultar Tempo","nativeQuit":"Salir de Tempo","nativeEdit":"Edición","cut":"Cortar","copy":"Copiar","paste":"Pegar","allText":"Seleccionar todo","nativeGuided":"Entrenamiento guiado","window":"Ventana","minimize":"Minimizar","open":"Abrir","theme":"Tema","system":"Sistema","light":"Claro","dark":"Oscuro","channelNews":"Retos y novedades en Telegram","channelName":"Tempo en Telegram","challenge":"Reto","threeOfSeven":"3 de 7","challengeRule":"Registra al menos una serie en tres días distintos de un periodo de siete días. Elige cuándo descansar.","look_neon":"Neón","look_newyear":"Año Nuevo","neonGift":"Gana dos estilos","neonEarned":"¡Dos estilos desbloqueados!","neonDays":"Días de entrenamiento","neonDaysDone":"Has completado tres días. Los dos estilos se quedan en tu colección. Elige uno.","challengeStart":"Ir al entrenamiento","wearLook":"Usar {name}","invite":"Invitar a alguien","inviteCopy":"Invitación copiada","inviteMessage":"¿Hacemos el reto 3 de 7? Elige un ejercicio y registra una serie tres días de la semana, a tu ritmo.","inviteIntro":"Reto 3 de 7 — Tempo","wd0":"Lun","wd1":"Mar","wd2":"Mié","wd3":"Jue","wd4":"Vie","wd5":"Sáb","wd6":"Dom"},"fr":{"brand":"Tempo","language":"Langue","automatic":"Langue de l’appareil","history":"Historique","weekShort":"Lun,Mar,Mer,Jeu,Ven,Sam,Dim","complete":"Objectif atteint","partial":"En partie","thisMonth":"Ce mois","todayLink":"Séance du jour","settings":"Réglages","weeklyPlan":"Ma semaine","sound":"Son du minuteur","backup":"Sauvegarde","storageNote":"Tes données restent dans ce navigateur. Pour les transférer, exporte une sauvegarde et importe-la sur l’autre appareil.","export":"Sauvegarder","import":"Importer","legacy":"Les sauvegardes de toutes les versions de Tempo sont compatibles.","restoreTitle":"Restaurer la copie ?","restoreNote":"Cette copie remplacera ton programme, ton historique et ton personnage. Tu peux d’abord sauvegarder tes données actuelles.","saveCurrent":"Sauvegarder mes données","replaceData":"Remplacer les données","restTimer":"Minuteur de repos","start":"Démarrer","heroName":"Nom du personnage","save":"Enregistrer","howLevels":"Monter de niveau","perSet":"Par série","perDay":"Pour la séance complète","streak":"Série de jours","streakNote":"Termine tous les tours d’une journée d’entraînement pour prolonger ta série. Les jours de repos prévus la préservent.","looksAndAwards":"Styles et succès","levelNote":"Monte de niveau pour débloquer de nouveaux styles. Touche un succès pour voir son objectif. Si tu corriges une série, tes XP et tes succès sont recalculés.","gotIt":"Compris","award":"Succès","done":"Terminé","closeHistory":"Fermer l’historique","prevMonth":"Mois précédent","nextMonth":"Mois suivant","closeSettings":"Fermer les réglages","close":"Fermer","minimizeTimer":"Réduire le minuteur","restDuration":"Durée du repos","resetTimer":"Réinitialiser le minuteur","heroPlaceholder":"Par exemple, Tempo","removeSet":"Retirer une série","myHero":"Mon perso","howGrow":"Niveaux","looks":"Styles","autoLook":"Auto","awards":"Succès","heroLevel":"Niveau du personnage","toNextLevel":"Vers le prochain niveau","autoHint":"Utiliser le dernier style débloqué","today":"Aujourd’hui","progress":"Progrès","plan":"Planning","hero":"Perso","timer":"Minuteur","noScript":"Active JavaScript dans ton navigateur pour utiliser le suivi.","dayProgress":"Progrès du jour","undo":"Annuler","roundMany":"tours","logRound":"Valider un tour","workout":"Séance","off":"Repos","keepStreak":"Ta série continue.","editPlan":"Modifier le planning","sections":"Rubriques","tools":"Outils","workoutHistory":"Historique des séances","weekDays":"Jours de la semaine","roundsDay":"Tours du jour","undoLast":"Annuler la dernière action","overall":"Progression totale du jour","exercises":"Exercices","repeats":"Ce planning se répète chaque semaine","overview":"Aperçu de la semaine","rounds":"Tours","restSec":"Repos, s","eachRound":"À chaque tour","order":"Réorganiser","addMove":"Ajouter un exercice","restDay":"Jour de repos","offNote":"Ta série continue. Tu retrouveras tes exercices en réactivant la séance.","savePlan":"Enregistrer","schedule":"Planning","selectDay":"Choisir un jour à modifier","lessRounds":"Moins de tours","moreRounds":"Plus de tours","lessRest":"Réduire le repos","moreRest":"Prolonger le repos","savedWeek":"Planning enregistré pour les sept prochains jours.","unsaved":"Plan non enregistré","unsavedNote":"Changer de jour maintenant supprimera tes modifications.","backPlan":"Retour au planning","discard":"Ignorer les modifications","custom":"Exercice personnalisé","exercise":"Exercice","name":"Nom","reps":"Répétitions","seconds":"Secondes","illustration":"Illustration","eachSet":"Par série","add":"Ajouter","whichDays":"Quels jours ?","allWeek":"Tous les jours","weekdays":"Lun–Ven","movePlaceholder":"Ex. élévations des mollets","setType":"Type de série","less":"Réduire","more":"Augmenter","removeFromPlan":"Retirer du planning","week":"Semaine","month":"Mois","year":"Année","records":"Records","allTime":"Depuis le début","bestStreak":"Meilleure série","bestRounds":"Tours en un jour","fullDays":"Objectifs atteints","currentPeriod":"Période en cours","bestDay":"Record du jour","period":"Période","previous":"Période précédente","nextPeriod":"Période suivante","metric":"Indicateur","dataByDate":"Résultats par date","startTimer":"Lancer le minuteur","pause":"Pause","plus15":"+15 s","next":"Ensuite","skipRest":"Passer le repos","planComplete":"Séance terminée !","myProgress":"Mes progrès","undoSet":"Annuler la série","exit":"Quitter","minWorkout":"Réduire la séance","minKeep":"Réduire et garder les progrès","sets":"Séries","restart":"Recommencer","setsN":"série~séries","roundsN":"tour~tours","daysN":"jour~jours","movesN":"exercice~exercices","repsN":"rép.~rép.","repetitionsN":"répétition~répétitions","sec":"s","min":"min","hour":"h","push":"Pompes","abs":"Abdos","squat":"Squats","plank":"Gainage","lunge":"Fentes","pull":"Tractions","jack":"Jumping jacks","bridge":"Pont fessier","dumbbell":"Haltère","stopwatch":"Chronomètre","look_base":"Classique","look_sky":"Vague","look_speed":"Turbo","look_phones":"Rythme","look_cap":"Capitaine","look_crown":"Champion","look_cosmos":"Cosmos","award_go":"Premier pas","award_done":"Premier objectif","award_five":"Tape m’en cinq","award_mix":"Touche-à-tout","award_chain":"En rythme","award_hundred":"La centaine","award_week":"Sept sur sept","award_orbit":"En orbite","award_champ":"Champion","goal_go":"Enregistre ta première série","goal_done":"Termine le programme d’une journée","goal_five":"Termine 5 tours au total","goal_mix":"Essaie 3 exercices différents","goal_chain":"Atteins ton objectif 3 jours d’entraînement de suite","goal_hundred":"Fais 100 répétitions au total","goal_week":"Termine 7 journées d’entraînement","goal_orbit":"Termine 50 tours au total","goal_champ":"Atteins ton objectif quotidien 30 fois","again":"Encore","resume":"Reprendre","return":"Retour","timeUp":"Temps écoulé","repeat":"Répéter","logSet":"Valider la série","restOver":"Repos terminé","confirmSet":"Temps écoulé. Valide ta série.","mute":"Couper le son du minuteur","unmute":"Activer le son du minuteur","rest":"Repos","finish":"Arrivée","roundIndex":"Tour {n} sur {total}","setIndex":"Série {n} sur {total}","earnedDay":"+{n} XP aujourd’hui · Niveau {level}","lastSet":"Dernière série","setDone":"Série terminée","earned":"Obtenu le {date}","outOf":"{n} sur {total}","preview":"Aperçu","level":"Niveau {n}","xpNext":"{xp} XP avant le niveau {n}","tryOn":"Essayer · Niveau {n}","currentLook":"Style actuel","chooseLook":"Choisir ce style","previewHint":"Tu essaies « {name} ». Ce style se débloque au niveau {n}.","nextLook":"Le style « {name} » se débloque au niveau {n}.","allLooks":"Tous les styles sont débloqués !","restToday":"C’est un jour de repos. Ta série continue.","xpExample":"Au programme aujourd’hui, {sets}. Termine la séance pour gagner {xp} XP au total.","readError":"Historique illisible. Tes données existantes sont intactes. Sauvegarde les nouvelles dans les réglages.","saveError":"Modifications non enregistrées. Exporte une copie dans les réglages avant de quitter.","macNote":"Ton historique et ton personnage restent sur ce Mac. Exporte une copie pour les transférer vers un navigateur ou un autre appareil.","dayPercent":"{n} % terminé","yesterday":"Hier","setsOf":"{sets} de {qty}","setsLeft":"Reste {sets} de {qty}","addSet":"Ajouter une série","offTitle":"Au programme","great":"Bravo !","planDone":"Objectif atteint","finishRound":"Finir le tour","allDone":"Tous les tours terminés","rewards":"Récompenses","heroAwards":"Personnage et succès","guided":"Séance guidée avec minuteur de repos","newLevel":"Niveau {n} atteint","unlocked":"Succès « {name} »","moreAwards":"et {n} de plus","undone":"Annulé","applyTo":"Choisir les jours","invalidRounds":"Indique un nombre entier de tours entre 1 et 20.","invalidRest":"Indique un nombre entier de secondes entre 0 et 600. Choisis 0 pour ne pas faire de pause.","emptyPlan":"Ajoute un exercice ou choisis un jour de repos.","setsDay":"{sets} par jour","moveDown":"Descendre","moveUp":"Monter","already":"Déjà au programme","moveNote":"Le nom et l’image changent partout. La quantité concerne le programme sélectionné.","repsSet":"Rép. par série","secsSet":"Secondes par série","needName":"Donne un nom à l’exercice.","duplicate":"Cet exercice existe déjà. Sélectionne-le dans la liste ou change son nom.","badQty":"Indique un nombre entier entre 1 et {max}.","restFor":"{time} de repos","noRest":"sans pause","pickDay":"Choisis au moins un jour.","defer":"Tu as déjà enregistré des séries aujourd’hui. Pour ce jour, les changements prendront effet la semaine prochaine. Les autres jours sont mis à jour immédiatement.","todayPlan":"Le programme change dès aujourd’hui. Les séries effectuées restent enregistrées. Les suivantes ont de nouveaux objectifs.","weeklyNote":"Ce planning se répète chaque semaine. Les séances passées sont conservées.","onlyDay":"{day} seul","invalidPlan":"Plan non enregistré. Vérifie les exercices et le nombre de séries. Tes données sont intactes.","tempPlan":"Plan modifié pour cette session","savedDelay":"Plan enregistré. Les séries du jour sont conservées","planSaved":"Plan enregistré","openDay":"Ouvrir la séance","openMonth":"Voir le mois","openWeek":"Voir la semaine","thisWeek":"Semaine","thisYear":"Année","showChart":"Voir le graphique","openRecord":"Voir la journée du record","noPlan":"Repos prévu sur cette période.","activeDays":"Jours actifs","restoreCount":"Cette copie contient {days} d’activité.","badFile":"Copie illisible. Choisis un fichier JSON exporté depuis Tempo.","restored":"Programme et historique restaurés","sessionOnly":"Données ouvertes pour cette session","newDay":"Nouveau jour","synced":"Modification dans une autre fenêtre","seoTitle":"Tempo – Suivi des entraînements à la maison","seoDescription":"Planifie ta semaine, note tes séries et suis tes records. Tempo inclut un minuteur de repos et des succès. Gratuit, sans inscription et disponible hors ligne.","promoTitle":"À ton rythme","promoLine":"Planning · Minuteur · Records","share":"Copier le lien","shareInfo":"Le lien ouvre l’application sans tes données.","copied":"Lien copié","appName":"Tempo – Suivi sportif","nativeAbout":"À propos de Tempo","nativeHide":"Masquer Tempo","nativeQuit":"Quitter Tempo","nativeEdit":"Édition","cut":"Couper","copy":"Copier","paste":"Coller","allText":"Tout sélectionner","nativeGuided":"Séance guidée","window":"Fenêtre","minimize":"Réduire","open":"Ouvrir","theme":"Thème","system":"Système","light":"Clair","dark":"Sombre","channelNews":"Défis et actualités sur Telegram","channelName":"Tempo sur Telegram","challenge":"Défi","threeOfSeven":"3 sur 7","challengeRule":"Note au moins une série sur trois jours différents en sept jours. Choisis tes jours de repos.","look_neon":"Néon","look_newyear":"Nouvel An","neonGift":"Deux styles à gagner","neonEarned":"Les deux styles sont à toi !","neonDays":"Jours d’entraînement","neonDaysDone":"Trois jours validés. Les deux styles restent dans ta collection. Choisis celui que tu veux porter.","challengeStart":"Voir ma séance","wearLook":"Porter le style {name}","invite":"Inviter un ami","inviteCopy":"Invitation copiée","inviteMessage":"On tente le défi 3 sur 7 ? Chacun choisit un exercice et note une série trois jours dans la semaine, à son rythme.","inviteIntro":"Défi 3 sur 7 — Tempo","wd0":"Lun","wd1":"Mar","wd2":"Mer","wd3":"Jeu","wd4":"Ven","wd5":"Sam","wd6":"Dim"},"pl":{"brand":"Tempo","language":"Język","automatic":"Język urządzenia","history":"Historia","weekShort":"Pon,Wt,Śr,Czw,Pt,Sob,Ndz","complete":"Cel osiągnięty","partial":"Częściowo","thisMonth":"W miesiącu","todayLink":"Dzisiejszy trening","settings":"Ustawienia","weeklyPlan":"Plan tygodnia","sound":"Dźwięk minutnika","backup":"Kopia zapasowa","storageNote":"Dane są zapisane w tej przeglądarce. Aby przenieść je na inne urządzenie, zapisz kopię i wczytaj ją na nowym urządzeniu.","export":"Zapisz kopię","import":"Wczytaj","legacy":"Obsługuje kopie ze wszystkich wersji Tempo.","restoreTitle":"Przywrócić kopię?","restoreNote":"Kopia zastąpi Twój plan, historię i postać. Możesz najpierw zapisać aktualne dane.","saveCurrent":"Zapisz obecne dane","replaceData":"Zastąp dane","restTimer":"Minutnik przerwy","start":"Start","heroName":"Imię postaci","save":"Zapisz","howLevels":"Jak zdobywać poziomy","perSet":"Za każdą serię","perDay":"Za cały plan dnia","streak":"Dobra passa","streakNote":"Ukończ wszystkie rundy w dniu treningowym, aby przedłużyć passę. Zaplanowane dni odpoczynku jej nie przerywają.","looksAndAwards":"Stroje i osiągnięcia","levelNote":"Nowe poziomy odblokowują stroje. Dotknij osiągnięcia, by sprawdzić warunek. Po korekcie serii punkty XP i osiągnięcia zostaną przeliczone.","gotIt":"Rozumiem","award":"Osiągnięcie","done":"Gotowe","closeHistory":"Zamknij historię","prevMonth":"Poprzedni miesiąc","nextMonth":"Następny miesiąc","closeSettings":"Zamknij ustawienia","close":"Zamknij","minimizeTimer":"Zminimalizuj minutnik","restDuration":"Czas przerwy","resetTimer":"Wyzeruj minutnik","heroPlaceholder":"Na przykład Tempo","removeSet":"Usuń serię","myHero":"Moja postać","howGrow":"Poziomy","looks":"Stroje","autoLook":"Automatycznie","awards":"Osiągnięcia","heroLevel":"Poziom postaci","toNextLevel":"Do następnego poziomu","autoHint":"Wybierz ostatni odblokowany strój","today":"Dziś","progress":"Postępy","plan":"Plan","hero":"Postać","timer":"Minutnik","noScript":"Włącz JavaScript w przeglądarce, aby korzystać z aplikacji.","dayProgress":"Postęp dnia","undo":"Cofnij","roundMany":"rund","logRound":"Zapisz rundę","workout":"Trening","off":"Wolne","keepStreak":"Passa trwa dalej.","editPlan":"Zmień plan","sections":"Sekcje","tools":"Narzędzia","workoutHistory":"Historia treningów","weekDays":"Dni tygodnia","roundsDay":"Dzienne rundy","undoLast":"Cofnij ostatnią czynność","overall":"Łączny postęp dnia","exercises":"Ćwiczenia","repeats":"Plan powtarza się co tydzień","overview":"Przegląd tygodnia","rounds":"Rundy","restSec":"Przerwa, s","eachRound":"W każdej rundzie","order":"Kolejność","addMove":"Dodaj ćwiczenie","restDay":"Dzień odpoczynku","offNote":"Passa trwa dalej. Gdy ponownie włączysz trening, Twoje ćwiczenia nadal tu będą.","savePlan":"Zapisz plan","schedule":"Harmonogram","selectDay":"Wybierz dzień do edycji","lessRounds":"Mniej rund","moreRounds":"Więcej rund","lessRest":"Skróć przerwę","moreRest":"Wydłuż przerwę","savedWeek":"Zapisany plan na najbliższe siedem dni.","unsaved":"Niezapisany plan","unsavedNote":"Zmiana dnia spowoduje utratę niezapisanych zmian.","backPlan":"Wróć do planu","discard":"Odrzuć zmiany","custom":"Własne ćwiczenie","exercise":"Ćwiczenie","name":"Nazwa","reps":"Powtórzenia","seconds":"Sekundy","illustration":"Ilustracja","eachSet":"Na serię","add":"Dodaj","whichDays":"Które dni?","allWeek":"Cały tydzień","weekdays":"Pon–Pt","movePlaceholder":"Np. wspięcia na palce","setType":"Rodzaj serii","less":"Zmniejsz","more":"Zwiększ","removeFromPlan":"Usuń z planu","week":"Tydzień","month":"Miesiąc","year":"Rok","records":"Rekordy","allTime":"Łącznie","bestStreak":"Najlepsza passa","bestRounds":"Rundy w jeden dzień","fullDays":"Osiągnięte cele","currentPeriod":"Obecny okres","bestDay":"Najlepszy dzień","period":"Okres","previous":"Poprzedni okres","nextPeriod":"Następny okres","metric":"Wskaźnik","dataByDate":"Wyniki według daty","startTimer":"Uruchom minutnik","pause":"Pauza","plus15":"+15 s","next":"Następnie","skipRest":"Pomiń przerwę","planComplete":"Plan wykonany!","myProgress":"Moje postępy","undoSet":"Cofnij serię","exit":"Wyjdź","minWorkout":"Zminimalizuj trening","minKeep":"Zwiń i zachowaj postęp","sets":"Serie","restart":"Od początku","setsN":"seria~serie~serii","roundsN":"runda~rundy~rund","daysN":"dzień~dni~dni","movesN":"ćwiczenie~ćwiczenia~ćwiczeń","repsN":"powt.~powt.~powt.","repetitionsN":"powtórzenie~powtórzenia~powtórzeń","sec":"s","min":"min","hour":"godz.","push":"Pompki","abs":"Brzuszki","squat":"Przysiady","plank":"Deska","lunge":"Wykroki","pull":"Podciąganie","jack":"Pajacyki","bridge":"Mostki biodrowe","dumbbell":"Hantel","stopwatch":"Stoper","look_base":"Klasyk","look_sky":"Fala","look_speed":"Turbo","look_phones":"Rytm","look_cap":"Kapitan","look_crown":"Mistrz","look_cosmos":"Kosmos","award_go":"Pierwszy krok","award_done":"Pierwsza meta","award_five":"Piątka","award_mix":"Wszechstronność","award_chain":"W rytmie","award_hundred":"Setka","award_week":"Szczęśliwa siódemka","award_orbit":"Na orbicie","award_champ":"Mistrz","goal_go":"Zapisz pierwszą serię","goal_done":"Zrealizuj cały plan dnia","goal_five":"Ukończ łącznie 5 rund","goal_mix":"Wypróbuj 3 różne ćwiczenia","goal_chain":"Zrealizuj plan w 3 kolejne dni treningowe","goal_hundred":"Wykonaj łącznie 100 powtórzeń","goal_week":"Ukończ 7 dni treningowych","goal_orbit":"Ukończ łącznie 50 rund","goal_champ":"Zrealizuj cel dzienny 30 razy","again":"Jeszcze raz","resume":"Wznów","return":"Wróć","timeUp":"Koniec czasu","repeat":"Powtórz","logSet":"Zapisz serię","restOver":"Koniec przerwy","confirmSet":"Koniec czasu. Potwierdź serię.","mute":"Wycisz minutnik","unmute":"Włącz dźwięk minutnika","rest":"Przerwa","finish":"Meta","roundIndex":"Runda {n} z {total}","setIndex":"Seria {n} z {total}","earnedDay":"+{n} XP dzisiaj · Poziom {level}","lastSet":"Ostatnia seria","setDone":"Seria ukończona","earned":"Zdobyto {date}","outOf":"{n} z {total}","preview":"Podgląd","level":"Poziom {n}","xpNext":"{xp} XP do poziomu {n}","tryOn":"Przymierz · Poziom {n}","currentLook":"Obecny strój","chooseLook":"Wybierz strój","previewHint":"Przymierzasz „{name}”. Odblokujesz ten strój na poziomie {n}.","nextLook":"Strój „{name}” odblokujesz na poziomie {n}.","allLooks":"Wszystkie stroje odblokowane!","restToday":"Dziś odpoczywasz. Passa trwa dalej.","xpExample":"Plan na dziś obejmuje {sets}. Za wykonanie całości zdobędziesz {xp} XP.","readError":"Nie udało się odczytać historii. Poprzednie wpisy pozostały bez zmian. Zapisz kopię nowych w ustawieniach.","saveError":"Nie udało się zapisać zmian. Przed zamknięciem zapisz kopię w ustawieniach.","macNote":"Historia i postać są zapisane na tym Macu. Zapisz kopię, aby przenieść je do przeglądarki lub na inne urządzenie.","dayPercent":"Ukończono {n}%","yesterday":"Wczoraj","setsOf":"{sets} po {qty}","setsLeft":"Jeszcze {sets} po {qty}","addSet":"Dodaj serię","offTitle":"Plan na dziś","great":"Dobra robota!","planDone":"Cel osiągnięty","finishRound":"Zakończ rundę","allDone":"Wszystkie rundy ukończone","rewards":"Nagrody","heroAwards":"Postać i osiągnięcia","guided":"Trening krok po kroku z minutnikiem przerw","newLevel":"Nowy poziom {n}","unlocked":"Osiągnięcie „{name}”","moreAwards":"i jeszcze {n}","undone":"Cofnięto","applyTo":"Wybierz dni","invalidRounds":"Podaj całkowitą liczbę rund od 1 do 20.","invalidRest":"Podaj całkowitą liczbę sekund od 0 do 600. Wpisz 0, by ćwiczyć bez przerw.","emptyPlan":"Dodaj ćwiczenie lub wybierz dzień odpoczynku.","setsDay":"{sets} dziennie","moveDown":"Przenieś niżej","moveUp":"Przenieś wyżej","already":"Już w planie","moveNote":"Nazwa i obrazek zmienią się we wszystkich dniach. Liczba dotyczy wybranego planu.","repsSet":"Powtórzeń w serii","secsSet":"Sekund w serii","needName":"Wpisz nazwę ćwiczenia.","duplicate":"Takie ćwiczenie już istnieje. Wybierz je z listy lub zmień nazwę.","badQty":"Wpisz liczbę całkowitą od 1 do {max}.","restFor":"{time} przerwy","noRest":"bez przerw","pickDay":"Wybierz przynajmniej jeden dzień.","defer":"Dziś są już zapisane serie. Dla tego dnia zmiany wejdą w życie w przyszłym tygodniu. Pozostałe wybrane dni zmienią się od razu.","todayPlan":"Plan zmienia się od dziś. Wykonane serie pozostaną bez zmian, a pozostałe otrzymają nowe cele.","weeklyNote":"Plan powtarza się co tydzień. Poprzednie treningi pozostaną bez zmian.","onlyDay":"Tylko {day}","invalidPlan":"Nie zapisano planu. Sprawdź ćwiczenia i serie. Twoje wpisy pozostały bez zmian.","tempPlan":"Plan zmieniony na tę sesję","savedDelay":"Plan zapisany. Dzisiejsze wpisy pozostały bez zmian","planSaved":"Plan zapisany","openDay":"Otwórz trening","openMonth":"Zobacz miesiąc","openWeek":"Zobacz tydzień","thisWeek":"Tydzień","thisYear":"Rok","showChart":"Pokaż na wykresie","openRecord":"Otwórz dzień rekordu","noPlan":"W tym okresie zaplanowano odpoczynek.","activeDays":"Dni aktywne","restoreCount":"Kopia zawiera wpisy z {days}.","badFile":"Nie można odczytać kopii. Wybierz plik JSON wyeksportowany z Tempo.","restored":"Przywrócono plan i historię","sessionOnly":"Dane wczytano tylko na tę sesję","newDay":"Nowy dzień","synced":"Zaktualizowano w innym oknie","seoTitle":"Tempo — Dziennik domowych treningów i minutnik","seoDescription":"Zaplanuj tydzień, zapisuj serie i śledź rekordy. Tempo to darmowy dziennik treningów z minutnikiem przerw i osiągnięciami. Działa offline i bez rejestracji.","promoTitle":"Trenuj w swoim tempie","promoLine":"Plan · Minutnik · Rekordy","share":"Kopiuj link","shareInfo":"Link otwiera aplikację bez Twoich danych.","copied":"Skopiowano link","appName":"Tempo — Dziennik treningowy","nativeAbout":"O aplikacji Tempo","nativeHide":"Ukryj Tempo","nativeQuit":"Zakończ Tempo","nativeEdit":"Edycja","cut":"Wytnij","copy":"Kopiuj","paste":"Wklej","allText":"Zaznacz wszystko","nativeGuided":"Trening krok po kroku","window":"Okno","minimize":"Minimalizuj","open":"Otwórz","theme":"Motyw","system":"System","light":"Jasny","dark":"Ciemny","channelNews":"Wyzwania i nowości na Telegramie","channelName":"Tempo na Telegramie","challenge":"Wyzwanie","threeOfSeven":"3 z 7","challengeRule":"Zapisz co najmniej jedną serię w trzy różne dni w ciągu dowolnych siedmiu dni. Odpoczywaj, kiedy chcesz.","look_neon":"Neon","look_newyear":"Nowy Rok","neonGift":"Dwa stroje w nagrodę","neonEarned":"Oba stroje odblokowane!","neonDays":"Dni treningowe","neonDaysDone":"Trzy dni zaliczone. Oba stroje zostają w kolekcji. Wybierz, który założyć.","challengeStart":"Przejdź do treningu","wearLook":"Załóż strój „{name}”","invite":"Zaproś znajomych","inviteCopy":"Zaproszenie skopiowane","inviteMessage":"Spróbujmy wyzwania 3 z 7! Wybierz ćwiczenie i zapisz po jednej serii w trzy dni tygodnia, we własnym tempie.","inviteIntro":"Wyzwanie 3 z 7 — Tempo","wd0":"Pon","wd1":"Wt","wd2":"Śr","wd3":"Czw","wd4":"Pt","wd5":"Sob","wd6":"Ndz"},"pt":{"brand":"Tempo","language":"Idioma","automatic":"Idioma do dispositivo","history":"Histórico","weekShort":"Seg,Ter,Qua,Qui,Sex,Sáb,Dom","complete":"Meta atingida","partial":"Parcial","thisMonth":"No mês","todayLink":"Treino de hoje","settings":"Configurações","weeklyPlan":"Plano semanal","sound":"Som do timer","backup":"Backup","storageNote":"Os dados ficam neste navegador. Para trocar de dispositivo, exporte um backup e importe no outro aparelho.","export":"Salvar backup","import":"Importar","legacy":"Aceita backups de todas as versões do Tempo.","restoreTitle":"Restaurar backup?","restoreNote":"O backup vai substituir seu plano, histórico e personagem. Você pode salvar os dados atuais antes.","saveCurrent":"Salvar dados atuais","replaceData":"Substituir dados","restTimer":"Timer de descanso","start":"Iniciar","heroName":"Nome do personagem","save":"Salvar","howLevels":"Como subir de nível","perSet":"Por série","perDay":"Por concluir o plano do dia","streak":"Sequência","streakNote":"Complete todas as rodadas nos dias de treino para manter a sequência. Os dias de descanso programados não a interrompem.","looksAndAwards":"Visuais e conquistas","levelNote":"Suba de nível para liberar novos visuais. Toque na conquista para ver a meta. Ao corrigir uma série, seu XP e suas conquistas são recalculados.","gotIt":"Entendi","award":"Conquista","done":"Pronto","closeHistory":"Fechar histórico","prevMonth":"Mês anterior","nextMonth":"Próximo mês","closeSettings":"Fechar configurações","close":"Fechar","minimizeTimer":"Minimizar timer","restDuration":"Duração do descanso","resetTimer":"Zerar timer","heroPlaceholder":"Por exemplo, Tempo","removeSet":"Remover série","myHero":"Meu herói","howGrow":"Subir de nível","looks":"Visuais","autoLook":"Automático","awards":"Conquistas","heroLevel":"Nível do personagem","toNextLevel":"Até o próximo nível","autoHint":"Usar o último visual liberado","today":"Hoje","progress":"Progresso","plan":"Plano","hero":"Herói","timer":"Timer","noScript":"Ative o JavaScript no navegador para usar o aplicativo.","dayProgress":"Progresso diário","undo":"Desfazer","roundMany":"rodadas","logRound":"Contar rodada","workout":"Treinar","off":"Folga","keepStreak":"Sua sequência continua.","editPlan":"Editar plano","sections":"Seções","tools":"Ferramentas","workoutHistory":"Histórico de treinos","weekDays":"Dias da semana","roundsDay":"Rodadas do dia","undoLast":"Desfazer a última ação","overall":"Progresso total do dia","exercises":"Exercícios","repeats":"O plano se repete toda semana","overview":"Visão da semana","rounds":"Rodadas","restSec":"Pausa, s","eachRound":"A cada rodada","order":"Reordenar","addMove":"Adicionar exercício","restDay":"Dia de descanso","offNote":"Sua sequência continua. Os exercícios estarão aqui quando você reativar o treino.","savePlan":"Salvar plano","schedule":"Agenda","selectDay":"Escolher dia para editar","lessRounds":"Menos rodadas","moreRounds":"Mais rodadas","lessRest":"Encurtar o descanso","moreRest":"Prolongar o descanso","savedWeek":"Plano salvo para os próximos sete dias.","unsaved":"Plano não salvo","unsavedNote":"Se mudar de dia agora, você perderá as alterações.","backPlan":"Voltar ao plano","discard":"Descartar alterações","custom":"Exercício próprio","exercise":"Exercício","name":"Nome","reps":"Repetições","seconds":"Segundos","illustration":"Ilustração","eachSet":"Por série","add":"Adicionar","whichDays":"Quais dias?","allWeek":"Todos os dias","weekdays":"Seg–Sex","movePlaceholder":"Ex. elevação de panturrilha","setType":"Tipo de série","less":"Diminuir","more":"Aumentar","removeFromPlan":"Remover do plano","week":"Semana","month":"Mês","year":"Ano","records":"Recordes","allTime":"Total geral","bestStreak":"Melhor sequência","bestRounds":"Rodadas em um dia","fullDays":"Metas atingidas","currentPeriod":"Período atual","bestDay":"Melhor dia","period":"Período","previous":"Período anterior","nextPeriod":"Próximo período","metric":"Métrica","dataByDate":"Resultados por data","startTimer":"Iniciar timer","pause":"Pausa","plus15":"+15 s","next":"A seguir","skipRest":"Pular descanso","planComplete":"Plano concluído!","myProgress":"Meu progresso","undoSet":"Desfazer série","exit":"Sair","minWorkout":"Minimizar treino","minKeep":"Minimizar e manter o progresso","sets":"Séries","restart":"Reiniciar","setsN":"série~séries","roundsN":"rodada~rodadas","daysN":"dia~dias","movesN":"exercício~exercícios","repsN":"rep.~reps.","repetitionsN":"repetição~repetições","sec":"s","min":"min","hour":"h","push":"Flexões","abs":"Abdominais","squat":"Agachamentos","plank":"Prancha","lunge":"Afundos","pull":"Barra fixa","jack":"Polichinelos","bridge":"Elevação de quadril","dumbbell":"Halter","stopwatch":"Cronômetro","look_base":"Clássico","look_sky":"Onda","look_speed":"Turbo","look_phones":"Ritmo","look_cap":"Capitão","look_crown":"Campeão","look_cosmos":"Cosmos","award_go":"Primeiro passo","award_done":"Primeira meta","award_five":"Toca aqui","award_mix":"Versátil","award_chain":"No ritmo","award_hundred":"Cem vezes","award_week":"Sete dias","award_orbit":"Em órbita","award_champ":"Campeão","goal_go":"Registre a primeira série","goal_done":"Conclua o plano de um dia","goal_five":"Complete 5 rodadas ao todo","goal_mix":"Experimente 3 exercícios diferentes","goal_chain":"Atinja a meta em 3 dias de treino seguidos","goal_hundred":"Faça 100 repetições ao todo","goal_week":"Complete 7 dias de treino","goal_orbit":"Complete 50 rodadas ao todo","goal_champ":"Atinja a meta diária em 30 dias","again":"De novo","resume":"Continuar","return":"Voltar","timeUp":"Tempo esgotado","repeat":"Repetir","logSet":"Registrar série","restOver":"Fim do descanso","confirmSet":"Tempo esgotado. Confirme a série.","mute":"Silenciar timer","unmute":"Ativar som do timer","rest":"Pausa","finish":"Fim","roundIndex":"Rodada {n} de {total}","setIndex":"Série {n} de {total}","earnedDay":"+{n} XP hoje · Nível {level}","lastSet":"Última série","setDone":"Série concluída","earned":"Conquistado em {date}","outOf":"{n} de {total}","preview":"Prévia","level":"Nível {n}","xpNext":"{xp} XP até o nível {n}","tryOn":"Experimentar · Nível {n}","currentLook":"Visual atual","chooseLook":"Escolher visual","previewHint":"Você está experimentando “{name}”. Libere no nível {n}.","nextLook":"O visual “{name}” é liberado no nível {n}.","allLooks":"Todos os visuais liberados!","restToday":"Hoje é dia de descanso. Sua sequência continua.","xpExample":"Hoje são {sets}. Complete o plano para ganhar {xp} XP ao todo.","readError":"Não foi possível ler o histórico. Os registros antigos foram mantidos. Salve uma cópia dos novos nas configurações.","saveError":"Não foi possível salvar. Exporte um backup nas configurações antes de fechar.","macNote":"Seu histórico e personagem ficam neste Mac. Exporte um backup para transferi-los para um navegador ou outro dispositivo.","dayPercent":"{n}% concluído","yesterday":"Ontem","setsOf":"{sets} de {qty}","setsLeft":"Faltam {sets} de {qty}","addSet":"Adicionar série","offTitle":"Plano de hoje","great":"Muito bem!","planDone":"Meta atingida","finishRound":"Fechar rodada","allDone":"Todas as rodadas concluídas","rewards":"Prêmios","heroAwards":"Personagem e conquistas","guided":"Treino guiado com timer de descanso","newLevel":"Nível {n} liberado","unlocked":"Conquista “{name}”","moreAwards":"e mais {n}","undone":"Desfeito","applyTo":"Escolher dias","invalidRounds":"Digite um número inteiro de rodadas de 1 a 20.","invalidRest":"Digite um número inteiro entre 0 e 600 segundos. Use 0 para treinar sem pausas.","emptyPlan":"Adicione um exercício ou escolha um dia de descanso.","setsDay":"{sets} por dia","moveDown":"Mover para baixo","moveUp":"Mover para cima","already":"Já está no plano","moveNote":"Nome e imagem mudam em todos os dias. A quantidade vale para o plano escolhido.","repsSet":"Reps. por série","secsSet":"Segundos por série","needName":"Digite o nome do exercício.","duplicate":"Esse exercício já existe. Escolha na lista ou mude o nome.","badQty":"Digite um número inteiro de 1 a {max}.","restFor":"{time} de descanso","noRest":"sem pausas","pickDay":"Escolha ao menos um dia.","defer":"Você já registrou séries hoje. Para este dia, as mudanças valem a partir da semana que vem. Os outros dias mudam agora.","todayPlan":"O plano muda a partir de hoje. As séries feitas serão mantidas. As próximas usarão as novas metas.","weeklyNote":"O plano se repete toda semana. Os treinos anteriores ficam salvos.","onlyDay":"Só {day}","invalidPlan":"Plano não salvo. Confira os exercícios e as séries. Seus registros não mudaram.","tempPlan":"Plano alterado para esta sessão","savedDelay":"Plano salvo. Os registros de hoje foram mantidos","planSaved":"Plano salvo","openDay":"Abrir treino","openMonth":"Ver mês","openWeek":"Ver semana","thisWeek":"Semana","thisYear":"Ano","showChart":"Mostrar no gráfico","openRecord":"Ver dia do recorde","noPlan":"Há descanso programado para este período.","activeDays":"Dias ativos","restoreCount":"O backup contém {days} de atividades.","badFile":"Não foi possível ler o backup. Selecione um JSON exportado pelo Tempo.","restored":"Plano e histórico restaurados","sessionOnly":"Dados carregados só para esta sessão","newDay":"Novo dia","synced":"Atualizado em outra janela","seoTitle":"Tempo — Treinos em casa e timer de descanso","seoDescription":"Planeje a semana, registre suas séries e acompanhe recordes. O Tempo tem timer de descanso e conquistas. Grátis, sem cadastro e com acesso offline.","promoTitle":"Treine no seu ritmo","promoLine":"Plano semanal · Timer · Recordes","share":"Copiar link","shareInfo":"O link abre o aplicativo sem seus dados.","copied":"Link copiado","appName":"Tempo — Diário de treino","nativeAbout":"Sobre o Tempo","nativeHide":"Ocultar Tempo","nativeQuit":"Sair do Tempo","nativeEdit":"Editar","cut":"Recortar","copy":"Copiar","paste":"Colar","allText":"Selecionar tudo","nativeGuided":"Treino guiado","window":"Janela","minimize":"Minimizar","open":"Abrir","theme":"Tema","system":"Sistema","light":"Claro","dark":"Escuro","channelNews":"Desafios e novidades no Telegram","channelName":"Tempo no Telegram","challenge":"Desafio","threeOfSeven":"3 em 7","challengeRule":"Registre ao menos uma série em três dias diferentes dentro de sete dias. Escolha quando descansar.","look_neon":"Neon","look_newyear":"Ano Novo","neonGift":"Ganhe dois visuais","neonEarned":"Dois visuais liberados!","neonDays":"Dias de treino","neonDaysDone":"Três dias registrados. Os dois visuais ficam na sua coleção. Escolha um para usar.","challengeStart":"Ir para o treino","wearLook":"Usar {name}","invite":"Convidar alguém","inviteCopy":"Convite copiado","inviteMessage":"Vamos tentar o 3 em 7? Escolha um exercício e registre uma série em três dias na semana, no seu ritmo.","inviteIntro":"Desafio 3 em 7 — Tempo","wd0":"Seg","wd1":"Ter","wd2":"Qua","wd3":"Qui","wd4":"Sex","wd5":"Sáb","wd6":"Dom"}};
+const translations={"ru":{"brand":"Темп","language":"Язык","automatic":"Как на устройстве","history":"История","weekShort":"Пн,Вт,Ср,Чт,Пт,Сб,Вс","complete":"Цель достигнута","partial":"Частично","thisMonth":"За месяц","todayLink":"К сегодняшней тренировке","settings":"Настройки","weeklyPlan":"План недели","sound":"Сигнал таймера","backup":"Резервная копия","storageNote":"Данные хранятся в этом браузере. Для переноса на другое устройство сохрани копию и загрузи её там.","export":"Сохранить копию","import":"Загрузить","legacy":"Подходят копии из всех версий «Темпа».","restoreTitle":"Загрузить копию?","restoreNote":"Копия заменит текущий план, историю и героя. Можно сначала сохранить копию своих данных.","saveCurrent":"Сохранить текущие данные","replaceData":"Заменить данные","restTimer":"Таймер отдыха","start":"Старт","heroName":"Имя героя","save":"Сохранить","howLevels":"Как растёт герой","perSet":"За каждый подход","perDay":"За весь план дня","streak":"Серия","streakNote":"Заверши все круги в запланированный день, чтобы продлить серию. Выходные её не прерывают.","looksAndAwards":"Облики и достижения","levelNote":"Новые облики открываются с уровнем. Нажми на награду, чтобы узнать её условие. Если исправишь отметку, опыт и награды пересчитаются.","gotIt":"Понятно","award":"Достижение","done":"Готово","closeHistory":"Закрыть историю","prevMonth":"Предыдущий месяц","nextMonth":"Следующий месяц","closeSettings":"Закрыть настройки","close":"Закрыть","minimizeTimer":"Свернуть таймер","restDuration":"Длительность отдыха","resetTimer":"Сбросить таймер","heroPlaceholder":"Например, Темп","removeSet":"Убрать подход","myHero":"Мой герой","howGrow":"Как расти","looks":"Облики","autoLook":"Автовыбор","awards":"Достижения","heroLevel":"Уровень героя","toNextLevel":"До следующего уровня","autoHint":"Надевать последний открытый облик","today":"Сегодня","progress":"Прогресс","plan":"План","hero":"Герой","timer":"Таймер","noScript":"Для работы трекера включи JavaScript в браузере.","dayProgress":"Прогресс дня","undo":"Отменить","roundMany":"кругов","logRound":"Отметить круг","workout":"Тренировка","off":"Выходной","keepStreak":"Серия сохраняется.","editPlan":"Изменить план","sections":"Разделы","tools":"Инструменты","workoutHistory":"История тренировок","weekDays":"Дни недели","roundsDay":"Круги за день","undoLast":"Отменить последнее действие","overall":"Общий прогресс за день","exercises":"Упражнения","repeats":"Расписание повторяется каждую неделю","overview":"Обзор недели","rounds":"Круги","restSec":"Отдых, сек","eachRound":"В каждом круге","order":"Порядок","addMove":"Добавить упражнение","restDay":"День отдыха","offNote":"Этот день не прерывает серию. Упражнения сохранятся, если снова включишь тренировку.","savePlan":"Сохранить план","schedule":"Расписание","selectDay":"Выбрать день для настройки","lessRounds":"Уменьшить число кругов","moreRounds":"Увеличить число кругов","lessRest":"Сократить отдых","moreRest":"Продлить отдых","savedWeek":"Сохранённое расписание на ближайшие семь дней.","unsaved":"План не сохранён","unsavedNote":"Если перейти к другому дню сейчас, изменения пропадут.","backPlan":"Вернуться к плану","discard":"Перейти без сохранения","custom":"Своё упражнение","exercise":"Упражнение","name":"Название","reps":"Повторения","seconds":"Секунды","illustration":"Иллюстрация","eachSet":"За подход","add":"Добавить","whichDays":"На какие дни?","allWeek":"Вся неделя","weekdays":"Будни","movePlaceholder":"Например, подъёмы на носки","setType":"Тип подхода","less":"Уменьшить","more":"Увеличить","removeFromPlan":"Убрать из плана","week":"Неделя","month":"Месяц","year":"Год","records":"Рекорды","allTime":"За всё время","bestStreak":"Лучшая серия","bestRounds":"Кругов за день","fullDays":"Выполнено планов","currentPeriod":"Текущий период","bestDay":"Лучший день","period":"Период","previous":"Предыдущий период","nextPeriod":"Следующий период","metric":"Показатель","dataByDate":"Показатели по датам","startTimer":"Запустить таймер","pause":"Пауза","plus15":"+15 с","next":"Дальше","skipRest":"Пропустить отдых","planComplete":"План выполнен!","myProgress":"Мой прогресс","undoSet":"Отменить подход","exit":"Выйти","minWorkout":"Свернуть тренировку","minKeep":"Свернуть, сохранив прогресс","sets":"Подходы","restart":"В начало","setsN":"подход~подхода~подходов","roundsN":"круг~круга~кругов","daysN":"день~дня~дней","movesN":"упражнение~упражнения~упражнений","repsN":"раз~раза~раз","repetitionsN":"повторение~повторения~повторений","sec":"с","min":"мин","hour":"ч","push":"Отжимания","abs":"Пресс","squat":"Приседания","plank":"Планка","lunge":"Выпады","pull":"Подтягивания","jack":"Прыжки","bridge":"Ягодичный мост","dumbbell":"Гантель","stopwatch":"Секундомер","look_base":"Классика","look_sky":"Волна","look_speed":"Турбо","look_phones":"Ритм","look_cap":"Капитан","look_crown":"Чемпион","look_cosmos":"Космос","award_go":"Старт","award_done":"Первый финиш","award_five":"Дай пять","award_mix":"Универсал","award_chain":"В ритме","award_hundred":"Сотня","award_week":"Великолепная семёрка","award_orbit":"На орбите","award_champ":"Чемпион","goal_go":"Отметь первый подход","goal_done":"Выполни план дня целиком","goal_five":"Заверши 5 кругов за всё время","goal_mix":"Попробуй 3 разных упражнения","goal_chain":"Выполни план 3 тренировочных дня подряд","goal_hundred":"Сделай 100 повторений за всё время","goal_week":"Заверши 7 тренировочных дней","goal_orbit":"Заверши 50 кругов за всё время","goal_champ":"Выполни план 30 дней за всё время","again":"Ещё раз","resume":"Продолжить","return":"Вернуться","timeUp":"Время вышло","repeat":"Повторить","logSet":"Засчитать подход","restOver":"Отдых закончен","confirmSet":"Время вышло. Подтверди подход.","mute":"Выключить сигнал таймера","unmute":"Включить сигнал таймера","rest":"Отдых","finish":"Финиш","roundIndex":"Круг {n} из {total}","setIndex":"Подход {n} из {total}","earnedDay":"+{n} XP за день · Уровень {level}","lastSet":"Последний подход","setDone":"Подход выполнен","earned":"Получено {date}","outOf":"{n} из {total}","preview":"Примерка","level":"Уровень {n}","xpNext":"{xp} XP до уровня {n}","tryOn":"Примерить · с уровня {n}","currentLook":"Текущий облик","chooseLook":"Выбрать облик","previewHint":"«{name}» можно примерить сейчас. Откроется на уровне {n}.","nextLook":"Следующий облик «{name}» откроется на уровне {n}.","allLooks":"Все облики открыты!","restToday":"Сегодня выходной, он не прерывает серию.","xpExample":"Сегодня в плане {sets}. За весь день можно получить {xp} XP.","readError":"Не удалось прочитать историю. Прежние записи не изменены. Новые можно сохранить как копию в настройках.","saveError":"Не удалось сохранить изменения. Перед закрытием сохрани копию в настройках.","macNote":"История и герой хранятся на этом Mac. Сохрани копию, чтобы перенести их на другое устройство или в браузер.","dayPercent":"Выполнено {n}%","yesterday":"Вчера","setsOf":"{sets} по {qty}","setsLeft":"Ещё {sets} по {qty}","addSet":"Добавить подход","offTitle":"Сегодня по плану","great":"Отличная работа!","planDone":"План выполнен","finishRound":"Завершить круг","allDone":"Все круги выполнены","rewards":"Награды","heroAwards":"Герой и достижения","guided":"Тренировка по шагам с таймером отдыха","newLevel":"Новый уровень {n}","unlocked":"Достижение «{name}»","moreAwards":"и ещё {n}","undone":"Отменено","applyTo":"Применить к дням","invalidRounds":"Укажи целое число кругов от 1 до 20.","invalidRest":"Укажи целое число секунд от 0 до 600. Для тренировки без пауз поставь 0.","emptyPlan":"Добавь хотя бы одно упражнение или выбери выходной.","setsDay":"{sets} за день","moveDown":"Переместить вниз","moveUp":"Переместить вверх","already":"Уже в плане","moveNote":"Имя и рисунок изменятся во всех днях. Количество относится к выбранному плану.","repsSet":"Повторов за подход","secsSet":"Секунд за подход","needName":"Введи название упражнения.","duplicate":"Такое упражнение уже есть. Выбери его в списке или измени название.","badQty":"Укажи целое число от 1 до {max}.","restFor":"{time} отдыха","noRest":"без пауз","pickDay":"Выбери хотя бы один день.","defer":"Сегодня уже есть отметки. Для сегодняшнего дня изменения начнут действовать со следующей недели. Остальные выбранные дни обновятся сразу.","todayPlan":"План изменится с сегодняшнего дня. Сделанные повторения сохранятся, объём оставшихся подходов обновится.","weeklyNote":"Это расписание будет повторяться каждую неделю. Прошлые тренировки сохранятся.","onlyDay":"Только {day}","invalidPlan":"План не сохранён. Проверь упражнения и количество подходов. Твои отметки не изменились.","tempPlan":"План изменён на эту сессию","savedDelay":"План сохранён. Сегодняшние отметки на месте","planSaved":"План сохранён","openDay":"Открыть тренировку","openMonth":"Перейти к месяцу","openWeek":"Перейти к неделе","thisWeek":"За неделю","thisYear":"За год","showChart":"Показать на графике","openRecord":"Открыть день рекорда","noPlan":"В этом периоде запланирован отдых.","activeDays":"Дни занятий","restoreCount":"В копии {days} с записями.","badFile":"Не удалось прочитать копию. Выбери JSON, сохранённый в «Темпе».","restored":"План и история восстановлены","sessionOnly":"Данные открыты на эту сессию","newDay":"Новый день","synced":"Обновлено в другом окне","seoTitle":"Темп — трекер домашних тренировок и таймер отдыха","seoDescription":"Записывай подходы, настраивай план на неделю и следи за рекордами. В «Темпе» есть таймер отдыха, достижения и режим без сети. Бесплатно, без регистрации.","promoTitle":"Тренировки в твоём темпе","promoLine":"План недели · Таймер · Рекорды","share":"Скопировать ссылку","shareInfo":"Ссылка открывает трекер без твоих данных.","copied":"Ссылка скопирована","appName":"Темп — трекер тренировок","nativeAbout":"О приложении «Темп»","nativeHide":"Скрыть «Темп»","nativeQuit":"Завершить «Темп»","nativeEdit":"Правка","cut":"Вырезать","copy":"Скопировать","paste":"Вставить","allText":"Выбрать всё","nativeGuided":"Тренировка по шагам","window":"Окно","minimize":"Свернуть","open":"Открыть","theme":"Тема","system":"Система","light":"Светлая","dark":"Тёмная","channelNews":"Челленджи и новости в Telegram","channelName":"«Темп» в Telegram","challenge":"Челлендж","threeOfSeven":"3 из 7","challengeRule":"Отметь хотя бы один подход в три разных дня за любые семь дней. Дни отдыха можно выбирать самому.","look_neon":"Неон","look_newyear":"Новый год","neonGift":"Два облика в награду","neonEarned":"Оба облика открыты!","neonDays":"Тренировочных дней","neonDaysDone":"Три дня засчитаны. Оба облика останутся в коллекции. Выбери, какой надеть.","challengeStart":"Открыть тренировку","wearLook":"Выбрать «{name}»","invite":"Позвать друга","inviteCopy":"Приглашение скопировано","inviteMessage":"Давай в «3 из 7»? Выбираем по одному упражнению и отмечаем хотя бы один подход в три разных дня за неделю. Каждый в своём темпе.","inviteIntro":"Челлендж «3 из 7» — Темп","bench":"Жим лёжа","overhead":"Жим стоя","deadlift":"Становая тяга","curl":"Сгибание рук","kg":"кг","weight":"Вес снаряда","optionalWeight":"Необязательно","badWeight":"Введи вес от 0 до 9 999,99 кг. Допустимы две цифры после запятой.","editSets":"Записать или исправить подход","lastSetLogged":"Последний подход","volume":"Объём","maxLoad":"Макс. вес","newSet":"Новый подход","actualReps":"Повторы и вес","weightKg":"Вес, кг","setTarget":"По плану · {goal}","actualHint":"Укажи повторы и общий вес снаряда. Если вес не нужен, оставь поле пустым.","weekRecap":"Итоги недели","weekBefore":"Было","weekNow":"Сейчас","difference":"Разница","volumeNote":"Объём складывается из повторов × кг в каждом подходе с указанным весом.","weekEmpty":"На этой неделе пока нет отметок. Запиши подход или выбери другую неделю.","telegramShare":"Поделиться в Telegram","reviewSummary":"Перед отправкой","includeSets":"Упражнения и вес (до 5)","telegramNote":"В Telegram выбери чат и подтверди отправку. Передаётся только показанный текст и ссылка.","openTelegram":"Открыть Telegram","exerciseTime":"Время","comparedWith":"В сравнении с {period}","noBaseline":"Нет прошлых отметок","reportCopied":"Итоги скопированы","copySelected":"Текст выделен. Скопируй его вручную.","allMoves":"Все","withWeight":"С весом","sameSets":"Одинаково","eachTarget":"По подходам","separateCount":"Одна строка — один подход. Укажи повторы и общий вес в кг. Без веса оставь поле пустым.","customRounds":"Для упражнений с отдельными подходами число кругов не меняет план.","wd0":"Пн","wd1":"Вт","wd2":"Ср","wd3":"Чт","wd4":"Пт","wd5":"Сб","wd6":"Вс"},"en":{"brand":"Tempo","language":"Language","automatic":"Device language","history":"History","weekShort":"Mon,Tue,Wed,Thu,Fri,Sat,Sun","complete":"Goal met","partial":"In progress","thisMonth":"Month total","todayLink":"Go to today’s workout","settings":"Settings","weeklyPlan":"Weekly plan","sound":"Timer sound","backup":"Backup","storageNote":"Your data stays in this browser. To move it to another device, export a backup and import it there.","export":"Save backup","import":"Import","legacy":"Backups from all Tempo versions are supported.","restoreTitle":"Restore backup?","restoreNote":"This will replace your plan, history and hero. You can save a backup of your current data first.","saveCurrent":"Save current data","replaceData":"Replace data","restTimer":"Rest timer","start":"Start","heroName":"Hero name","save":"Save","howLevels":"How to level up","perSet":"For each set","perDay":"For finishing the day’s plan","streak":"Streak","streakNote":"Finish all rounds on a scheduled workout day to extend your streak. Planned rest days keep it going.","looksAndAwards":"Looks & achievements","levelNote":"Level up to unlock new looks. Tap an achievement to see its goal. Editing a set updates your XP and awards.","gotIt":"Got it","award":"Achievement","done":"Done","closeHistory":"Close history","prevMonth":"Previous month","nextMonth":"Next month","closeSettings":"Close settings","close":"Close","minimizeTimer":"Minimize timer","restDuration":"Rest duration","resetTimer":"Reset timer","heroPlaceholder":"For example, Tempo","removeSet":"Remove set","myHero":"My hero","howGrow":"Leveling up","looks":"Looks","autoLook":"Auto-select","awards":"Achievements","heroLevel":"Hero level","toNextLevel":"To next level","autoHint":"Use the latest unlocked look","today":"Today","progress":"Progress","plan":"Plan","hero":"Hero","timer":"Timer","noScript":"Enable JavaScript to use this tracker.","dayProgress":"Daily progress","undo":"Undo","roundMany":"rounds","logRound":"Log round","workout":"Workout","off":"Day off","keepStreak":"Your streak is safe.","editPlan":"Edit plan","sections":"Sections","tools":"Tools","workoutHistory":"Workout history","weekDays":"Days of the week","roundsDay":"Daily rounds","undoLast":"Undo last action","overall":"Overall daily progress","exercises":"Exercises","repeats":"Your schedule repeats every week","overview":"Week overview","rounds":"Rounds","restSec":"Rest, sec","eachRound":"Each round","order":"Reorder","addMove":"Add exercise","restDay":"Rest day","offNote":"Your streak continues. Your exercises will be here when you switch training back on.","savePlan":"Save plan","schedule":"Schedule","selectDay":"Choose a day to edit","lessRounds":"Fewer rounds","moreRounds":"More rounds","lessRest":"Shorter rest","moreRest":"Longer rest","savedWeek":"Saved schedule for the next seven days.","unsaved":"Unsaved plan","unsavedNote":"Switching days now will discard your changes.","backPlan":"Back to plan","discard":"Discard changes","custom":"Custom exercise","exercise":"Exercise","name":"Name","reps":"Reps","seconds":"Seconds","illustration":"Illustration","eachSet":"Per set","add":"Add","whichDays":"Which days?","allWeek":"All week","weekdays":"Weekdays","movePlaceholder":"e.g. calf raises","setType":"Set type","less":"Decrease","more":"Increase","removeFromPlan":"Remove from plan","week":"Week","month":"Month","year":"Year","records":"Records","allTime":"All time","bestStreak":"Best streak","bestRounds":"Rounds in a day","fullDays":"Daily goals met","currentPeriod":"Current period","bestDay":"Best day","period":"Period","previous":"Previous period","nextPeriod":"Next period","metric":"Metric","dataByDate":"Results by date","startTimer":"Start timer","pause":"Pause","plus15":"+15 s","next":"Up next","skipRest":"Skip rest","planComplete":"Plan complete!","myProgress":"My progress","undoSet":"Undo set","exit":"Exit","minWorkout":"Minimize workout","minKeep":"Minimize and keep progress","sets":"Sets","restart":"Restart","setsN":"set~sets","roundsN":"round~rounds","daysN":"day~days","movesN":"exercise~exercises","repsN":"rep~reps","repetitionsN":"rep~reps","sec":"s","min":"min","hour":"h","push":"Push-ups","abs":"Crunches","squat":"Squats","plank":"Plank","lunge":"Lunges","pull":"Pull-ups","jack":"Jumping jacks","bridge":"Glute bridges","dumbbell":"Dumbbell","stopwatch":"Stopwatch","look_base":"Classic","look_sky":"Wave","look_speed":"Turbo","look_phones":"Rhythm","look_cap":"Captain","look_crown":"Champion","look_cosmos":"Cosmos","award_go":"First step","award_done":"First finish","award_five":"High five","award_mix":"All-rounder","award_chain":"In rhythm","award_hundred":"Triple digits","award_week":"Lucky seven","award_orbit":"In orbit","award_champ":"Champion","goal_go":"Log your first set","goal_done":"Complete a full daily plan","goal_five":"Complete 5 rounds in total","goal_mix":"Try 3 different exercises","goal_chain":"Meet your goal on 3 consecutive training days","goal_hundred":"Log 100 reps in total","goal_week":"Complete 7 training days","goal_orbit":"Complete 50 rounds in total","goal_champ":"Reach your daily goal on 30 days in total","again":"Again","resume":"Resume","return":"Return","timeUp":"Time’s up","repeat":"Repeat","logSet":"Log set","restOver":"Rest complete","confirmSet":"Time’s up. Confirm your set.","mute":"Mute timer","unmute":"Unmute timer","rest":"Rest","finish":"Finish","roundIndex":"Round {n} of {total}","setIndex":"Set {n} of {total}","earnedDay":"+{n} XP today · Level {level}","lastSet":"Last set","setDone":"Set complete","earned":"Earned {date}","outOf":"{n} of {total}","preview":"Preview","level":"Level {n}","xpNext":"{xp} XP to level {n}","tryOn":"Try on · Level {n}","currentLook":"Current look","chooseLook":"Choose look","previewHint":"Preview “{name}” now. It unlocks at level {n}.","nextLook":"Unlock “{name}” at level {n}.","allLooks":"All looks unlocked!","restToday":"Today is a rest day. Your streak continues.","xpExample":"Today’s plan has {sets}. Finish it to earn {xp} XP in total.","readError":"Couldn’t read your history. Existing records are unchanged. Save a copy of new entries in Settings.","saveError":"Couldn’t save changes. Export a backup in Settings before closing.","macNote":"Your history and hero stay on this Mac. Save a backup to transfer them to a browser or another device.","dayPercent":"{n}% complete","yesterday":"Yesterday","setsOf":"{sets} of {qty}","setsLeft":"{sets} of {qty} left","addSet":"Add a set","offTitle":"Today’s plan","great":"Great work!","planDone":"Plan complete","finishRound":"Finish round","allDone":"All rounds complete","rewards":"Rewards","heroAwards":"Hero and achievements","guided":"Guided workout with rest timer","newLevel":"Level {n} unlocked","unlocked":"Unlocked “{name}”","moreAwards":"and {n} more","undone":"Undone","applyTo":"Choose days","invalidRounds":"Enter a whole number of rounds from 1 to 20.","invalidRest":"Enter 0 to 600 whole seconds. Use 0 for no rest.","emptyPlan":"Add an exercise or choose a rest day.","setsDay":"{sets} per day","moveDown":"Move down","moveUp":"Move up","already":"In your plan","moveNote":"The name and picture change everywhere. The amount applies to the selected plan.","repsSet":"Reps per set","secsSet":"Seconds per set","needName":"Enter an exercise name.","duplicate":"That exercise already exists. Select it from the list or choose another name.","badQty":"Enter a whole number from 1 to {max}.","restFor":"{time} rest","noRest":"no rest","pickDay":"Choose at least one day.","defer":"You’ve already logged sets today. Changes for this weekday start next week. Other selected days update now.","todayPlan":"The plan changes today. Logged sets stay as they are. The remaining sets will use the new targets.","weeklyNote":"This schedule repeats weekly. Past workouts stay unchanged.","onlyDay":"{day} only","invalidPlan":"Plan not saved. Check your exercises and set counts. Your logs are unchanged.","tempPlan":"Plan changed for this session","savedDelay":"Plan saved. Today’s sets are unchanged","planSaved":"Plan saved","openDay":"Open workout","openMonth":"View month","openWeek":"View week","thisWeek":"Week total","thisYear":"Year total","showChart":"Show on chart","openRecord":"Open record day","noPlan":"This is a planned rest period.","activeDays":"Active days","restoreCount":"This backup contains {days} of history.","badFile":"Couldn’t read this backup. Choose a JSON file exported from Tempo.","restored":"Plan and history restored","sessionOnly":"Loaded for this session only","newDay":"New day","synced":"Updated in another window","seoTitle":"Tempo — Home Workout Tracker & Rest Timer","seoDescription":"Log sets, plan your week and track personal records. Tempo is a free workout tracker with a rest timer, achievements and offline access. No sign-up needed.","promoTitle":"Train at your own pace","promoLine":"Weekly plan · Timer · Records","share":"Copy app link","shareInfo":"The link opens the app without your data.","copied":"Link copied","appName":"Tempo — Workout Tracker","nativeAbout":"About Tempo","nativeHide":"Hide Tempo","nativeQuit":"Quit Tempo","nativeEdit":"Edit","cut":"Cut","copy":"Copy","paste":"Paste","allText":"Select All","nativeGuided":"Guided Workout","window":"Window","minimize":"Minimize","open":"Open","theme":"Theme","system":"System","light":"Light","dark":"Dark","channelNews":"Challenges and updates on Telegram","channelName":"Tempo on Telegram","challenge":"Challenge","threeOfSeven":"3 in 7","challengeRule":"Log at least one set on three different days in any seven-day window. Rest whenever you like.","look_neon":"Neon","look_newyear":"New Year","neonGift":"Earn both looks","neonEarned":"Both looks unlocked!","neonDays":"Training days","neonDaysDone":"Three days logged. Both looks are yours to keep. Choose one to wear.","challengeStart":"Go to workout","wearLook":"Wear {name}","invite":"Invite a friend","inviteCopy":"Invitation copied","inviteMessage":"Join me for 3 in 7! Let’s each pick an exercise and log a set on three different days in a week, at our own pace.","inviteIntro":"3 in 7 challenge — Tempo","bench":"Bench press","overhead":"Overhead press","deadlift":"Deadlift","curl":"Biceps curl","kg":"kg","weight":"Weight","optionalWeight":"Optional","badWeight":"Enter a weight from 0 to 9,999.99 kg with up to two decimal places.","editSets":"Log or edit a set","lastSetLogged":"Last set","volume":"Volume","maxLoad":"Top weight","newSet":"New set","actualReps":"Reps and weight","weightKg":"Weight, kg","setTarget":"Target · {goal}","actualHint":"Log your reps and the total weight lifted per rep. Leave the weight blank if it does not apply.","weekRecap":"Weekly recap","weekBefore":"Previous","weekNow":"Current","difference":"Change","volumeNote":"Volume adds up reps × kg for each set with a recorded weight.","weekEmpty":"No sets logged this week yet. Log a set or choose another week.","telegramShare":"Share on Telegram","reviewSummary":"Preview message","includeSets":"Include exercises and weights (up to 5)","telegramNote":"Choose a chat and confirm in Telegram. Only the text and link shown here are shared.","openTelegram":"Open Telegram","exerciseTime":"Time","comparedWith":"Compared with {period}","noBaseline":"No previous entries","reportCopied":"Recap copied","copySelected":"Text selected. Copy it manually.","allMoves":"All","withWeight":"Weights","sameSets":"Same for all","eachTarget":"Per set","separateCount":"Each row is one set. Enter reps and total weight in kg. Leave the weight blank if it does not apply.","customRounds":"Exercises with individual sets keep their own set count when you change the rounds.","wd0":"Mon","wd1":"Tue","wd2":"Wed","wd3":"Thu","wd4":"Fri","wd5":"Sat","wd6":"Sun"},"de":{"brand":"Tempo","language":"Sprache","automatic":"Gerätesprache","history":"Verlauf","weekShort":"Mo,Di,Mi,Do,Fr,Sa,So","complete":"Ziel erreicht","partial":"Teilweise","thisMonth":"Im Monat","todayLink":"Zum heutigen Training","settings":"Einstellungen","weeklyPlan":"Wochenplan","sound":"Timer-Ton","backup":"Datensicherung","storageNote":"Deine Daten bleiben in diesem Browser. Für den Gerätewechsel exportiere eine Sicherung und importiere sie auf dem neuen Gerät.","export":"Sichern","import":"Importieren","legacy":"Sicherungen aus allen Tempo-Versionen sind kompatibel.","restoreTitle":"Daten laden?","restoreNote":"Der Import ersetzt deinen Plan, deinen Verlauf und deine Figur. Du kannst vorher eine Sicherung erstellen.","saveCurrent":"Aktuelle Daten sichern","replaceData":"Daten ersetzen","restTimer":"Pausentimer","start":"Start","heroName":"Name der Figur","save":"Speichern","howLevels":"So steigst du auf","perSet":"Pro Satz","perDay":"Für den ganzen Tagesplan","streak":"Serie","streakNote":"Schließe an jedem Trainingstag alle Runden ab, um deine Serie zu verlängern. Geplante Ruhetage unterbrechen sie nicht.","looksAndAwards":"Outfits und Erfolge","levelNote":"Mit höheren Leveln schaltest du Outfits frei. Tippe auf einen Erfolg, um das Ziel zu sehen. Bei Korrekturen werden XP und Erfolge neu berechnet.","gotIt":"Verstanden","award":"Erfolg","done":"Fertig","closeHistory":"Verlauf schließen","prevMonth":"Vorheriger Monat","nextMonth":"Nächster Monat","closeSettings":"Einstellungen schließen","close":"Schließen","minimizeTimer":"Timer minimieren","restDuration":"Pausenlänge","resetTimer":"Timer zurücksetzen","heroPlaceholder":"Zum Beispiel Tempo","removeSet":"Satz entfernen","myHero":"Meine Figur","howGrow":"Level-Info","looks":"Outfits","autoLook":"Automatisch","awards":"Erfolge","heroLevel":"Level der Figur","toNextLevel":"Bis zum nächsten Level","autoHint":"Neuestes freigeschaltetes Outfit tragen","today":"Heute","progress":"Fortschritt","plan":"Plan","hero":"Figur","timer":"Timer","noScript":"Aktiviere JavaScript in deinem Browser, um den Tracker zu nutzen.","dayProgress":"Tagesfortschritt","undo":"Zurück","roundMany":"Runden","logRound":"Runde zählen","workout":"Training","off":"Ruhetag","keepStreak":"Deine Serie bleibt erhalten.","editPlan":"Plan ändern","sections":"Bereiche","tools":"Werkzeuge","workoutHistory":"Trainingsverlauf","weekDays":"Wochentage","roundsDay":"Runden pro Tag","undoLast":"Letzte Aktion rückgängig machen","overall":"Gesamter Tagesfortschritt","exercises":"Übungen","repeats":"Dein Plan wiederholt sich wöchentlich","overview":"Wochenübersicht","rounds":"Runden","restSec":"Pause, Sek.","eachRound":"Pro Runde","order":"Sortieren","addMove":"Übung hinzufügen","restDay":"Ruhetag","offNote":"Deine Serie bleibt erhalten. Wenn du das Training wieder einschaltest, sind deine Übungen noch da.","savePlan":"Plan speichern","schedule":"Zeitplan","selectDay":"Tag zum Bearbeiten auswählen","lessRounds":"Weniger Runden","moreRounds":"Mehr Runden","lessRest":"Pause verkürzen","moreRest":"Pause verlängern","savedWeek":"Gespeicherter Plan für die nächsten sieben Tage.","unsaved":"Nicht gespeichert","unsavedNote":"Beim Wechsel zu einem anderen Tag gehen deine Änderungen verloren.","backPlan":"Zurück zum Plan","discard":"Änderungen verwerfen","custom":"Eigene Übung","exercise":"Übung","name":"Name","reps":"Wiederholungen","seconds":"Sekunden","illustration":"Illustration","eachSet":"Pro Satz","add":"Hinzufügen","whichDays":"Welche Tage?","allWeek":"Alle Tage","weekdays":"Mo–Fr","movePlaceholder":"Z. B. Wadenheben","setType":"Art des Satzes","less":"Verringern","more":"Erhöhen","removeFromPlan":"Aus dem Plan entfernen","week":"Woche","month":"Monat","year":"Jahr","records":"Rekorde","allTime":"Insgesamt","bestStreak":"Längste Serie","bestRounds":"Runden am Tag","fullDays":"Tagesziele erreicht","currentPeriod":"Aktuell","bestDay":"Bester Tag","period":"Zeitraum","previous":"Vorheriger Zeitraum","nextPeriod":"Nächster Zeitraum","metric":"Messwert","dataByDate":"Werte nach Datum","startTimer":"Timer starten","pause":"Pause","plus15":"+15 s","next":"Als Nächstes","skipRest":"Pause überspringen","planComplete":"Ziel erreicht!","myProgress":"Mein Fortschritt","undoSet":"Satz zurücknehmen","exit":"Beenden","minWorkout":"Training minimieren","minKeep":"Minimieren und Fortschritt behalten","sets":"Sätze","restart":"Neu starten","setsN":"Satz~Sätze","roundsN":"Runde~Runden","daysN":"Tag~Tage","movesN":"Übung~Übungen","repsN":"Wdh.~Wdh.","repetitionsN":"Wiederholung~Wiederholungen","sec":"s","min":"min","hour":"h","push":"Liegestütze","abs":"Crunches","squat":"Kniebeugen","plank":"Unterarmstütz","lunge":"Ausfallschritte","pull":"Klimmzüge","jack":"Hampelmänner","bridge":"Beckenheben","dumbbell":"Hantel","stopwatch":"Stoppuhr","look_base":"Klassik","look_sky":"Welle","look_speed":"Turbo","look_phones":"Beat","look_cap":"Kapitän","look_crown":"Champion","look_cosmos":"Kosmos","award_go":"Los geht’s","award_done":"Erstes Ziel","award_five":"High Five","award_mix":"Allrounder","award_chain":"Im Takt","award_hundred":"Hunderter","award_week":"Glückszahl 7","award_orbit":"Im Orbit","award_champ":"Champion","goal_go":"Trage deinen ersten Satz ein","goal_done":"Schließe einen ganzen Tagesplan ab","goal_five":"Schließe insgesamt 5 Runden ab","goal_mix":"Probiere 3 verschiedene Übungen aus","goal_chain":"Erreiche dein Ziel an 3 Trainingstagen in Folge","goal_hundred":"Schaffe insgesamt 100 Wiederholungen","goal_week":"Schließe 7 Trainingstage ab","goal_orbit":"Schließe insgesamt 50 Runden ab","goal_champ":"Erreiche an insgesamt 30 Tagen dein Tagesziel","again":"Erneut","resume":"Fortsetzen","return":"Zurück","timeUp":"Zeit ist um","repeat":"Wiederholen","logSet":"Satz zählen","restOver":"Pause vorbei","confirmSet":"Zeit ist um. Bestätige deinen Satz.","mute":"Timer stummschalten","unmute":"Timer-Ton einschalten","rest":"Pause","finish":"Ziel","roundIndex":"Runde {n} von {total}","setIndex":"Satz {n} von {total}","earnedDay":"+{n} XP heute · Level {level}","lastSet":"Letzter Satz","setDone":"Satz geschafft","earned":"Erreicht am {date}","outOf":"{n} von {total}","preview":"Vorschau","level":"Level {n}","xpNext":"{xp} XP bis Level {n}","tryOn":"Anprobieren · Ab Level {n}","currentLook":"Aktuelles Outfit","chooseLook":"Outfit wählen","previewHint":"Du probierst „{name}“ an. Ab Level {n} verfügbar.","nextLook":"„{name}“ wird auf Level {n} freigeschaltet.","allLooks":"Alle Outfits freigeschaltet!","restToday":"Heute ist Ruhetag. Deine Serie bleibt erhalten.","xpExample":"Für heute sind {sets} geplant. Insgesamt kannst du {xp} XP verdienen.","readError":"Verlauf nicht lesbar. Vorhandene Einträge bleiben unverändert. Sichere neue Daten über die Einstellungen.","saveError":"Änderungen nicht gespeichert. Sichere die Daten vor dem Schließen über die Einstellungen.","macNote":"Dein Verlauf und deine Figur bleiben auf diesem Mac. Über eine Sicherung kannst du sie in einen Browser oder auf ein anderes Gerät übertragen.","dayPercent":"{n} % geschafft","yesterday":"Gestern","setsOf":"{sets} à {qty}","setsLeft":"Noch {sets} à {qty}","addSet":"Satz hinzufügen","offTitle":"Heute geplant","great":"Gut gemacht!","planDone":"Ziel erreicht","finishRound":"Abschließen","allDone":"Alle Runden geschafft","rewards":"Erfolge","heroAwards":"Figur und Erfolge","guided":"Geführtes Training mit Pausentimer","newLevel":"Level {n} erreicht","unlocked":"Erfolg „{name}“","moreAwards":"und {n} weitere","undone":"Rückgängig gemacht","applyTo":"Tage wählen","invalidRounds":"Gib eine ganze Rundenzahl von 1 bis 20 ein.","invalidRest":"Gib 0 bis 600 Sekunden als ganze Zahl ein. Wähle 0 für ein Training ohne Pause.","emptyPlan":"Füge eine Übung hinzu oder wähle einen Ruhetag.","setsDay":"{sets} pro Tag","moveDown":"Nach unten","moveUp":"Nach oben","already":"Bereits im Plan","moveNote":"Name und Bild ändern sich für alle Tage. Die Anzahl gilt für den gewählten Plan.","repsSet":"Wdh. pro Satz","secsSet":"Sekunden pro Satz","needName":"Gib einen Übungsnamen ein.","duplicate":"Die Übung existiert bereits. Wähle sie in der Liste oder ändere den Namen.","badQty":"Gib eine ganze Zahl von 1 bis {max} ein.","restFor":"{time} Pause","noRest":"ohne Pause","pickDay":"Wähle mindestens einen Tag.","defer":"Du hast heute bereits Sätze erfasst. Für diesen Wochentag gilt die Änderung ab nächster Woche, für die anderen ab sofort.","todayPlan":"Der Plan gilt ab heute. Erfasste Sätze bleiben erhalten. Für die übrigen Sätze gelten die neuen Ziele.","weeklyNote":"Dieser Plan wiederholt sich wöchentlich. Vergangene Trainings bleiben erhalten.","onlyDay":"Nur {day}","invalidPlan":"Plan nicht gespeichert. Prüfe Übungen und Sätze. Deine Einträge bleiben erhalten.","tempPlan":"Plan für diese Sitzung geändert","savedDelay":"Plan gespeichert. Heutige Einträge bleiben erhalten","planSaved":"Plan gespeichert","openDay":"Training öffnen","openMonth":"Monat anzeigen","openWeek":"Woche anzeigen","thisWeek":"Pro Woche","thisYear":"Im Jahr","showChart":"Im Diagramm zeigen","openRecord":"Rekordtag öffnen","noPlan":"In diesem Zeitraum ist Erholung geplant.","activeDays":"Aktive Tage","restoreCount":"Die Sicherung enthält Einträge für {days}.","badFile":"Sicherung nicht lesbar. Wähle eine aus Tempo exportierte JSON-Datei.","restored":"Plan und Verlauf wiederhergestellt","sessionOnly":"Nur für diese Sitzung geladen","newDay":"Neuer Tag","synced":"In anderem Fenster aktualisiert","seoTitle":"Tempo – Trainingsplan und Pausentimer für zu Hause","seoDescription":"Plane dein Training, erfasse Sätze und verfolge deine Bestleistungen. Tempo bietet Pausentimer und Erfolge, auch offline. Kostenlos und ohne Anmeldung.","promoTitle":"Dein Training, dein Tempo","promoLine":"Wochenplan · Timer · Rekorde","share":"Link kopieren","shareInfo":"Der Link öffnet die App ohne deine Daten.","copied":"Link kopiert","appName":"Tempo – Trainingstagebuch","nativeAbout":"Über Tempo","nativeHide":"Tempo ausblenden","nativeQuit":"Tempo beenden","nativeEdit":"Bearbeiten","cut":"Ausschneiden","copy":"Kopieren","paste":"Einsetzen","allText":"Alles auswählen","nativeGuided":"Geführtes Training","window":"Fenster","minimize":"Minimieren","open":"Öffnen","theme":"Design","system":"System","light":"Hell","dark":"Dunkel","channelNews":"Challenges und News auf Telegram","channelName":"Tempo auf Telegram","challenge":"Challenge","threeOfSeven":"3 aus 7","challengeRule":"Trage in sieben Tagen an drei verschiedenen Tagen mindestens einen Satz ein. Die Ruhetage wählst du selbst.","look_neon":"Neon","look_newyear":"Neujahr","neonGift":"Zwei Outfits als Belohnung","neonEarned":"Beide Outfits freigeschaltet!","neonDays":"Trainingstage","neonDaysDone":"Drei Tage geschafft. Beide Outfits bleiben in deiner Sammlung. Wähle eins aus.","challengeStart":"Zum Training","wearLook":"{name} anziehen","invite":"Einladen","inviteCopy":"Einladung kopiert","inviteMessage":"Mach mit bei 3 aus 7! Wir wählen je eine Übung und tragen an drei Tagen in einer Woche einen Satz ein. Jeder im eigenen Tempo.","inviteIntro":"3 aus 7 – Tempo","bench":"Bankdrücken","overhead":"Schulterdrücken","deadlift":"Kreuzheben","curl":"Bizepscurls","kg":"kg","weight":"Gewicht","optionalWeight":"Optional","badWeight":"Gib ein Gewicht von 0 bis 9.999,99 kg mit höchstens zwei Nachkommastellen ein.","editSets":"Satz eintragen oder ändern","lastSetLogged":"Letzter Satz","volume":"Volumen","maxLoad":"Höchstgewicht","newSet":"Neuer Satz","actualReps":"Wdh. und Gewicht","weightKg":"Gewicht, kg","setTarget":"Ziel · {goal}","actualHint":"Trage die Wiederholungen und das Gesamtgewicht ein. Lass das Gewicht bei Bedarf leer.","weekRecap":"Wochenbilanz","weekBefore":"Vorher","weekNow":"Jetzt","difference":"Differenz","volumeNote":"Das Volumen ist die Summe aus Wiederholungen × kg aller Sätze mit Gewicht.","weekEmpty":"Diese Woche gibt es noch keine Einträge. Trage einen Satz ein oder wähle eine andere Woche.","telegramShare":"Auf Telegram teilen","reviewSummary":"Nachricht prüfen","includeSets":"Übungen und Gewichte (bis zu 5)","telegramNote":"Wähle in Telegram einen Chat und bestätige. Nur der angezeigte Text und Link werden geteilt.","openTelegram":"Telegram öffnen","exerciseTime":"Zeit","comparedWith":"Vergleich mit {period}","noBaseline":"Keine früheren Einträge","reportCopied":"Bilanz kopiert","copySelected":"Text markiert. Kopiere ihn manuell.","allMoves":"Alle","withWeight":"Mit Gewicht","sameSets":"Einheitlich","eachTarget":"Pro Satz","separateCount":"Jede Zeile ist ein Satz. Gib Wiederholungen und Gesamtgewicht in kg ein. Ohne Gewicht bleibt das Feld leer.","customRounds":"Die Rundenzahl ändert die Anzahl der einzeln geplanten Sätze nicht.","wd0":"Mo","wd1":"Di","wd2":"Mi","wd3":"Do","wd4":"Fr","wd5":"Sa","wd6":"So"},"es":{"brand":"Tempo","language":"Idioma","automatic":"Idioma del dispositivo","history":"Historial","weekShort":"Lun,Mar,Mié,Jue,Vie,Sáb,Dom","complete":"Meta cumplida","partial":"Parcial","thisMonth":"Este mes","todayLink":"Entrenamiento de hoy","settings":"Ajustes","weeklyPlan":"Plan semanal","sound":"Sonido del temporizador","backup":"Copia de seguridad","storageNote":"Tus datos se guardan en este navegador. Para pasarlos a otro dispositivo, exporta una copia e impórtala allí.","export":"Guardar copia","import":"Importar","legacy":"Acepta copias de todas las versiones de Tempo.","restoreTitle":"¿Restaurar copia?","restoreNote":"La copia sustituirá tu plan, historial y personaje. Primero puedes guardar tus datos actuales.","saveCurrent":"Guardar datos actuales","replaceData":"Reemplazar datos","restTimer":"Temporizador de descanso","start":"Iniciar","heroName":"Nombre del personaje","save":"Guardar","howLevels":"Cómo subir de nivel","perSet":"Por cada serie","perDay":"Por completar el plan del día","streak":"Racha","streakNote":"Completa todas las rondas en los días de entrenamiento para alargar tu racha. Los descansos programados la mantienen.","looksAndAwards":"Estilos y logros","levelNote":"Sube de nivel para desbloquear estilos. Toca un logro para ver su objetivo. Si corriges una serie, se actualizan los XP y los logros.","gotIt":"Entendido","award":"Logro","done":"Listo","closeHistory":"Cerrar historial","prevMonth":"Mes anterior","nextMonth":"Mes siguiente","closeSettings":"Cerrar ajustes","close":"Cerrar","minimizeTimer":"Minimizar temporizador","restDuration":"Tiempo de descanso","resetTimer":"Reiniciar temporizador","heroPlaceholder":"Por ejemplo, Tempo","removeSet":"Eliminar serie","myHero":"Mi personaje","howGrow":"Subir de nivel","looks":"Estilos","autoLook":"Automático","awards":"Logros","heroLevel":"Nivel del personaje","toNextLevel":"Hasta el siguiente nivel","autoHint":"Usar el último estilo desbloqueado","today":"Hoy","progress":"Progreso","plan":"Plan","hero":"Héroe","timer":"Temporizador","noScript":"Activa JavaScript en tu navegador para usar la aplicación.","dayProgress":"Progreso de hoy","undo":"Deshacer","roundMany":"rondas","logRound":"Anotar ronda","workout":"Entrenar","off":"Descanso","keepStreak":"Tu racha se mantiene.","editPlan":"Editar plan","sections":"Secciones","tools":"Herramientas","workoutHistory":"Historial de entrenamientos","weekDays":"Días de la semana","roundsDay":"Rondas del día","undoLast":"Deshacer la última acción","overall":"Progreso total del día","exercises":"Ejercicios","repeats":"El plan se repite cada semana","overview":"Vista semanal","rounds":"Rondas","restSec":"Pausa, s","eachRound":"En cada ronda","order":"Reordenar","addMove":"Añadir ejercicio","restDay":"Día de descanso","offNote":"Conservas tu racha. Tus ejercicios seguirán aquí si reactivas el entrenamiento.","savePlan":"Guardar plan","schedule":"Horario","selectDay":"Elegir un día para editar","lessRounds":"Menos rondas","moreRounds":"Más rondas","lessRest":"Acortar el descanso","moreRest":"Alargar el descanso","savedWeek":"Plan guardado para los próximos siete días.","unsaved":"Plan sin guardar","unsavedNote":"Si cambias de día ahora, perderás los cambios.","backPlan":"Volver al plan","discard":"Descartar cambios","custom":"Ejercicio propio","exercise":"Ejercicio","name":"Nombre","reps":"Repeticiones","seconds":"Segundos","illustration":"Ilustración","eachSet":"Por serie","add":"Añadir","whichDays":"¿Qué días?","allWeek":"Toda la semana","weekdays":"Lun–Vie","movePlaceholder":"Ej. elevación de talones","setType":"Tipo de serie","less":"Reducir","more":"Aumentar","removeFromPlan":"Quitar del plan","week":"Semana","month":"Mes","year":"Año","records":"Récords","allTime":"Histórico","bestStreak":"Mejor racha","bestRounds":"Rondas en un día","fullDays":"Metas cumplidas","currentPeriod":"Periodo actual","bestDay":"Mejor día","period":"Periodo","previous":"Periodo anterior","nextPeriod":"Periodo siguiente","metric":"Métrica","dataByDate":"Resultados por fecha","startTimer":"Iniciar temporizador","pause":"Pausa","plus15":"+15 s","next":"Siguiente","skipRest":"Saltar descanso","planComplete":"¡Plan completado!","myProgress":"Mi progreso","undoSet":"Deshacer serie","exit":"Salir","minWorkout":"Minimizar entrenamiento","minKeep":"Minimizar y guardar el progreso","sets":"Series","restart":"Reiniciar","setsN":"serie~series","roundsN":"ronda~rondas","daysN":"día~días","movesN":"ejercicio~ejercicios","repsN":"rep.~reps.","repetitionsN":"repetición~repeticiones","sec":"s","min":"min","hour":"h","push":"Flexiones","abs":"Abdominales","squat":"Sentadillas","plank":"Plancha","lunge":"Zancadas","pull":"Dominadas","jack":"Saltos de tijera","bridge":"Puente de glúteos","dumbbell":"Mancuerna","stopwatch":"Cronómetro","look_base":"Clásico","look_sky":"Ola","look_speed":"Turbo","look_phones":"Ritmo","look_cap":"Capitán","look_crown":"Campeón","look_cosmos":"Cosmos","award_go":"Primer paso","award_done":"Primera meta","award_five":"Choca esos cinco","award_mix":"Todoterreno","award_chain":"A buen ritmo","award_hundred":"Un centenar","award_week":"Siete días","award_orbit":"En órbita","award_champ":"Campeón","goal_go":"Registra tu primera serie","goal_done":"Completa el plan de un día","goal_five":"Completa 5 rondas en total","goal_mix":"Prueba 3 ejercicios diferentes","goal_chain":"Cumple tu meta 3 días de entrenamiento seguidos","goal_hundred":"Haz 100 repeticiones en total","goal_week":"Completa 7 días de entrenamiento","goal_orbit":"Completa 50 rondas en total","goal_champ":"Cumple tu meta diaria 30 veces","again":"Otra vez","resume":"Continuar","return":"Volver","timeUp":"Se acabó el tiempo","repeat":"Repetir","logSet":"Registrar serie","restOver":"Fin del descanso","confirmSet":"Se acabó el tiempo. Confirma la serie.","mute":"Silenciar temporizador","unmute":"Activar sonido del temporizador","rest":"Pausa","finish":"Fin","roundIndex":"Ronda {n} de {total}","setIndex":"Serie {n} de {total}","earnedDay":"+{n} XP hoy · Nivel {level}","lastSet":"Última serie","setDone":"Serie completada","earned":"Logrado el {date}","outOf":"{n} de {total}","preview":"Vista previa","level":"Nivel {n}","xpNext":"{xp} XP para el nivel {n}","tryOn":"Probar · Nivel {n}","currentLook":"Estilo actual","chooseLook":"Elegir estilo","previewHint":"Estás probando «{name}». Se desbloquea en el nivel {n}.","nextLook":"El estilo «{name}» se desbloquea en el nivel {n}.","allLooks":"¡Todos los estilos desbloqueados!","restToday":"Hoy toca descansar. Tu racha se mantiene.","xpExample":"Hoy tienes {sets}. Completa el plan para ganar {xp} XP en total.","readError":"No se pudo leer el historial. Los registros anteriores siguen intactos. Guarda una copia de los nuevos en Ajustes.","saveError":"No se guardaron los cambios. Exporta una copia en Ajustes antes de cerrar.","macNote":"Tu historial y tu personaje se guardan en este Mac. Guarda una copia para pasarlos al navegador o a otro dispositivo.","dayPercent":"{n} % completado","yesterday":"Ayer","setsOf":"{sets} de {qty}","setsLeft":"Quedan {sets} de {qty}","addSet":"Añadir serie","offTitle":"Plan de hoy","great":"¡Muy bien!","planDone":"Meta cumplida","finishRound":"Cerrar ronda","allDone":"Todas las rondas listas","rewards":"Premios","heroAwards":"Personaje y logros","guided":"Entrenamiento guiado con temporizador de descanso","newLevel":"Nivel {n} desbloqueado","unlocked":"Logro «{name}»","moreAwards":"y {n} más","undone":"Acción deshecha","applyTo":"Elegir días","invalidRounds":"Introduce un número entero de rondas entre 1 y 20.","invalidRest":"Introduce entre 0 y 600 segundos sin decimales. Usa 0 para entrenar sin pausas.","emptyPlan":"Añade un ejercicio o elige un día de descanso.","setsDay":"{sets} al día","moveDown":"Bajar","moveUp":"Subir","already":"Ya en tu plan","moveNote":"El nombre y la imagen se actualizan en todos los días. La cantidad se aplica al plan seleccionado.","repsSet":"Reps. por serie","secsSet":"Segundos por serie","needName":"Escribe un nombre para el ejercicio.","duplicate":"Ese ejercicio ya existe. Elígelo en la lista o cambia el nombre.","badQty":"Escribe un número entero del 1 al {max}.","restFor":"{time} de descanso","noRest":"sin descansos","pickDay":"Elige al menos un día.","defer":"Ya has anotado series hoy. Para este día los cambios se aplicarán la próxima semana. Los demás días seleccionados se actualizan ahora.","todayPlan":"El plan cambia desde hoy. Se conservan las series completadas. Las que faltan usarán los nuevos objetivos.","weeklyNote":"El plan se repite cada semana. Los entrenamientos anteriores se mantienen.","onlyDay":"Solo {day}","invalidPlan":"No se guardó el plan. Revisa los ejercicios y las series. Tus registros siguen intactos.","tempPlan":"Plan modificado para esta sesión","savedDelay":"Plan guardado. Se mantienen los registros de hoy","planSaved":"Plan guardado","openDay":"Abrir entrenamiento","openMonth":"Ver mes","openWeek":"Ver semana","thisWeek":"Semana","thisYear":"Año","showChart":"Mostrar en el gráfico","openRecord":"Ver día del récord","noPlan":"Hay descanso programado para este periodo.","activeDays":"Días activos","restoreCount":"La copia contiene {days} de actividad.","badFile":"No se pudo leer la copia. Elige un archivo JSON exportado desde Tempo.","restored":"Plan e historial restaurados","sessionOnly":"Datos cargados para esta sesión","newDay":"Nuevo día","synced":"Actualizado en otra ventana","seoTitle":"Tempo — Registro de entrenamientos en casa","seoDescription":"Planifica la semana, registra tus series y sigue tus récords. Tempo incluye temporizador de descanso y logros. Gratis, sin registro y sin conexión.","promoTitle":"Entrena a tu ritmo","promoLine":"Plan semanal · Tiempo · Récords","share":"Copiar enlace","shareInfo":"El enlace abre la aplicación sin tus datos.","copied":"Enlace copiado","appName":"Tempo — Diario de entrenamiento","nativeAbout":"Acerca de Tempo","nativeHide":"Ocultar Tempo","nativeQuit":"Salir de Tempo","nativeEdit":"Edición","cut":"Cortar","copy":"Copiar","paste":"Pegar","allText":"Seleccionar todo","nativeGuided":"Entrenamiento guiado","window":"Ventana","minimize":"Minimizar","open":"Abrir","theme":"Tema","system":"Sistema","light":"Claro","dark":"Oscuro","channelNews":"Retos y novedades en Telegram","channelName":"Tempo en Telegram","challenge":"Reto","threeOfSeven":"3 de 7","challengeRule":"Registra al menos una serie en tres días distintos de un periodo de siete días. Elige cuándo descansar.","look_neon":"Neón","look_newyear":"Año Nuevo","neonGift":"Gana dos estilos","neonEarned":"¡Dos estilos desbloqueados!","neonDays":"Días de entrenamiento","neonDaysDone":"Has completado tres días. Los dos estilos se quedan en tu colección. Elige uno.","challengeStart":"Ir al entrenamiento","wearLook":"Usar {name}","invite":"Invitar a alguien","inviteCopy":"Invitación copiada","inviteMessage":"¿Hacemos el reto 3 de 7? Elige un ejercicio y registra una serie tres días de la semana, a tu ritmo.","inviteIntro":"Reto 3 de 7 — Tempo","bench":"Press de banca","overhead":"Press militar","deadlift":"Peso muerto","curl":"Curl de bíceps","kg":"kg","weight":"Peso total","optionalWeight":"Opcional","badWeight":"Introduce un peso de 0 a 9999,99 kg con dos decimales como máximo.","editSets":"Registrar o editar una serie","lastSetLogged":"Última serie","volume":"Volumen","maxLoad":"Peso máximo","newSet":"Nueva serie","actualReps":"Repeticiones y peso","weightKg":"Peso, kg","setTarget":"Objetivo · {goal}","actualHint":"Anota las repeticiones y el peso total. Si no usas peso, deja el campo vacío.","weekRecap":"Resumen semanal","weekBefore":"Antes","weekNow":"Ahora","difference":"Cambio","volumeNote":"El volumen suma las repeticiones × kg de cada serie con peso registrado.","weekEmpty":"No hay series esta semana. Registra una o elige otra semana.","telegramShare":"Compartir en Telegram","reviewSummary":"Revisar el mensaje","includeSets":"Ejercicios y pesos (hasta 5)","telegramNote":"Elige un chat y confirma el envío en Telegram. Solo se comparten el texto y el enlace que ves aquí.","openTelegram":"Abrir Telegram","exerciseTime":"Tiempo","comparedWith":"Comparado con {period}","noBaseline":"Sin registros anteriores","reportCopied":"Resumen copiado","copySelected":"Texto seleccionado. Cópialo manualmente.","allMoves":"Todos","withWeight":"Con peso","sameSets":"Iguales","eachTarget":"Por serie","separateCount":"Cada fila es una serie. Indica las repeticiones y el peso total en kg. Si no usas peso, déjalo en blanco.","customRounds":"Cambiar las rondas no modifica el número de series configuradas por separado.","wd0":"Lun","wd1":"Mar","wd2":"Mié","wd3":"Jue","wd4":"Vie","wd5":"Sáb","wd6":"Dom"},"fr":{"brand":"Tempo","language":"Langue","automatic":"Langue de l’appareil","history":"Historique","weekShort":"Lun,Mar,Mer,Jeu,Ven,Sam,Dim","complete":"Objectif atteint","partial":"En partie","thisMonth":"Ce mois","todayLink":"Séance du jour","settings":"Réglages","weeklyPlan":"Ma semaine","sound":"Son du minuteur","backup":"Sauvegarde","storageNote":"Tes données restent dans ce navigateur. Pour les transférer, exporte une sauvegarde et importe-la sur l’autre appareil.","export":"Sauvegarder","import":"Importer","legacy":"Les sauvegardes de toutes les versions de Tempo sont compatibles.","restoreTitle":"Restaurer la copie ?","restoreNote":"Cette copie remplacera ton programme, ton historique et ton personnage. Tu peux d’abord sauvegarder tes données actuelles.","saveCurrent":"Sauvegarder mes données","replaceData":"Remplacer les données","restTimer":"Minuteur de repos","start":"Démarrer","heroName":"Nom du personnage","save":"Enregistrer","howLevels":"Monter de niveau","perSet":"Par série","perDay":"Pour la séance complète","streak":"Série de jours","streakNote":"Termine tous les tours d’une journée d’entraînement pour prolonger ta série. Les jours de repos prévus la préservent.","looksAndAwards":"Styles et succès","levelNote":"Monte de niveau pour débloquer de nouveaux styles. Touche un succès pour voir son objectif. Si tu corriges une série, tes XP et tes succès sont recalculés.","gotIt":"Compris","award":"Succès","done":"Terminé","closeHistory":"Fermer l’historique","prevMonth":"Mois précédent","nextMonth":"Mois suivant","closeSettings":"Fermer les réglages","close":"Fermer","minimizeTimer":"Réduire le minuteur","restDuration":"Durée du repos","resetTimer":"Réinitialiser le minuteur","heroPlaceholder":"Par exemple, Tempo","removeSet":"Retirer une série","myHero":"Mon perso","howGrow":"Niveaux","looks":"Styles","autoLook":"Auto","awards":"Succès","heroLevel":"Niveau du personnage","toNextLevel":"Vers le prochain niveau","autoHint":"Utiliser le dernier style débloqué","today":"Aujourd’hui","progress":"Progrès","plan":"Planning","hero":"Perso","timer":"Minuteur","noScript":"Active JavaScript dans ton navigateur pour utiliser le suivi.","dayProgress":"Progrès du jour","undo":"Annuler","roundMany":"tours","logRound":"Valider un tour","workout":"Séance","off":"Repos","keepStreak":"Ta série continue.","editPlan":"Modifier le planning","sections":"Rubriques","tools":"Outils","workoutHistory":"Historique des séances","weekDays":"Jours de la semaine","roundsDay":"Tours du jour","undoLast":"Annuler la dernière action","overall":"Progression totale du jour","exercises":"Exercices","repeats":"Ce planning se répète chaque semaine","overview":"Aperçu de la semaine","rounds":"Tours","restSec":"Repos, s","eachRound":"À chaque tour","order":"Réorganiser","addMove":"Ajouter un exercice","restDay":"Jour de repos","offNote":"Ta série continue. Tu retrouveras tes exercices en réactivant la séance.","savePlan":"Enregistrer","schedule":"Planning","selectDay":"Choisir un jour à modifier","lessRounds":"Moins de tours","moreRounds":"Plus de tours","lessRest":"Réduire le repos","moreRest":"Prolonger le repos","savedWeek":"Planning enregistré pour les sept prochains jours.","unsaved":"Plan non enregistré","unsavedNote":"Changer de jour maintenant supprimera tes modifications.","backPlan":"Retour au planning","discard":"Ignorer les modifications","custom":"Exercice personnalisé","exercise":"Exercice","name":"Nom","reps":"Répétitions","seconds":"Secondes","illustration":"Illustration","eachSet":"Par série","add":"Ajouter","whichDays":"Quels jours ?","allWeek":"Tous les jours","weekdays":"Lun–Ven","movePlaceholder":"Ex. élévations des mollets","setType":"Type de série","less":"Réduire","more":"Augmenter","removeFromPlan":"Retirer du planning","week":"Semaine","month":"Mois","year":"Année","records":"Records","allTime":"Depuis le début","bestStreak":"Meilleure série","bestRounds":"Tours en un jour","fullDays":"Objectifs atteints","currentPeriod":"Période en cours","bestDay":"Record du jour","period":"Période","previous":"Période précédente","nextPeriod":"Période suivante","metric":"Indicateur","dataByDate":"Résultats par date","startTimer":"Lancer le minuteur","pause":"Pause","plus15":"+15 s","next":"Ensuite","skipRest":"Passer le repos","planComplete":"Séance terminée !","myProgress":"Mes progrès","undoSet":"Annuler la série","exit":"Quitter","minWorkout":"Réduire la séance","minKeep":"Réduire et garder les progrès","sets":"Séries","restart":"Recommencer","setsN":"série~séries","roundsN":"tour~tours","daysN":"jour~jours","movesN":"exercice~exercices","repsN":"rép.~rép.","repetitionsN":"répétition~répétitions","sec":"s","min":"min","hour":"h","push":"Pompes","abs":"Abdos","squat":"Squats","plank":"Gainage","lunge":"Fentes","pull":"Tractions","jack":"Jumping jacks","bridge":"Pont fessier","dumbbell":"Haltère","stopwatch":"Chronomètre","look_base":"Classique","look_sky":"Vague","look_speed":"Turbo","look_phones":"Rythme","look_cap":"Capitaine","look_crown":"Champion","look_cosmos":"Cosmos","award_go":"Premier pas","award_done":"Premier objectif","award_five":"Tape m’en cinq","award_mix":"Touche-à-tout","award_chain":"En rythme","award_hundred":"La centaine","award_week":"Sept sur sept","award_orbit":"En orbite","award_champ":"Champion","goal_go":"Enregistre ta première série","goal_done":"Termine le programme d’une journée","goal_five":"Termine 5 tours au total","goal_mix":"Essaie 3 exercices différents","goal_chain":"Atteins ton objectif 3 jours d’entraînement de suite","goal_hundred":"Fais 100 répétitions au total","goal_week":"Termine 7 journées d’entraînement","goal_orbit":"Termine 50 tours au total","goal_champ":"Atteins ton objectif quotidien 30 fois","again":"Encore","resume":"Reprendre","return":"Retour","timeUp":"Temps écoulé","repeat":"Répéter","logSet":"Valider la série","restOver":"Repos terminé","confirmSet":"Temps écoulé. Valide ta série.","mute":"Couper le son du minuteur","unmute":"Activer le son du minuteur","rest":"Repos","finish":"Arrivée","roundIndex":"Tour {n} sur {total}","setIndex":"Série {n} sur {total}","earnedDay":"+{n} XP aujourd’hui · Niveau {level}","lastSet":"Dernière série","setDone":"Série terminée","earned":"Obtenu le {date}","outOf":"{n} sur {total}","preview":"Aperçu","level":"Niveau {n}","xpNext":"{xp} XP avant le niveau {n}","tryOn":"Essayer · Niveau {n}","currentLook":"Style actuel","chooseLook":"Choisir ce style","previewHint":"Tu essaies « {name} ». Ce style se débloque au niveau {n}.","nextLook":"Le style « {name} » se débloque au niveau {n}.","allLooks":"Tous les styles sont débloqués !","restToday":"C’est un jour de repos. Ta série continue.","xpExample":"Au programme aujourd’hui, {sets}. Termine la séance pour gagner {xp} XP au total.","readError":"Historique illisible. Tes données existantes sont intactes. Sauvegarde les nouvelles dans les réglages.","saveError":"Modifications non enregistrées. Exporte une copie dans les réglages avant de quitter.","macNote":"Ton historique et ton personnage restent sur ce Mac. Exporte une copie pour les transférer vers un navigateur ou un autre appareil.","dayPercent":"{n} % terminé","yesterday":"Hier","setsOf":"{sets} de {qty}","setsLeft":"Reste {sets} de {qty}","addSet":"Ajouter une série","offTitle":"Au programme","great":"Bravo !","planDone":"Objectif atteint","finishRound":"Finir le tour","allDone":"Tous les tours terminés","rewards":"Récompenses","heroAwards":"Personnage et succès","guided":"Séance guidée avec minuteur de repos","newLevel":"Niveau {n} atteint","unlocked":"Succès « {name} »","moreAwards":"et {n} de plus","undone":"Annulé","applyTo":"Choisir les jours","invalidRounds":"Indique un nombre entier de tours entre 1 et 20.","invalidRest":"Indique un nombre entier de secondes entre 0 et 600. Choisis 0 pour ne pas faire de pause.","emptyPlan":"Ajoute un exercice ou choisis un jour de repos.","setsDay":"{sets} par jour","moveDown":"Descendre","moveUp":"Monter","already":"Déjà au programme","moveNote":"Le nom et l’image changent partout. La quantité concerne le programme sélectionné.","repsSet":"Rép. par série","secsSet":"Secondes par série","needName":"Donne un nom à l’exercice.","duplicate":"Cet exercice existe déjà. Sélectionne-le dans la liste ou change son nom.","badQty":"Indique un nombre entier entre 1 et {max}.","restFor":"{time} de repos","noRest":"sans pause","pickDay":"Choisis au moins un jour.","defer":"Tu as déjà enregistré des séries aujourd’hui. Pour ce jour, les changements prendront effet la semaine prochaine. Les autres jours sont mis à jour immédiatement.","todayPlan":"Le programme change dès aujourd’hui. Les séries effectuées restent enregistrées. Les suivantes ont de nouveaux objectifs.","weeklyNote":"Ce planning se répète chaque semaine. Les séances passées sont conservées.","onlyDay":"{day} seul","invalidPlan":"Plan non enregistré. Vérifie les exercices et le nombre de séries. Tes données sont intactes.","tempPlan":"Plan modifié pour cette session","savedDelay":"Plan enregistré. Les séries du jour sont conservées","planSaved":"Plan enregistré","openDay":"Ouvrir la séance","openMonth":"Voir le mois","openWeek":"Voir la semaine","thisWeek":"Semaine","thisYear":"Année","showChart":"Voir le graphique","openRecord":"Voir la journée du record","noPlan":"Repos prévu sur cette période.","activeDays":"Jours actifs","restoreCount":"Cette copie contient {days} d’activité.","badFile":"Copie illisible. Choisis un fichier JSON exporté depuis Tempo.","restored":"Programme et historique restaurés","sessionOnly":"Données ouvertes pour cette session","newDay":"Nouveau jour","synced":"Modification dans une autre fenêtre","seoTitle":"Tempo – Suivi des entraînements à la maison","seoDescription":"Planifie ta semaine, note tes séries et suis tes records. Tempo inclut un minuteur de repos et des succès. Gratuit, sans inscription et disponible hors ligne.","promoTitle":"À ton rythme","promoLine":"Planning · Minuteur · Records","share":"Copier le lien","shareInfo":"Le lien ouvre l’application sans tes données.","copied":"Lien copié","appName":"Tempo – Suivi sportif","nativeAbout":"À propos de Tempo","nativeHide":"Masquer Tempo","nativeQuit":"Quitter Tempo","nativeEdit":"Édition","cut":"Couper","copy":"Copier","paste":"Coller","allText":"Tout sélectionner","nativeGuided":"Séance guidée","window":"Fenêtre","minimize":"Réduire","open":"Ouvrir","theme":"Thème","system":"Système","light":"Clair","dark":"Sombre","channelNews":"Défis et actualités sur Telegram","channelName":"Tempo sur Telegram","challenge":"Défi","threeOfSeven":"3 sur 7","challengeRule":"Note au moins une série sur trois jours différents en sept jours. Choisis tes jours de repos.","look_neon":"Néon","look_newyear":"Nouvel An","neonGift":"Deux styles à gagner","neonEarned":"Les deux styles sont à toi !","neonDays":"Jours d’entraînement","neonDaysDone":"Trois jours validés. Les deux styles restent dans ta collection. Choisis celui que tu veux porter.","challengeStart":"Voir ma séance","wearLook":"Porter le style {name}","invite":"Inviter un ami","inviteCopy":"Invitation copiée","inviteMessage":"On tente le défi 3 sur 7 ? Chacun choisit un exercice et note une série trois jours dans la semaine, à son rythme.","inviteIntro":"Défi 3 sur 7 — Tempo","bench":"Développé couché","overhead":"Développé militaire","deadlift":"Soulevé de terre","curl":"Curl biceps","kg":"kg","weight":"Charge totale","optionalWeight":"Facultatif","badWeight":"Indique une charge entre 0 et 9 999,99 kg, avec deux décimales au maximum.","editSets":"Noter ou modifier une série","lastSetLogged":"Dernière série","volume":"Volume","maxLoad":"Charge max.","newSet":"Nouvelle série","actualReps":"Répétitions et charge","weightKg":"Charge, kg","setTarget":"Objectif · {goal}","actualHint":"Note les répétitions et la charge totale. Si tu n’utilises pas de charge, laisse la case vide.","weekRecap":"Bilan de la semaine","weekBefore":"Avant","weekNow":"Actuel","difference":"Écart","volumeNote":"Le volume additionne les répétitions × kg de chaque série avec une charge enregistrée.","weekEmpty":"Aucune série cette semaine. Ajoute une série ou choisis une autre semaine.","telegramShare":"Partager sur Telegram","reviewSummary":"Aperçu du message","includeSets":"Exercices et charges (5 max.)","telegramNote":"Choisis une discussion et confirme sur Telegram. Seuls le texte et le lien affichés seront partagés.","openTelegram":"Ouvrir Telegram","exerciseTime":"Durée","comparedWith":"Comparaison avec {period}","noBaseline":"Aucune donnée antérieure","reportCopied":"Bilan copié","copySelected":"Texte sélectionné. Copie-le manuellement.","allMoves":"Tous","withWeight":"Avec charge","sameSets":"Identiques","eachTarget":"Par série","separateCount":"Une ligne par série. Indique les répétitions et la charge totale en kg. Laisse la charge vide si nécessaire.","customRounds":"Le nombre de tours ne modifie pas les séries réglées individuellement.","wd0":"Lun","wd1":"Mar","wd2":"Mer","wd3":"Jeu","wd4":"Ven","wd5":"Sam","wd6":"Dim"},"pl":{"brand":"Tempo","language":"Język","automatic":"Język urządzenia","history":"Historia","weekShort":"Pon,Wt,Śr,Czw,Pt,Sob,Ndz","complete":"Cel osiągnięty","partial":"Częściowo","thisMonth":"W miesiącu","todayLink":"Dzisiejszy trening","settings":"Ustawienia","weeklyPlan":"Plan tygodnia","sound":"Dźwięk minutnika","backup":"Kopia zapasowa","storageNote":"Dane są zapisane w tej przeglądarce. Aby przenieść je na inne urządzenie, zapisz kopię i wczytaj ją na nowym urządzeniu.","export":"Zapisz kopię","import":"Wczytaj","legacy":"Obsługuje kopie ze wszystkich wersji Tempo.","restoreTitle":"Przywrócić kopię?","restoreNote":"Kopia zastąpi Twój plan, historię i postać. Możesz najpierw zapisać aktualne dane.","saveCurrent":"Zapisz obecne dane","replaceData":"Zastąp dane","restTimer":"Minutnik przerwy","start":"Start","heroName":"Imię postaci","save":"Zapisz","howLevels":"Jak zdobywać poziomy","perSet":"Za każdą serię","perDay":"Za cały plan dnia","streak":"Dobra passa","streakNote":"Ukończ wszystkie rundy w dniu treningowym, aby przedłużyć passę. Zaplanowane dni odpoczynku jej nie przerywają.","looksAndAwards":"Stroje i osiągnięcia","levelNote":"Nowe poziomy odblokowują stroje. Dotknij osiągnięcia, by sprawdzić warunek. Po korekcie serii punkty XP i osiągnięcia zostaną przeliczone.","gotIt":"Rozumiem","award":"Osiągnięcie","done":"Gotowe","closeHistory":"Zamknij historię","prevMonth":"Poprzedni miesiąc","nextMonth":"Następny miesiąc","closeSettings":"Zamknij ustawienia","close":"Zamknij","minimizeTimer":"Zminimalizuj minutnik","restDuration":"Czas przerwy","resetTimer":"Wyzeruj minutnik","heroPlaceholder":"Na przykład Tempo","removeSet":"Usuń serię","myHero":"Moja postać","howGrow":"Poziomy","looks":"Stroje","autoLook":"Automatycznie","awards":"Osiągnięcia","heroLevel":"Poziom postaci","toNextLevel":"Do następnego poziomu","autoHint":"Wybierz ostatni odblokowany strój","today":"Dziś","progress":"Postępy","plan":"Plan","hero":"Postać","timer":"Minutnik","noScript":"Włącz JavaScript w przeglądarce, aby korzystać z aplikacji.","dayProgress":"Postęp dnia","undo":"Cofnij","roundMany":"rund","logRound":"Zapisz rundę","workout":"Trening","off":"Wolne","keepStreak":"Passa trwa dalej.","editPlan":"Zmień plan","sections":"Sekcje","tools":"Narzędzia","workoutHistory":"Historia treningów","weekDays":"Dni tygodnia","roundsDay":"Dzienne rundy","undoLast":"Cofnij ostatnią czynność","overall":"Łączny postęp dnia","exercises":"Ćwiczenia","repeats":"Plan powtarza się co tydzień","overview":"Przegląd tygodnia","rounds":"Rundy","restSec":"Przerwa, s","eachRound":"W każdej rundzie","order":"Kolejność","addMove":"Dodaj ćwiczenie","restDay":"Dzień odpoczynku","offNote":"Passa trwa dalej. Gdy ponownie włączysz trening, Twoje ćwiczenia nadal tu będą.","savePlan":"Zapisz plan","schedule":"Harmonogram","selectDay":"Wybierz dzień do edycji","lessRounds":"Mniej rund","moreRounds":"Więcej rund","lessRest":"Skróć przerwę","moreRest":"Wydłuż przerwę","savedWeek":"Zapisany plan na najbliższe siedem dni.","unsaved":"Niezapisany plan","unsavedNote":"Zmiana dnia spowoduje utratę niezapisanych zmian.","backPlan":"Wróć do planu","discard":"Odrzuć zmiany","custom":"Własne ćwiczenie","exercise":"Ćwiczenie","name":"Nazwa","reps":"Powtórzenia","seconds":"Sekundy","illustration":"Ilustracja","eachSet":"Na serię","add":"Dodaj","whichDays":"Które dni?","allWeek":"Cały tydzień","weekdays":"Pon–Pt","movePlaceholder":"Np. wspięcia na palce","setType":"Rodzaj serii","less":"Zmniejsz","more":"Zwiększ","removeFromPlan":"Usuń z planu","week":"Tydzień","month":"Miesiąc","year":"Rok","records":"Rekordy","allTime":"Łącznie","bestStreak":"Najlepsza passa","bestRounds":"Rundy w jeden dzień","fullDays":"Osiągnięte cele","currentPeriod":"Obecny okres","bestDay":"Najlepszy dzień","period":"Okres","previous":"Poprzedni okres","nextPeriod":"Następny okres","metric":"Wskaźnik","dataByDate":"Wyniki według daty","startTimer":"Uruchom minutnik","pause":"Pauza","plus15":"+15 s","next":"Następnie","skipRest":"Pomiń przerwę","planComplete":"Plan wykonany!","myProgress":"Moje postępy","undoSet":"Cofnij serię","exit":"Wyjdź","minWorkout":"Zminimalizuj trening","minKeep":"Zwiń i zachowaj postęp","sets":"Serie","restart":"Od początku","setsN":"seria~serie~serii","roundsN":"runda~rundy~rund","daysN":"dzień~dni~dni","movesN":"ćwiczenie~ćwiczenia~ćwiczeń","repsN":"powt.~powt.~powt.","repetitionsN":"powtórzenie~powtórzenia~powtórzeń","sec":"s","min":"min","hour":"godz.","push":"Pompki","abs":"Brzuszki","squat":"Przysiady","plank":"Deska","lunge":"Wykroki","pull":"Podciąganie","jack":"Pajacyki","bridge":"Mostki biodrowe","dumbbell":"Hantel","stopwatch":"Stoper","look_base":"Klasyk","look_sky":"Fala","look_speed":"Turbo","look_phones":"Rytm","look_cap":"Kapitan","look_crown":"Mistrz","look_cosmos":"Kosmos","award_go":"Pierwszy krok","award_done":"Pierwsza meta","award_five":"Piątka","award_mix":"Wszechstronność","award_chain":"W rytmie","award_hundred":"Setka","award_week":"Szczęśliwa siódemka","award_orbit":"Na orbicie","award_champ":"Mistrz","goal_go":"Zapisz pierwszą serię","goal_done":"Zrealizuj cały plan dnia","goal_five":"Ukończ łącznie 5 rund","goal_mix":"Wypróbuj 3 różne ćwiczenia","goal_chain":"Zrealizuj plan w 3 kolejne dni treningowe","goal_hundred":"Wykonaj łącznie 100 powtórzeń","goal_week":"Ukończ 7 dni treningowych","goal_orbit":"Ukończ łącznie 50 rund","goal_champ":"Zrealizuj cel dzienny 30 razy","again":"Jeszcze raz","resume":"Wznów","return":"Wróć","timeUp":"Koniec czasu","repeat":"Powtórz","logSet":"Zapisz serię","restOver":"Koniec przerwy","confirmSet":"Koniec czasu. Potwierdź serię.","mute":"Wycisz minutnik","unmute":"Włącz dźwięk minutnika","rest":"Przerwa","finish":"Meta","roundIndex":"Runda {n} z {total}","setIndex":"Seria {n} z {total}","earnedDay":"+{n} XP dzisiaj · Poziom {level}","lastSet":"Ostatnia seria","setDone":"Seria ukończona","earned":"Zdobyto {date}","outOf":"{n} z {total}","preview":"Podgląd","level":"Poziom {n}","xpNext":"{xp} XP do poziomu {n}","tryOn":"Przymierz · Poziom {n}","currentLook":"Obecny strój","chooseLook":"Wybierz strój","previewHint":"Przymierzasz „{name}”. Odblokujesz ten strój na poziomie {n}.","nextLook":"Strój „{name}” odblokujesz na poziomie {n}.","allLooks":"Wszystkie stroje odblokowane!","restToday":"Dziś odpoczywasz. Passa trwa dalej.","xpExample":"Plan na dziś obejmuje {sets}. Za wykonanie całości zdobędziesz {xp} XP.","readError":"Nie udało się odczytać historii. Poprzednie wpisy pozostały bez zmian. Zapisz kopię nowych w ustawieniach.","saveError":"Nie udało się zapisać zmian. Przed zamknięciem zapisz kopię w ustawieniach.","macNote":"Historia i postać są zapisane na tym Macu. Zapisz kopię, aby przenieść je do przeglądarki lub na inne urządzenie.","dayPercent":"Ukończono {n}%","yesterday":"Wczoraj","setsOf":"{sets} po {qty}","setsLeft":"Jeszcze {sets} po {qty}","addSet":"Dodaj serię","offTitle":"Plan na dziś","great":"Dobra robota!","planDone":"Cel osiągnięty","finishRound":"Zakończ rundę","allDone":"Wszystkie rundy ukończone","rewards":"Nagrody","heroAwards":"Postać i osiągnięcia","guided":"Trening krok po kroku z minutnikiem przerw","newLevel":"Nowy poziom {n}","unlocked":"Osiągnięcie „{name}”","moreAwards":"i jeszcze {n}","undone":"Cofnięto","applyTo":"Wybierz dni","invalidRounds":"Podaj całkowitą liczbę rund od 1 do 20.","invalidRest":"Podaj całkowitą liczbę sekund od 0 do 600. Wpisz 0, by ćwiczyć bez przerw.","emptyPlan":"Dodaj ćwiczenie lub wybierz dzień odpoczynku.","setsDay":"{sets} dziennie","moveDown":"Przenieś niżej","moveUp":"Przenieś wyżej","already":"Już w planie","moveNote":"Nazwa i obrazek zmienią się we wszystkich dniach. Liczba dotyczy wybranego planu.","repsSet":"Powtórzeń w serii","secsSet":"Sekund w serii","needName":"Wpisz nazwę ćwiczenia.","duplicate":"Takie ćwiczenie już istnieje. Wybierz je z listy lub zmień nazwę.","badQty":"Wpisz liczbę całkowitą od 1 do {max}.","restFor":"{time} przerwy","noRest":"bez przerw","pickDay":"Wybierz przynajmniej jeden dzień.","defer":"Dziś są już zapisane serie. Dla tego dnia zmiany wejdą w życie w przyszłym tygodniu. Pozostałe wybrane dni zmienią się od razu.","todayPlan":"Plan zmienia się od dziś. Wykonane serie pozostaną bez zmian, a pozostałe otrzymają nowe cele.","weeklyNote":"Plan powtarza się co tydzień. Poprzednie treningi pozostaną bez zmian.","onlyDay":"Tylko {day}","invalidPlan":"Nie zapisano planu. Sprawdź ćwiczenia i serie. Twoje wpisy pozostały bez zmian.","tempPlan":"Plan zmieniony na tę sesję","savedDelay":"Plan zapisany. Dzisiejsze wpisy pozostały bez zmian","planSaved":"Plan zapisany","openDay":"Otwórz trening","openMonth":"Zobacz miesiąc","openWeek":"Zobacz tydzień","thisWeek":"Tydzień","thisYear":"Rok","showChart":"Pokaż na wykresie","openRecord":"Otwórz dzień rekordu","noPlan":"W tym okresie zaplanowano odpoczynek.","activeDays":"Dni aktywne","restoreCount":"Kopia zawiera wpisy z {days}.","badFile":"Nie można odczytać kopii. Wybierz plik JSON wyeksportowany z Tempo.","restored":"Przywrócono plan i historię","sessionOnly":"Dane wczytano tylko na tę sesję","newDay":"Nowy dzień","synced":"Zaktualizowano w innym oknie","seoTitle":"Tempo — Dziennik domowych treningów i minutnik","seoDescription":"Zaplanuj tydzień, zapisuj serie i śledź rekordy. Tempo to darmowy dziennik treningów z minutnikiem przerw i osiągnięciami. Działa offline i bez rejestracji.","promoTitle":"Trenuj w swoim tempie","promoLine":"Plan · Minutnik · Rekordy","share":"Kopiuj link","shareInfo":"Link otwiera aplikację bez Twoich danych.","copied":"Skopiowano link","appName":"Tempo — Dziennik treningowy","nativeAbout":"O aplikacji Tempo","nativeHide":"Ukryj Tempo","nativeQuit":"Zakończ Tempo","nativeEdit":"Edycja","cut":"Wytnij","copy":"Kopiuj","paste":"Wklej","allText":"Zaznacz wszystko","nativeGuided":"Trening krok po kroku","window":"Okno","minimize":"Minimalizuj","open":"Otwórz","theme":"Motyw","system":"System","light":"Jasny","dark":"Ciemny","channelNews":"Wyzwania i nowości na Telegramie","channelName":"Tempo na Telegramie","challenge":"Wyzwanie","threeOfSeven":"3 z 7","challengeRule":"Zapisz co najmniej jedną serię w trzy różne dni w ciągu dowolnych siedmiu dni. Odpoczywaj, kiedy chcesz.","look_neon":"Neon","look_newyear":"Nowy Rok","neonGift":"Dwa stroje w nagrodę","neonEarned":"Oba stroje odblokowane!","neonDays":"Dni treningowe","neonDaysDone":"Trzy dni zaliczone. Oba stroje zostają w kolekcji. Wybierz, który założyć.","challengeStart":"Przejdź do treningu","wearLook":"Załóż strój „{name}”","invite":"Zaproś znajomych","inviteCopy":"Zaproszenie skopiowane","inviteMessage":"Spróbujmy wyzwania 3 z 7! Wybierz ćwiczenie i zapisz po jednej serii w trzy dni tygodnia, we własnym tempie.","inviteIntro":"Wyzwanie 3 z 7 — Tempo","bench":"Wyciskanie na ławce","overhead":"Wyciskanie stojąc","deadlift":"Martwy ciąg","curl":"Uginanie ramion","kg":"kg","weight":"Ciężar","optionalWeight":"Opcjonalnie","badWeight":"Podaj ciężar od 0 do 9999,99 kg z maksymalnie dwoma miejscami po przecinku.","editSets":"Zapisz lub popraw serię","lastSetLogged":"Ostatnia seria","volume":"Objętość","maxLoad":"Maks. ciężar","newSet":"Nowa seria","actualReps":"Powtórzenia i ciężar","weightKg":"Ciężar, kg","setTarget":"Plan · {goal}","actualHint":"Wpisz powtórzenia i łączny ciężar. Jeśli go nie używasz, pozostaw pole puste.","weekRecap":"Podsumowanie tygodnia","weekBefore":"Wcześniej","weekNow":"Teraz","difference":"Różnica","volumeNote":"Objętość to suma powtórzeń × kg dla serii z zapisanym ciężarem.","weekEmpty":"W tym tygodniu nie ma jeszcze serii. Dodaj serię lub wybierz inny tydzień.","telegramShare":"Udostępnij w Telegramie","reviewSummary":"Podgląd wiadomości","includeSets":"Ćwiczenia i ciężary (do 5)","telegramNote":"Wybierz czat i potwierdź wysyłkę w Telegramie. Udostępnisz wyłącznie widoczny tekst i link.","openTelegram":"Otwórz Telegram","exerciseTime":"Czas","comparedWith":"Porównanie z {period}","noBaseline":"Brak wcześniejszych wpisów","reportCopied":"Podsumowanie skopiowane","copySelected":"Tekst zaznaczony. Skopiuj go ręcznie.","allMoves":"Wszystkie","withWeight":"Z ciężarem","sameSets":"Jednakowo","eachTarget":"Dla każdej serii","separateCount":"Jeden wiersz to jedna seria. Wpisz powtórzenia i łączny ciężar w kg. Pole ciężaru może zostać puste.","customRounds":"Zmiana liczby rund nie zmienia liczby serii zaplanowanych osobno.","wd0":"Pon","wd1":"Wt","wd2":"Śr","wd3":"Czw","wd4":"Pt","wd5":"Sob","wd6":"Ndz"},"pt":{"brand":"Tempo","language":"Idioma","automatic":"Idioma do dispositivo","history":"Histórico","weekShort":"Seg,Ter,Qua,Qui,Sex,Sáb,Dom","complete":"Meta atingida","partial":"Parcial","thisMonth":"No mês","todayLink":"Treino de hoje","settings":"Configurações","weeklyPlan":"Plano semanal","sound":"Som do timer","backup":"Backup","storageNote":"Os dados ficam neste navegador. Para trocar de dispositivo, exporte um backup e importe no outro aparelho.","export":"Salvar backup","import":"Importar","legacy":"Aceita backups de todas as versões do Tempo.","restoreTitle":"Restaurar backup?","restoreNote":"O backup vai substituir seu plano, histórico e personagem. Você pode salvar os dados atuais antes.","saveCurrent":"Salvar dados atuais","replaceData":"Substituir dados","restTimer":"Timer de descanso","start":"Iniciar","heroName":"Nome do personagem","save":"Salvar","howLevels":"Como subir de nível","perSet":"Por série","perDay":"Por concluir o plano do dia","streak":"Sequência","streakNote":"Complete todas as rodadas nos dias de treino para manter a sequência. Os dias de descanso programados não a interrompem.","looksAndAwards":"Visuais e conquistas","levelNote":"Suba de nível para liberar novos visuais. Toque na conquista para ver a meta. Ao corrigir uma série, seu XP e suas conquistas são recalculados.","gotIt":"Entendi","award":"Conquista","done":"Pronto","closeHistory":"Fechar histórico","prevMonth":"Mês anterior","nextMonth":"Próximo mês","closeSettings":"Fechar configurações","close":"Fechar","minimizeTimer":"Minimizar timer","restDuration":"Duração do descanso","resetTimer":"Zerar timer","heroPlaceholder":"Por exemplo, Tempo","removeSet":"Remover série","myHero":"Meu herói","howGrow":"Subir de nível","looks":"Visuais","autoLook":"Automático","awards":"Conquistas","heroLevel":"Nível do personagem","toNextLevel":"Até o próximo nível","autoHint":"Usar o último visual liberado","today":"Hoje","progress":"Progresso","plan":"Plano","hero":"Herói","timer":"Timer","noScript":"Ative o JavaScript no navegador para usar o aplicativo.","dayProgress":"Progresso diário","undo":"Desfazer","roundMany":"rodadas","logRound":"Contar rodada","workout":"Treinar","off":"Folga","keepStreak":"Sua sequência continua.","editPlan":"Editar plano","sections":"Seções","tools":"Ferramentas","workoutHistory":"Histórico de treinos","weekDays":"Dias da semana","roundsDay":"Rodadas do dia","undoLast":"Desfazer a última ação","overall":"Progresso total do dia","exercises":"Exercícios","repeats":"O plano se repete toda semana","overview":"Visão da semana","rounds":"Rodadas","restSec":"Pausa, s","eachRound":"A cada rodada","order":"Reordenar","addMove":"Adicionar exercício","restDay":"Dia de descanso","offNote":"Sua sequência continua. Os exercícios estarão aqui quando você reativar o treino.","savePlan":"Salvar plano","schedule":"Agenda","selectDay":"Escolher dia para editar","lessRounds":"Menos rodadas","moreRounds":"Mais rodadas","lessRest":"Encurtar o descanso","moreRest":"Prolongar o descanso","savedWeek":"Plano salvo para os próximos sete dias.","unsaved":"Plano não salvo","unsavedNote":"Se mudar de dia agora, você perderá as alterações.","backPlan":"Voltar ao plano","discard":"Descartar alterações","custom":"Exercício próprio","exercise":"Exercício","name":"Nome","reps":"Repetições","seconds":"Segundos","illustration":"Ilustração","eachSet":"Por série","add":"Adicionar","whichDays":"Quais dias?","allWeek":"Todos os dias","weekdays":"Seg–Sex","movePlaceholder":"Ex. elevação de panturrilha","setType":"Tipo de série","less":"Diminuir","more":"Aumentar","removeFromPlan":"Remover do plano","week":"Semana","month":"Mês","year":"Ano","records":"Recordes","allTime":"Total geral","bestStreak":"Melhor sequência","bestRounds":"Rodadas em um dia","fullDays":"Metas atingidas","currentPeriod":"Período atual","bestDay":"Melhor dia","period":"Período","previous":"Período anterior","nextPeriod":"Próximo período","metric":"Métrica","dataByDate":"Resultados por data","startTimer":"Iniciar timer","pause":"Pausa","plus15":"+15 s","next":"A seguir","skipRest":"Pular descanso","planComplete":"Plano concluído!","myProgress":"Meu progresso","undoSet":"Desfazer série","exit":"Sair","minWorkout":"Minimizar treino","minKeep":"Minimizar e manter o progresso","sets":"Séries","restart":"Reiniciar","setsN":"série~séries","roundsN":"rodada~rodadas","daysN":"dia~dias","movesN":"exercício~exercícios","repsN":"rep.~reps.","repetitionsN":"repetição~repetições","sec":"s","min":"min","hour":"h","push":"Flexões","abs":"Abdominais","squat":"Agachamentos","plank":"Prancha","lunge":"Afundos","pull":"Barra fixa","jack":"Polichinelos","bridge":"Elevação de quadril","dumbbell":"Halter","stopwatch":"Cronômetro","look_base":"Clássico","look_sky":"Onda","look_speed":"Turbo","look_phones":"Ritmo","look_cap":"Capitão","look_crown":"Campeão","look_cosmos":"Cosmos","award_go":"Primeiro passo","award_done":"Primeira meta","award_five":"Toca aqui","award_mix":"Versátil","award_chain":"No ritmo","award_hundred":"Cem vezes","award_week":"Sete dias","award_orbit":"Em órbita","award_champ":"Campeão","goal_go":"Registre a primeira série","goal_done":"Conclua o plano de um dia","goal_five":"Complete 5 rodadas ao todo","goal_mix":"Experimente 3 exercícios diferentes","goal_chain":"Atinja a meta em 3 dias de treino seguidos","goal_hundred":"Faça 100 repetições ao todo","goal_week":"Complete 7 dias de treino","goal_orbit":"Complete 50 rodadas ao todo","goal_champ":"Atinja a meta diária em 30 dias","again":"De novo","resume":"Continuar","return":"Voltar","timeUp":"Tempo esgotado","repeat":"Repetir","logSet":"Registrar série","restOver":"Fim do descanso","confirmSet":"Tempo esgotado. Confirme a série.","mute":"Silenciar timer","unmute":"Ativar som do timer","rest":"Pausa","finish":"Fim","roundIndex":"Rodada {n} de {total}","setIndex":"Série {n} de {total}","earnedDay":"+{n} XP hoje · Nível {level}","lastSet":"Última série","setDone":"Série concluída","earned":"Conquistado em {date}","outOf":"{n} de {total}","preview":"Prévia","level":"Nível {n}","xpNext":"{xp} XP até o nível {n}","tryOn":"Experimentar · Nível {n}","currentLook":"Visual atual","chooseLook":"Escolher visual","previewHint":"Você está experimentando “{name}”. Libere no nível {n}.","nextLook":"O visual “{name}” é liberado no nível {n}.","allLooks":"Todos os visuais liberados!","restToday":"Hoje é dia de descanso. Sua sequência continua.","xpExample":"Hoje são {sets}. Complete o plano para ganhar {xp} XP ao todo.","readError":"Não foi possível ler o histórico. Os registros antigos foram mantidos. Salve uma cópia dos novos nas configurações.","saveError":"Não foi possível salvar. Exporte um backup nas configurações antes de fechar.","macNote":"Seu histórico e personagem ficam neste Mac. Exporte um backup para transferi-los para um navegador ou outro dispositivo.","dayPercent":"{n}% concluído","yesterday":"Ontem","setsOf":"{sets} de {qty}","setsLeft":"Faltam {sets} de {qty}","addSet":"Adicionar série","offTitle":"Plano de hoje","great":"Muito bem!","planDone":"Meta atingida","finishRound":"Fechar rodada","allDone":"Todas as rodadas concluídas","rewards":"Prêmios","heroAwards":"Personagem e conquistas","guided":"Treino guiado com timer de descanso","newLevel":"Nível {n} liberado","unlocked":"Conquista “{name}”","moreAwards":"e mais {n}","undone":"Desfeito","applyTo":"Escolher dias","invalidRounds":"Digite um número inteiro de rodadas de 1 a 20.","invalidRest":"Digite um número inteiro entre 0 e 600 segundos. Use 0 para treinar sem pausas.","emptyPlan":"Adicione um exercício ou escolha um dia de descanso.","setsDay":"{sets} por dia","moveDown":"Mover para baixo","moveUp":"Mover para cima","already":"Já está no plano","moveNote":"Nome e imagem mudam em todos os dias. A quantidade vale para o plano escolhido.","repsSet":"Reps. por série","secsSet":"Segundos por série","needName":"Digite o nome do exercício.","duplicate":"Esse exercício já existe. Escolha na lista ou mude o nome.","badQty":"Digite um número inteiro de 1 a {max}.","restFor":"{time} de descanso","noRest":"sem pausas","pickDay":"Escolha ao menos um dia.","defer":"Você já registrou séries hoje. Para este dia, as mudanças valem a partir da semana que vem. Os outros dias mudam agora.","todayPlan":"O plano muda a partir de hoje. As séries feitas serão mantidas. As próximas usarão as novas metas.","weeklyNote":"O plano se repete toda semana. Os treinos anteriores ficam salvos.","onlyDay":"Só {day}","invalidPlan":"Plano não salvo. Confira os exercícios e as séries. Seus registros não mudaram.","tempPlan":"Plano alterado para esta sessão","savedDelay":"Plano salvo. Os registros de hoje foram mantidos","planSaved":"Plano salvo","openDay":"Abrir treino","openMonth":"Ver mês","openWeek":"Ver semana","thisWeek":"Semana","thisYear":"Ano","showChart":"Mostrar no gráfico","openRecord":"Ver dia do recorde","noPlan":"Há descanso programado para este período.","activeDays":"Dias ativos","restoreCount":"O backup contém {days} de atividades.","badFile":"Não foi possível ler o backup. Selecione um JSON exportado pelo Tempo.","restored":"Plano e histórico restaurados","sessionOnly":"Dados carregados só para esta sessão","newDay":"Novo dia","synced":"Atualizado em outra janela","seoTitle":"Tempo — Treinos em casa e timer de descanso","seoDescription":"Planeje a semana, registre suas séries e acompanhe recordes. O Tempo tem timer de descanso e conquistas. Grátis, sem cadastro e com acesso offline.","promoTitle":"Treine no seu ritmo","promoLine":"Plano semanal · Timer · Recordes","share":"Copiar link","shareInfo":"O link abre o aplicativo sem seus dados.","copied":"Link copiado","appName":"Tempo — Diário de treino","nativeAbout":"Sobre o Tempo","nativeHide":"Ocultar Tempo","nativeQuit":"Sair do Tempo","nativeEdit":"Editar","cut":"Recortar","copy":"Copiar","paste":"Colar","allText":"Selecionar tudo","nativeGuided":"Treino guiado","window":"Janela","minimize":"Minimizar","open":"Abrir","theme":"Tema","system":"Sistema","light":"Claro","dark":"Escuro","channelNews":"Desafios e novidades no Telegram","channelName":"Tempo no Telegram","challenge":"Desafio","threeOfSeven":"3 em 7","challengeRule":"Registre ao menos uma série em três dias diferentes dentro de sete dias. Escolha quando descansar.","look_neon":"Neon","look_newyear":"Ano Novo","neonGift":"Ganhe dois visuais","neonEarned":"Dois visuais liberados!","neonDays":"Dias de treino","neonDaysDone":"Três dias registrados. Os dois visuais ficam na sua coleção. Escolha um para usar.","challengeStart":"Ir para o treino","wearLook":"Usar {name}","invite":"Convidar alguém","inviteCopy":"Convite copiado","inviteMessage":"Vamos tentar o 3 em 7? Escolha um exercício e registre uma série em três dias na semana, no seu ritmo.","inviteIntro":"Desafio 3 em 7 — Tempo","bench":"Supino reto","overhead":"Desenvolvimento em pé","deadlift":"Levantamento terra","curl":"Rosca direta","kg":"kg","weight":"Carga total","optionalWeight":"Opcional","badWeight":"Informe uma carga de 0 a 9.999,99 kg com até duas casas decimais.","editSets":"Registrar ou editar uma série","lastSetLogged":"Última série","volume":"Volume","maxLoad":"Carga máxima","newSet":"Nova série","actualReps":"Repetições e carga","weightKg":"Carga, kg","setTarget":"Meta · {goal}","actualHint":"Anote as repetições e a carga total. Se não utilizar peso, deixe o campo em branco.","weekRecap":"Resumo da semana","weekBefore":"Antes","weekNow":"Agora","difference":"Diferença","volumeNote":"O volume soma as repetições × kg de cada série com carga registrada.","weekEmpty":"Ainda não há séries nesta semana. Registre uma série ou escolha outra semana.","telegramShare":"Compartilhar no Telegram","reviewSummary":"Conferir mensagem","includeSets":"Exercícios e cargas (até 5)","telegramNote":"Escolha uma conversa e confirme o envio no Telegram. Apenas o texto e o link exibidos serão compartilhados.","openTelegram":"Abrir Telegram","exerciseTime":"Tempo","comparedWith":"Comparação com {period}","noBaseline":"Sem registros anteriores","reportCopied":"Resumo copiado","copySelected":"Texto selecionado. Copie manualmente.","allMoves":"Todos","withWeight":"Com carga","sameSets":"Iguais","eachTarget":"Por série","separateCount":"Cada linha é uma série. Informe as repetições e a carga total em kg. Sem carga, deixe o campo em branco.","customRounds":"Alterar as rodadas não muda o número de séries configuradas individualmente.","wd0":"Seg","wd1":"Ter","wd2":"Qua","wd3":"Qui","wd4":"Sex","wd5":"Sáb","wd6":"Dom"}};
 const languages={ru:'Русский',en:'English',de:'Deutsch',fr:'Français',es:'Español',pt:'Português',pl:'Polski'};
 const localeTags={ru:'ru-RU',en:'en-US',de:'de-DE',fr:'fr-FR',es:'es-ES',pt:'pt-BR',pl:'pl-PL'};
 const languageKey='temp.language.v1';
@@ -93,6 +93,32 @@ const durationText=s=>[
   [Math.floor(s/3600),t('hour')],[Math.floor(s%3600/60),t('min')],[s%60,t('sec')]
 ].filter(pair=>pair[0]).map(([v,u])=>v+' '+u).join(' ')||'0 '+t('sec');
 const qtyLabel=(n,unit,verbose=false)=>unit==='s'?durationText(n):number(n)+(verbose?' '+noun('repsN',n):'');
+// Weight is optional. Leave it absent when the user has not recorded a load.
+const validKg=kg=>Number.isFinite(kg)&&kg>=0&&kg<=9999.99&&Math.round(kg*100)/100===kg;
+function readKg(value){
+  const raw=value.trim();
+  if(!raw)return undefined;
+  if(!/^(?:\d+(?:[.,]\d{0,2})?|[.,]\d{1,2})$/.test(raw))return NaN;
+  const kg=Number(raw.replace(',','.'));
+  return validKg(kg)?kg:NaN;
+}
+const kgLabel=kg=>number(kg)+' '+t('kg');
+const kgInput=kg=>kg==null?'':kg.toLocaleString(tag,{useGrouping:false,maximumFractionDigits:2});
+const setLabel=(qty,unit,kg,verbose=true)=>kg==null?qtyLabel(qty,unit,verbose):number(qty)+' × '+kgLabel(kg);
+const makeSet=(qty,kg)=>kg==null?qty:{qty,kg};
+const setQty=value=>typeof value==='number'?value:value.qty;
+const setWeight=value=>typeof value==='number'?undefined:value.kg;
+const plannedSets=(item,plan)=>item.targets?.length??plan.rounds;
+const scheduledRounds=plan=>Math.max(0,...plan.items.map(item=>plannedSets(item,plan)));
+const plannedTotal=plan=>plan.items.reduce((total,it)=>total+plannedSets(it,plan),0);
+const targetAt=(item,index)=>item.targets?.[Math.min(index,item.targets.length-1)]??item;
+function goalsLabel(item,unit){
+  if(!item.targets)return setLabel(item.qty,unit,item.kg);
+  const weights=item.targets.map(s=>s.kg).filter(w=>w!=null);
+  if(!weights.length)return setsLabel(item.targets.length);
+  const min=Math.min(...weights),max=Math.max(...weights);
+  return setsLabel(item.targets.length)+' · '+(min===max?'':number(min)+'–')+kgLabel(max);
+}
 const sum = row=>row.reduce((a,b)=>a+b,0);
 const firstDay='1900-01-01';
 const MAX_ITEMS=12, MAX_ROUNDS=20;
@@ -104,7 +130,11 @@ const defaults={
   lunge:{get name(){return t('lunge')},art:'lunge',unit:'rep',qty:12},
   pull:{get name(){return t('pull')},art:'pull',unit:'rep',qty:5},
   jack:{get name(){return t('jack')},art:'jack',unit:'s',qty:30},
-  bridge:{get name(){return t('bridge')},art:'bridge',unit:'rep',qty:15}
+  bridge:{get name(){return t('bridge')},art:'bridge',unit:'rep',qty:15},
+  bench:{get name(){return t('bench')},art:'bench',unit:'rep',qty:10,strength:true},
+  overhead:{get name(){return t('overhead')},art:'overhead',unit:'rep',qty:10,strength:true},
+  deadlift:{get name(){return t('deadlift')},art:'deadlift',unit:'rep',qty:10,strength:true},
+  curl:{get name(){return t('curl')},art:'curl',unit:'rep',qty:10,strength:true}
 };
 const arts=[...Object.keys(defaults),'dumbbell','stopwatch'];
 const looks=[
@@ -148,15 +178,24 @@ function planOn(key,source=state,weekday=weekIndex(key)){
 }
 function stats(key,source=state){
   const plan=planOn(key,source),record=source.days[key]||{};
-  const items=plan.off?[]:plan.items.map(({id,qty})=>{
-    const row=record[id]||[],n=row.length,amount=sum(row),limit=amount+(plan.rounds-n)*qty;
-    return {...namesOf(id,source),id,qty,row,n,amount,limit};
+  const items=plan.off?[]:plan.items.map(goal=>{
+    const {id,targets}=goal,goalN=plannedSets(goal,plan);
+    const meta=namesOf(id,source),entries=record[id]||[],row=entries.map(setQty);
+    const n=row.length,amount=sum(row);
+    const {qty,kg}=targetAt(goal,n);
+    const loads=entries.map(setWeight),hasLoads=loads.some(v=>v!=null);
+    // Sum integer hundredths of kg so 3 × 1.15 kg is exactly 3.45 kg.
+    const volume=loads.reduce((total,v,i)=>total+(v==null?0:Math.round(v*100)*row[i]),0);
+    const trackWeight=meta.unit==='rep' && (!!targets||meta.strength||kg!=null||hasLoads||!!defaults[meta.art]?.strength);
+    const limit=targets?sum(targets.map(s=>s.qty)):trackWeight?goalN*qty:amount+(goalN-n)*qty;
+    return {...meta,id,qty,kg,targets,goalN,row,loads,hasLoads,volume,trackWeight,n,amount,limit};
   });
-  const n=plan.off?0:plan.rounds;
+  const n=plan.off?0:scheduledRounds(plan);
   const counts=items.map(item=>item.n);
-  const sets=sum(counts),total=n*items.length,finished=!!total && sets===total;
-  const done=items.length?Math.min(...counts):0;
-  const pending=items.filter(item=>item.n===done && done<n);
+  const sets=sum(counts),total=plan.off?0:plannedTotal(plan),finished=!!total && sets===total;
+  // A shorter exercise drops out after its own last set.
+  const done=items.reduce((round,it)=>it.n<it.goalN?Math.min(round,it.n):round,n);
+  const pending=items.filter(item=>item.n===done&&item.n<item.goalN);
   const percent=finished?100:total?Math.min(99,Math.round(100*sets/total)):0;
   return {key,plan,record,items,n,counts,sets,total,finished,done,pending,percent,off:plan.off};
 }
@@ -166,6 +205,16 @@ const object=v=>!!v && typeof v==='object' && !Array.isArray(v);
 const tidyText=(s,max)=>typeof s==='string' && s.trim().length>0 && s.length<=max && !/[\x00-\x1f\x7f]/.test(s);
 const validArt=art=>arts.includes(art);
 const validCustomId=id=>/^u[a-z0-9]{6,30}$/.test(id);
+function validSet(value,unit){
+  if(typeof value==='number')return whole(value,qtyMax(unit));
+  return unit==='rep'&&object(value)&&whole(value.qty,qtyMax('rep'))&&validKg(value.kg);
+}
+function readPlanItem(item,unit){
+  check(whole(item.qty,qtyMax(unit)));
+  if(item.kg===undefined)return {qty:item.qty};
+  check(unit==='rep'&&validKg(item.kg));
+  return {qty:item.qty,kg:item.kg};
+}
 function check(ok){if(!ok) throw Error('Invalid backup');}
 function classic(raw){
   const legacy=JSON.parse(raw);
@@ -192,8 +241,17 @@ function validatePlan(plan,source){
   const used=new Set();
   const items=plan.items.map(item=>{
     check(object(item) && typeof item.id==='string' && (Object.hasOwn(defaults,item.id)||Object.hasOwn(source.custom,item.id)));
-    check(!used.has(item.id) && whole(item.qty,qtyMax(namesOf(item.id,source).unit)));
-    used.add(item.id);return {id:item.id,qty:item.qty};
+    check(!used.has(item.id));
+    used.add(item.id);
+    const unit=namesOf(item.id,source).unit;
+    if(item.targets!==undefined){
+      check(unit==='rep' && Array.isArray(item.targets) && whole(item.targets.length,MAX_ROUNDS));
+      const targets=item.targets.map(target=>{
+        check(object(target));return readPlanItem(target,unit);
+      });
+      return {id:item.id,...targets[0],targets};
+    }
+    return {id:item.id,...readPlanItem(item,unit)};
   });
   return {rounds:plan.rounds,off:plan.off,rest:plan.rest,items};
 }
@@ -206,23 +264,27 @@ function decode(raw){
   const file=JSON.parse(raw);
   check(object(file));
   if (file.format==='temp-1') return classic(raw);
-  check(file.format==='temp-2' && object(file.rules) && object(file.days) && object(file.custom) && object(file.hero));
+  check(['temp-2','temp-3'].includes(file.format) && object(file.rules) && object(file.days) && object(file.custom) && object(file.hero));
   check([30,60,90,120].includes(file.rest) && typeof file.sound==='boolean' && tidyText(file.hero.name,24));
   check(file.hero.look==='auto'||looks.some(l=>l.id===file.hero.look));
   const data=makeState();
+  data.format=file.format;
   data.hero={name:file.hero.name.trim(),look:file.hero.look,named:file.hero.named===true||file.hero.name!=='Темп'};data.sound=file.sound;data.rest=file.rest;
   if(file.hero.look==='neon' && file.hero.variant==='newyear')data.hero.look='newyear';
   for(const [id,item] of Object.entries(file.custom)){
     check(validCustomId(id) && object(item) && tidyText(item.name,36) && validArt(item.art) &&
       ['rep','s'].includes(item.unit) && whole(item.qty,qtyMax(item.unit)));
-    data.custom[id]={name:item.name.trim(),art:item.art,unit:item.unit,qty:item.qty};
+    data.custom[id]={name:item.name.trim(),art:item.art,unit:item.unit,...readPlanItem(item,item.unit)};
+    if(item.kg!==undefined||defaults[item.art]?.strength)data.format='temp-3';
   }
   for(const [key,changes] of Object.entries(file.rules)){
     check(validDay(key) && object(changes));
     data.rules[key]={};
     for(const [index,plan] of Object.entries(changes)){
       check(/^[0-6]$/.test(index));
-      data.rules[key][index]=validatePlan(plan,data);
+      const clean=validatePlan(plan,data);
+      data.rules[key][index]=clean;
+      if(clean.items.some(it=>it.targets||it.kg!==undefined||defaults[it.id]?.strength))data.format='temp-3';
     }
   }
   for(const [key,record] of Object.entries(file.days)){
@@ -231,9 +293,15 @@ function decode(raw){
     check(!plan.off);
     const newRecord={};
     for(const [id,row] of Object.entries(record)){
-      check(plan.items.some(it=>it.id===id) && Array.isArray(row) && row.length<=plan.rounds);
-      check(row.every(v=>whole(v,qtyMax(namesOf(id,data).unit))));
-      if(row.length)newRecord[id]=row;
+      const item=plan.items.find(it=>it.id===id);
+      check(item && Array.isArray(row) && row.length<=plannedSets(item,plan));
+      const unit=namesOf(id,data).unit;
+      check(row.every(v=>validSet(v,unit)));
+      if(row.length)newRecord[id]=row.map(v=>{
+        if(typeof v==='number')return v;
+        data.format='temp-3';
+        return makeSet(v.qty,v.kg);
+      });
     }
     if(Object.keys(newRecord).length)data.days[key]=newRecord;
   }
@@ -267,7 +335,7 @@ function invalidateSummary(){summaryMemo=null;}
 function milestones(){
   if(summaryMemo && summaryMemo.date===today)return summaryMemo;
   const score={date:today,sets:0,rounds:0,reps:0,seconds:0,fullDays:0,activeDays:0,variety:0,streak:0,bestStreak:0,bestRounds:0,
-    days:[],totals:{},best:{},dates:{},unlocked:{},xp:0};
+    days:[],totals:{},best:{},dates:{},heaviest:{},unlocked:{},xp:0};
   let lastWin=null;
   for(const key of Object.keys(state.days).sort()){
     if(key>today) break;
@@ -284,6 +352,11 @@ function milestones(){
       if(it.unit==='s')score.seconds+=it.amount;
       else score.reps+=it.amount;
       if(it.amount>(score.best[it.id]||0)){score.best[it.id]=it.amount;score.dates[it.id]=key;}
+      it.loads.forEach((kg,i)=>{
+        const best=score.heaviest[it.id];
+        if(kg!=null&&(!best||kg>best.kg||kg===best.kg&&it.row[i]>best.qty))
+          score.heaviest[it.id]={kg,qty:it.row[i],date:key};
+      });
     }
     score.variety=Object.keys(score.totals).length;
     if(day.finished){
@@ -431,7 +504,9 @@ function cardFor(it){
   card.querySelector('.segments').setAttribute('aria-label',it.name);
   card.dataset.key=it.id;
   card.querySelector('.subtract').addEventListener('click',()=>mark(it.id,-1));
-  card.querySelector('.add').addEventListener('click',()=>mark(it.id,1));
+  card.querySelector('.add').addEventListener('click',()=>startLog(it.id));
+  card.querySelector('.edit-sets').addEventListener('click',()=>openSetLog(it.id));
+  card.querySelector('.logged-load').addEventListener('click',()=>openSetLog(it.id,'history'));
   return card;
 }
 function drawCards(day){
@@ -444,10 +519,27 @@ function drawCards(day){
   $('exercises').classList.toggle('solo',day.items.length===1);
   for(const item of day.items){
     const {id,n,qty,unit,amount,limit,row}=item;
-    const complete=n>=day.n,mixed=row.some(value=>value!==qty),qtyText=unit==='s'?qty+' '+t('sec'):qty;
+    const complete=n>=item.goalN,mixed=row.some(value=>value!==qty),qtyText=unit==='s'?qty+' '+t('sec'):qty;
     $(id+'-caption').textContent=mixed
-      ? complete?setsLabel(n)+' · '+t('done'):t('setsLeft',{sets:setsLabel(day.n-n),qty:qtyText})
-      : t('setsOf',{sets:setsLabel(day.n),qty:qtyText});
+      ? complete?setsLabel(n)+' · '+t('done'):t('setsLeft',{sets:setsLabel(item.goalN-n),qty:qtyText})
+      : t('setsOf',{sets:setsLabel(item.goalN),qty:qtyText});
+    if(item.targets){
+      $(id+'-caption').textContent=complete?setsLabel(n)+' · '+t('done'):
+        t('setIndex',{n:n+1,total:item.goalN})+' · '+setLabel(qty,unit,item.kg);
+    }else if(item.kg!=null)$(id+'-caption').textContent+=' · '+kgLabel(item.kg);
+    labelButton($(id+'-sets'),item.name+' · '+$(id+'-caption').textContent+' · '+t('editSets'));
+    const logged=$(id+'-load');
+    logged.hidden=!(item.hasLoads||item.trackWeight&&n);
+    if(!logged.hidden){
+      const last=setLabel(row[n-1],unit,item.loads[n-1]),summary=make('span','load-summary');
+      const vary=item.hasLoads&&item.loads.every(v=>v!=null)&&new Set(item.loads).size>1;
+      const list=item.loads.map(v=>v==null?'—':number(v));
+      const progression=(list.length>5?[list[0],'…',...list.slice(-3)]:list).join(' → ')+' '+t('kg');
+      summary.append(make('strong','',vary?progression:t('lastSetLogged')+' · '+last));
+      if(item.hasLoads)summary.append(make('span','',t('volume')+' · '+kgLabel(item.volume/100)));
+      logged.replaceChildren(summary,icon('next'));
+      labelButton(logged,item.name+' · '+t('editSets')+' · '+Array.from(summary.children,part=>part.textContent).join(', '));
+    }
     const displayed=val=>unit==='s' && limit>=600 ? timeText(val):String(val);
     const v=displayed(amount),goal=displayed(limit);
     $(id+'-count').textContent=v;
@@ -461,13 +553,13 @@ function drawCards(day){
     $(id+'-card').classList.toggle('timed-card',unit==='s');
     const minus=$(id+'-minus'),plus=$(id+'-plus');
     minus.disabled=n===0;
-    labelButton(minus,item.name+', '+t('removeSet')+(n?' ('+qtyLabel(row[n-1],unit)+')':''));
+    labelButton(minus,item.name+', '+t('removeSet')+(n?' ('+setLabel(row[n-1],unit,item.loads[n-1],false)+')':''));
     plus.disabled=complete;
     iconTo(plus,complete?'check':'plus');
     plus.querySelector('span').textContent=complete?'':unit==='s'&&qty>=600?timeText(qty):qtyText;
-    labelButton(plus,item.name+', '+(complete?t('complete'):t('addSet')+', '+qtyLabel(qty,unit,true)));
-    const label=t('setIndex',{n,total:day.n})+', '+fractionText(qtyLabel(amount,unit),qtyLabel(limit,unit));
-    segments($(id+'-segments'),Array.from({length:day.n},(_,i)=>i<n?1:0),amount,limit,label);
+    labelButton(plus,item.name+', '+(complete?t('complete'):t('addSet')+', '+setLabel(qty,unit,item.kg)));
+    const label=t('setIndex',{n,total:item.goalN})+', '+fractionText(qtyLabel(amount,unit),qtyLabel(limit,unit));
+    segments($(id+'-segments'),Array.from({length:item.goalN},(_,i)=>i<n?1:0),item.trackWeight?n:amount,item.trackWeight?item.goalN:limit,label);
   }
 }
 function scoreText(day){
@@ -475,7 +567,7 @@ function scoreText(day){
 }
 function draw(){
   drawHeading();
-  const day=stats(selected),uneven=day.pending.length<day.items.length;
+  const day=stats(selected),uneven=day.items.some(it=>it.goalN>day.done&&it.n>day.done);
   const hero=$('hero');
   hero.classList.toggle('complete',day.finished);
   hero.classList.toggle('off',day.off);
@@ -489,10 +581,10 @@ function draw(){
   $('rounds-unit').textContent=roundWord(day.n);
   $('big-score').classList.toggle('double',day.n>9);
   $('percentage').textContent=day.percent+'%';
-  segments($('all-segments'),Array.from({length:day.n},(_,i)=>day.counts.filter(n=>n>i).length/day.counts.length),day.percent,100,day.percent+'%. '+scoreText(day));
+  segments($('all-segments'),Array.from({length:day.n},(_,i)=>day.items.filter(it=>it.n>i).length/day.items.filter(it=>it.goalN>i).length),day.percent,100,day.percent+'%. '+scoreText(day));
   $('add-round').disabled=day.finished||day.off;
   $('round-text').textContent=day.finished?t('planDone'):uneven?t('finishRound'):t('logRound');
-  const desc=day.finished?t('allDone'):day.pending.map(it=>it.name+' · '+qtyLabel(it.qty,it.unit,true)).join(', ');
+  const desc=day.finished?t('allDone'):day.pending.map(it=>it.name+' · '+setLabel(it.qty,it.unit,it.kg)).join(', ');
   $('add-round').title=desc;
   $('add-round').setAttribute('aria-description',desc);
   $('undo').hidden=undoStack.length===0;
@@ -547,7 +639,7 @@ function rerender(){
   if(currentView==='plan')openPlanner();
   if($('history').open)drawMonth();
 }
-function mark(kind,step=1,fromGuide=false){
+function mark(kind,step=1,fromGuide=false,actual=null){
   if(readStorage()){onDataChange();return null;}
   if(refreshDay())return null;
   if(selected>today)return null;
@@ -561,20 +653,32 @@ function mark(kind,step=1,fromGuide=false){
   }else{
     if(kind==='round'){
       if(before.finished)return null;
-      for(const item of before.pending)(next[item.id]??=[]).push(item.qty);
+      for(const item of before.pending){
+        const value=actual?actual.values[item.id]:makeSet(item.qty,item.kg);
+        if(!validSet(value,item.unit))return null;
+        (next[item.id]??=[]).push(value);
+      }
     }else{
       const item=before.items.find(it=>it.id===kind);
       if(!item)return null;
       const row=next[kind]??=[];
       if(step<0 && row.length)row.pop();
-      else if(step>0 && row.length<before.n)row.push(item.qty);
-      else return null;
+      else if(step>0){
+        const value=actual?actual.values[kind]:makeSet(item.qty,item.kg);
+        if(!validSet(value,item.unit))return null;
+        if(actual?.index!=null){
+          if(!whole(actual.index,row.length-1,0))return null;
+          row[actual.index]=value;
+        }else if(row.length<item.goalN)row.push(value);
+        else return null;
+      }else return null;
       if(!row.length)delete next[kind];
     }
     undoStack.push(copy(before.record));
     if(undoStack.length>300)undoStack.shift();
   }
   if(Object.keys(next).length)state.days[selected]=next;else delete state.days[selected];
+  if(Object.values(next).some(row=>row.some(v=>typeof v!=='number')))state.format='temp-3';
   if(!fromGuide && selected===today && session)endSession();
   persist();
   draw();
@@ -610,6 +714,20 @@ function selectDay(day){
   startDraft(day);
 }
 function draftItem(id){return defaults[id]||draft.custom[id];}
+function describeSchedule(option,routine,daysName){
+  const varied=routine.items.some(it=>it.targets);
+  const count=plannedTotal(routine);
+  const desc=routine.off?t('off'):roundsLabel(scheduledRounds(routine))+', '+movesLabel(routine.items.length)+(varied?', '+setsLabel(count):'');
+  const more=option.querySelector('small');
+  more.classList.toggle('varied',varied&&!routine.off);
+  if(varied&&!routine.off){
+    const compact=make('span','short-total');
+    compact.append(icon('list'),number(count));
+    more.replaceChildren(make('span','full-total',setsLabel(count)),compact);
+  }else more.textContent=routine.off?t('rest'):routine.items.length+' × '+routine.rounds;
+  option.title=daysName+', '+desc;
+  option.setAttribute('aria-description',option.title);
+}
 function markDraft(){
   draft.changed=true;$('choose-days').textContent=t('savePlan');$('choose-days').append(icon('arrow'));
 }
@@ -620,17 +738,14 @@ function openPlanner(day){
   const nodes=shortWeek.map((abbr,d)=>{
     const option=make('button','schedule-day');
     const routine=d===draft.day?plan:regularPlan(d);
-    const desc=routine.off?t('off'):roundsLabel(routine.rounds)+', '+movesLabel(routine.items.length);
     option.dataset.weekday=d;
     option.setAttribute('aria-pressed',String(d===draft.day));
     if(routine.off)option.classList.add('off');
     if(d===weekIndex(today))option.classList.add('is-today');
     const dayName=make('span','day-name',daysFull[d]);
     const short=make('span','day-short',abbr);
-    const more=make('small','',routine.off?t('rest'):routine.items.length+' × '+routine.rounds);
-    option.append(dayName,short,more);
-    option.title=daysFull[d]+', '+desc;
-    option.setAttribute('aria-description',option.title);
+    option.append(dayName,short,make('small'));
+    describeSchedule(option,routine,daysFull[d]);
     option.addEventListener('click',()=>selectDay(d));return option;
   });
   $('schedule-days').replaceChildren(...nodes);
@@ -638,6 +753,9 @@ function openPlanner(day){
   $('plan-off').checked=plan.off;
   $('routine').hidden=plan.off;
   $('off-message').hidden=!plan.off;
+  const allIndividual=plan.items.length>0&&plan.items.every(it=>it.targets);
+  if(allIndividual)plan.rounds=scheduledRounds(plan);
+  $('plan-rounds').disabled=allIndividual;
   $('plan-rounds').value=plan.rounds??'';
   $('plan-rest').value=plan.rest??'';
   $('choose-days').textContent=draft.changed?t('savePlan'):t('applyTo');
@@ -654,10 +772,12 @@ function reviewDraft(){
   }
   $$('[data-field]').forEach(btn=>{
     const f=$('plan-'+btn.dataset.field),dir=Number(btn.dataset.delta);
-    btn.disabled=dir<0?f.valueAsNumber<=Number(f.min):f.valueAsNumber>=Number(f.max);
+    btn.disabled=f.disabled||(dir<0?f.valueAsNumber<=Number(f.min):f.valueAsNumber>=Number(f.max));
   });
   message($('edit-error'),error);
-  $('routine-size').textContent=p.off?t('restDay'):error?'':t('setsDay',{sets:setsLabel(p.items.length*p.rounds)});
+  $('routine-size').textContent=p.off?t('restDay'):error?'':t('setsDay',{sets:setsLabel(plannedTotal(p))});
+  const active=$('schedule-days').querySelector('[aria-pressed=true]');
+  if(!error&&active)describeSchedule(active,p,daysFull[draft.day]);
   $('choose-days').disabled=!!error;
   return !error;
 }
@@ -668,11 +788,14 @@ function renderRoutine(){
   $('sort-items').setAttribute('aria-pressed',String(arranging));
   $('sort-items').replaceChildren(icon(arranging?'check':'sort'),arranging?t('done'):t('order'));
   $('new-item').hidden=arranging||rows.length>=MAX_ITEMS;
-  const blocks=rows.map(({id,qty},index)=>{
+  $('custom-count-note').hidden=!rows.some(it=>it.targets);
+  const blocks=rows.map((entry,index)=>{
+    const {id,kg,targets}=entry;
     const item=draftItem(id),row=make('div','edit-row');
     const btn=make('button','routine-item');
     btn.dataset.move=id;
-    btn.append(exerciseArt(item.art),make('strong','',item.name),make('span','',qtyLabel(qty,item.unit,true)));
+    btn.classList.toggle('has-kg',kg!=null||!!targets);
+    btn.append(exerciseArt(item.art),make('strong','',item.name),make('span','',goalsLabel(entry,item.unit)));
     btn.disabled=arranging;
     row.append(btn);
     if(!arranging){
@@ -707,9 +830,9 @@ function drawOverview(){
     const piece=make('button','preview-day');
     const info=make('span');
     const day=daysFull[weekIndex(date)]+', '+dateOnly(date,true);
-    const moves=p.off?t('off'):p.items.map(it=>namesOf(it.id).name+' '+qtyLabel(it.qty,namesOf(it.id).unit)).join(' · ');
+    const moves=p.off?t('off'):p.items.map(it=>namesOf(it.id).name+' '+goalsLabel(it,namesOf(it.id).unit)).join(' · ');
     info.append(make('strong','',day),make('small','',moves));
-    piece.append(info,make('span','preview-n',p.off?'':roundsLabel(p.rounds)),icon('next'));
+    piece.append(info,make('span','preview-n',p.off?'':roundsLabel(scheduledRounds(p))),icon('next'));
     piece.addEventListener('click',()=>{$('overview').close();selectDay(weekIndex(date));});
     list.push(piece);
   }
@@ -722,26 +845,40 @@ function openLibrary(){
   for(const [id,exercise] of Object.entries(all)){
     const row=make('button','library-item');
     row.dataset.library=id; row.disabled=ids.includes(id);
+    if(exercise.strength||exercise.kg!=null||exercise.unit==='rep'&&
+       (defaults[exercise.art]?.strength||exercise.art==='dumbbell'))row.dataset.strength='true';
     const caption=make('span');
-    caption.append(make('strong','',exercise.name),make('small','',row.disabled?t('already'):qtyLabel(exercise.qty,exercise.unit,true)));
+    caption.append(make('strong','',exercise.name),make('small','',row.disabled?t('already'):setLabel(exercise.qty,exercise.unit,exercise.kg)));
     row.append(exerciseArt(exercise.art),caption,icon(row.disabled?'check':'plus'));
     row.addEventListener('click',()=>editMove(id,false));
     cards.push(row);
   }
   $('library-options').replaceChildren(...cards);
+  filterLibrary('all');
   openPanel('library');
+}
+function filterLibrary(category){
+  for(const button of $$('#library-filter button'))
+    button.setAttribute('aria-pressed',String(button.dataset.equipment===category));
+  for(const row of $$('#library-options button'))
+    row.hidden=category==='weights'&&!row.dataset.strength;
 }
 const nextUid=()=> 'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function editMove(id,inPlan){
   const creating=!id, native=Object.hasOwn(defaults,id);
   const existing=creating?{name:'',art:'dumbbell',qty:10,unit:'rep'}:draftItem(id);
   const selected=draft.plan.items.find(it=>it.id===id);
-  editingMove={...existing,id,inPlan,creating,native};
+  editingMove={...existing,id,inPlan,creating,native,individual:!!selected?.targets};
+  $('target-list').replaceChildren();
+  if(selected?.targets)fillSetTargets(selected.targets.map(s=>({qty:String(s.qty),kg:kgInput(s.kg)})));
   $('move-title').textContent=creating?t('custom'):existing.name;
   $('own-fields').hidden=native;
   $('custom-name').value=existing.name;
   $('custom-art').value=existing.art;
   $('item-qty').value=selected?.qty??existing.qty;
+  $('item-qty').removeAttribute('aria-invalid');
+  $('item-kg').value=kgInput(selected?selected.kg:existing.kg);
+  $('item-kg').removeAttribute('aria-invalid');
   $('save-move').textContent=inPlan?t('done'):t('add');
   $('remove-move').hidden=!inPlan;
   message($('move-note'),!creating && !native && state.custom[id]?t('moveNote'):'');
@@ -754,6 +891,7 @@ function updateMove(){
   $('move-preview').replaceChildren(exerciseArt(art));
   const unitTitle=unit==='rep'?t('repsSet'):t('secsSet');
   $('qty-label').textContent=unitTitle;
+  showTargetMode();
   $('item-qty').max=String(qtyMax(unit));
   for (const btn of $$('button[data-unit]')){
     const checked=unit===btn.dataset.unit;
@@ -766,29 +904,114 @@ function qtyBounds(){
   $('qty-minus').disabled=$('item-qty').valueAsNumber<=1;
   $('qty-plus').disabled=$('item-qty').valueAsNumber>=Number($('item-qty').max);
 }
+function showTargetMode(){
+  const rep=editingMove.unit==='rep',individual=rep&&editingMove.individual;
+  $('target-mode').hidden=!rep;
+  $('target-editor').hidden=!individual;
+  $('uniform-qty').hidden=individual;
+  $('item-qty').disabled=individual;
+  $('move-load').hidden=!rep||individual;
+  $('item-kg').disabled=!rep||individual;
+  $('move').classList.toggle('individual-sets',individual);
+  for(const button of $$('#target-mode button'))
+    button.setAttribute('aria-pressed',String((button.dataset.targetMode==='each')===individual));
+}
+function rawSetTargets(){
+  return $$('#target-list .target-row').map(row=>({
+    qty:row.querySelector('.target-qty').value,kg:row.querySelector('.target-kg').value
+  }));
+}
+function fillSetTargets(goals){
+  $('target-list').replaceChildren(...goals.map((goal,i)=>{
+    const row=make('div','target-row'),which=t('setIndex',{n:i+1,total:goals.length});
+    const qty=make('input','target-qty'),kg=make('input','target-kg');
+    qty.type='number';qty.min='1';qty.max=String(qtyMax('rep'));qty.step='1';
+    qty.inputMode='numeric';qty.value=goal.qty;qty.required=true;
+    kg.type='text';kg.inputMode='decimal';kg.value=goal.kg;kg.placeholder='—';
+    for(const input of [qty,kg]){
+      input.autocomplete='off';
+      input.setAttribute('aria-label',which+', '+t(input===qty?'reps':'weightKg'));
+      input.setAttribute('aria-describedby','move-error');
+      input.addEventListener('focus',()=>input.select());
+      input.addEventListener('input',()=>{
+        input.removeAttribute('aria-invalid');message($('move-error'),'');
+      });
+    }
+    const remove=make('button','remove-target');remove.type='button';
+    labelButton(remove,t('removeSet')+' '+(i+1));remove.append(icon('minus'));
+    remove.disabled=goals.length===1;
+    remove.addEventListener('click',()=>{
+      const current=rawSetTargets();current.splice(i,1);fillSetTargets(current);
+      $$('#target-list .remove-target')[Math.min(i,current.length-1)].focus();
+    });
+    row.append(make('strong','',number(i+1)),qty,kg,remove);
+    return row;
+  }));
+  $('target-add').disabled=goals.length>=MAX_ROUNDS;
+  message($('move-error'),'');
+}
+function readSetTargets(item){
+  const multi=item.individual&&item.unit==='rep';
+  const rows=multi?$$('#target-list .target-row').map(row=>[
+    row.querySelector('.target-qty'),row.querySelector('.target-kg')
+  ]):[[$('item-qty'),item.unit==='rep'?$('item-kg'):null]];
+  const invalid=(el,error)=>{
+    el.setAttribute('aria-invalid','true');message($('move-error'),error);el.focus();
+    el.scrollIntoView({block:'center'});return null;
+  };
+  const result=[];
+  for(const [quantity,mass] of rows){
+    const qty=quantity.valueAsNumber,max=qtyMax(item.unit);
+    if(!whole(qty,max))return invalid(quantity,t('badQty',{max}));
+    const kg=mass?readKg(mass.value):undefined;
+    if(kg!==undefined && !validKg(kg))return invalid(mass,t('badWeight'));
+    result.push(kg==null?{qty}:{qty,kg});
+  }
+  return result.length?result:null;
+}
+function bindTargets(){
+  for(const button of $$('#target-mode button'))button.addEventListener('click',()=>{
+    const each=button.dataset.targetMode==='each';
+    if(editingMove.individual===each)return;
+    if(each&&!$('target-list').childElementCount){
+      const count=whole(draft.plan.rounds,MAX_ROUNDS)?draft.plan.rounds:1;
+      fillSetTargets(Array.from({length:count},()=>({qty:$('item-qty').value,kg:$('item-kg').value})));
+    }
+    if(!each){
+      const [first]=rawSetTargets();$('item-qty').value=first.qty;$('item-kg').value=first.kg;qtyBounds();
+    }
+    message($('move-error'),'');editingMove.individual=each;showTargetMode();
+  });
+  $('target-add').addEventListener('click',()=>{
+    const rows=rawSetTargets();if(!rows.length||rows.length>=MAX_ROUNDS)return;
+    fillSetTargets([...rows,rows.at(-1)]);
+    const field=$$('#target-list .target-kg').at(-1);field.focus();field.scrollIntoView({block:'center'});
+  });
+}
 function acceptMove(e){
   e.preventDefault();
-  const item=editingMove,amount=$('item-qty').valueAsNumber;
+  const item=editingMove;
   const name=$('custom-name').value.trim().replace(/\s+/g,' ');
   if(!item.native && !tidyText(name,36)){
     message($('move-error'),t('needName'));$('custom-name').focus();return;
   }
-  if(!item.native && Object.entries({...defaults,...draft.custom}).some(([id,it])=>id!==item.id && it.name.toLocaleLowerCase(tag)===name.toLocaleLowerCase(tag))){
+  if(!item.native && (item.creating||item.name!==name) && Object.entries({...defaults,...draft.custom}).some(([id,it])=>id!==item.id && it.name.toLocaleLowerCase(tag)===name.toLocaleLowerCase(tag))){
     message($('move-error'),t('duplicate'));return;
   }
-  if(!whole(amount,qtyMax(item.unit))){
-    message($('move-error'),t('badQty',{max:qtyMax(item.unit)}));$('item-qty').focus();return;
-  }
-  const id=item.id||nextUid();
-  if(!item.native)draft.custom[id]={name,unit:item.unit,art:item.art,qty:amount};
-  if(item.inPlan)draft.plan.items.find(it=>it.id===id).qty=amount;
-  else draft.plan.items.push({id,qty:amount});
-  markDraft();renderRoutine();reviewDraft();
+  const goals=readSetTargets(item);
+  if(!goals)return;
+  const id=item.id||nextUid(),goal=goals[0];
+  if(!item.native)draft.custom[id]={name,unit:item.unit,art:item.art,...goal};
+  const entry={id,...goal};
+  if(item.individual&&item.unit==='rep')entry.targets=goals;
+  if(item.inPlan)draft.plan.items[draft.plan.items.findIndex(it=>it.id===id)]=entry;
+  else draft.plan.items.push(entry);
+  markDraft();openPlanner();
   $('move').close();$('library').close();
 }
 function compatible(day,plan){
   if(!day.sets)return true;
-  return !plan.off && day.items.every(it=>!it.n || (it.n<=plan.rounds && plan.items.some(v=>it.id===v.id)));
+  return !plan.off && day.items.every(it=>!it.n || plan.items.some(v=>it.id===v.id && it.n<=plannedSets(v,plan)));
 }
 function needsDelay(){
   return chosenDays.has(weekIndex(today)) && !compatible(stats(today),draft.plan);
@@ -797,7 +1020,7 @@ function refreshApply(){
   for(const btn of $$('#apply-days button'))btn.setAttribute('aria-pressed',String(chosenDays.has(Number(btn.dataset.target))));
   const p=draft.plan;
   $('plan-save').disabled=!chosenDays.size;
-  $('apply-summary').textContent=p.off?t('off'):roundsLabel(p.rounds)+' · '+movesLabel(p.items.length)+' · '+(p.rest?t('restFor',{time:durationText(p.rest)}):t('noRest'));
+  $('apply-summary').textContent=p.off?t('off'):roundsLabel(scheduledRounds(p))+' · '+movesLabel(p.items.length)+' · '+(p.rest?t('restFor',{time:durationText(p.rest)}):t('noRest'));
   $('apply-note').textContent=!chosenDays.size?t('pickDay')
     :needsDelay()?t('defer')
     :chosenDays.has(weekIndex(today))&&stats(today).sets?t('todayPlan')
@@ -853,6 +1076,7 @@ function updateArtSelect(){
   if(was)select.value=was;
 }
 function bindPlanner(){
+  bindTargets();
   updateArtSelect();
   $('plan-off').addEventListener('change',()=>{
     draft.plan.off=$('plan-off').checked;markDraft();openPlanner();
@@ -874,6 +1098,8 @@ function bindPlanner(){
   $('sort-items').addEventListener('click',()=>{arranging=!arranging;renderRoutine();});
   $('open-overview').addEventListener('click',drawOverview);
   $('new-item').addEventListener('click',openLibrary);
+  for(const filter of $$('#library-filter button'))
+    filter.addEventListener('click',()=>filterLibrary(filter.dataset.equipment));
   $('create-own').addEventListener('click',()=>editMove(null,false));
   $('custom-art').addEventListener('change',e=>{editingMove.art=e.target.value;updateMove();});
   for(const btn of $$('[data-unit]'))btn.addEventListener('click',()=>{
@@ -886,11 +1112,16 @@ function bindPlanner(){
     const field=$('item-qty'),step=editingMove.unit==='s'?5:1;
     field.value=clamp(Math.round(Number(field.value))+n*step,1,Number(field.max));qtyBounds();
   });
-  $('item-qty').addEventListener('input',qtyBounds);
+  $('item-qty').addEventListener('input',()=>{
+    qtyBounds();$('item-qty').removeAttribute('aria-invalid');message($('move-error'),'');
+  });
+  $('item-kg').addEventListener('input',()=>{if($('item-kg').hasAttribute('aria-invalid')){
+    $('item-kg').removeAttribute('aria-invalid');message($('move-error'),'');
+  }});
   $('move-form').addEventListener('submit',acceptMove);
   $('remove-move').addEventListener('click',()=>{
     draft.plan.items=draft.plan.items.filter(it=>it.id!==editingMove.id);
-    markDraft();renderRoutine();reviewDraft();$('move').close();
+    markDraft();openPlanner();$('move').close();
   });
   $('drop-edits').addEventListener('click',()=>{$('discard').close();startDraft(changingDay);});
   $('choose-days').addEventListener('click',chooseTargets);
@@ -939,20 +1170,34 @@ function changePeriod(by){
   if(next>today||next<firstDay)return;
   periodFocus=next;selectedBucket=null;drawProgress();
 }
+const loadMetric=key=>key==='volume'||key.startsWith('peak:');
+function fitChartNumbers(){
+  const plot=$('plot');
+  if(!plot.clientWidth)return;
+  plot.classList.remove('hide-values');
+  const crowded=$$('.bucket-tip',plot).some(el=>el.scrollWidth>el.parentElement.clientWidth-5);
+  // The detail button and each bar's accessible description keep the exact value.
+  if(crowded)plot.classList.add('hide-values');
+}
 function metricUnit(count){
+  if(loadMetric(metric))return ' '+t('kg');
   if(metric==='rounds')return roundWord(count);
   if(metric==='sets')return noun('setsN',count);
   return namesOf(metric).unit==='s'?'':' '+noun('repetitionsN',count);
 }
 function metricValue(value){
+  if(loadMetric(metric))return kgLabel(value/100);
   if(metric==='rounds')return roundsLabel(value);
   if(metric==='sets')return setsLabel(value);
   return qtyLabel(value,namesOf(metric).unit,true);
 }
 function drawProgress(){
   const score=milestones(),[start,end]=rangeFor(periodFocus,period);
+  drawRecapButton(period==='week'?start:mondayOf(today));
+  const volumes={};
   const groups=bucketsFor(start,end),totals={},ids=new Set();
   for(const g of groups){
+    g.volume=0;
     for(let d=g.start;d<=g.end;d=shift(d,1)){
       const day=stats(d);
       if(!day.off)g.planned++;
@@ -961,6 +1206,12 @@ function drawProgress(){
       if(day.sets)g.active++;
       g.done+=day.done;g.sets+=day.sets;
       for(const item of day.items){
+        g.volume+=item.volume;
+        volumes[item.id]=(volumes[item.id]||0)+item.volume;
+        if(item.hasLoads){
+          const key='peak:'+item.id;
+          g.counts[key]=Math.max(g.counts[key]||0,...item.loads.map(v=>Math.round((v??0)*100)));
+        }
         g.counts[item.id]=(g.counts[item.id]||0)+item.amount;
         totals[item.id]=(totals[item.id]||0)+item.amount;
       }
@@ -968,19 +1219,22 @@ function drawProgress(){
   }
   for(const key of Object.keys(score.best))ids.add(key);
   const variants=[['rounds',t('rounds')],['sets',t('sets')],...[...ids].map(id=>[id,namesOf(id).name])];
+  if(Object.keys(score.heaviest).length)variants.splice(2,0,['volume',t('volume')+' · '+t('kg')]);
+  for(const id of ids)if(score.heaviest[id])variants.push(['peak:'+id,namesOf(id).name+' · '+t('maxLoad')]);
   if(!variants.some(([key])=>key===metric))metric='rounds';
   const selector=$('metric');
   selector.replaceChildren(...variants.map(([id,text])=>new Option(text,id)));
   selector.value=metric;
-  const timed=metric!=='rounds' && metric!=='sets' && namesOf(metric).unit==='s';
-  for(const s of groups)s.value=metric==='rounds'?s.done:metric==='sets'?s.sets:s.counts[metric]||0;
+  const timed=metric!=='rounds' && metric!=='sets' && !loadMetric(metric) && namesOf(metric).unit==='s';
+  for(const s of groups)s.value=metric==='rounds'?s.done:metric==='sets'?s.sets:metric==='volume'?s.volume:s.counts[metric]||0;
   const maximum=Math.max(1,...groups.map(g=>g.value));
-  const total=sum(groups.map(g=>g.value));
+  const total=metric.startsWith('peak:')?Math.max(0,...groups.map(g=>g.value)):sum(groups.map(g=>g.value));
   $('period-label').textContent=periodName(start,end);
   $('chart-prev').disabled=start<=firstDay;
   $('chart-next').disabled=end>=today;
   $('period-today').hidden=end>=today;
-  $('metric-total').textContent=timed?durationText(total).trim():number(total);
+  $('metric-total').textContent=timed?durationText(total).trim():number(loadMetric(metric)?total/100:total);
+  $('metric-total').classList.toggle('volume-number',loadMetric(metric));
   $('metric-total').classList.toggle('is-long',String($('metric-total').textContent).length>6);
   $('metric-unit').textContent=metricUnit(total);
   $('plot').dataset.period=period;
@@ -1004,7 +1258,7 @@ function drawProgress(){
   const bars=groups.map(g=>{
     const col=make('button','bucket');
     const rail=make('span','bar-rail'),bar=make('span','bar-part');
-    const display=timed ? g.value>=60?Math.round(g.value/60)+'′':g.value+'″':g.value>9999?(g.value/1000).toFixed(1)+'k':g.value;
+    const display=loadMetric(metric)?compactLoad(g.value):timed ? g.value>=60?Math.round(g.value/60)+'′':g.value+'″':g.value>9999?(g.value/1000).toFixed(1)+'k':g.value;
     const label=make('span','bucket-label',g.label);
     const val=make('span','bucket-tip',g.value?display:'');
     bar.style.height=String(Math.max(g.value>0?4:0,g.value/maximum*100))+'%';
@@ -1017,6 +1271,7 @@ function drawProgress(){
     col.addEventListener('click',()=>choose(g));return col;
   });
   $('plot').replaceChildren(...bars);choose(current);
+  fitChartNumbers();
   for(const btn of $$('button[data-period]'))btn.setAttribute('aria-pressed',String(btn.dataset.period===period));
   $('best-chain').textContent=daysLabel(score.bestStreak);
   $('best-day').textContent=number(score.bestRounds);
@@ -1043,6 +1298,20 @@ function drawProgress(){
     const currentPeriod=make('strong','period-value',qtyLabel(totals[id]||0,it.unit));
     row.append(name,currentPeriod,best,make('span','all-value',qtyLabel(score.totals[id]||0,it.unit)));
     rows.push(row);
+    const peak=score.heaviest[id];
+    if(peak){
+      const info=make('div','load-stats'),weight=make('button','max-load');
+      weight.append(icon('chart'),make('strong','',t('maxLoad')+' · '+kgLabel(peak.kg)));
+      weight.dataset.peak=id;
+      labelButton(weight,it.name+' · '+t('showChart')+' · '+t('maxLoad'));
+      weight.addEventListener('click',()=>{metric='peak:'+id;drawProgress();$('metric').focus({preventScroll:true});$('view-progress').scrollIntoView({block:'start'});});
+      const date=make('button','max-load');
+      date.append(make('span','',dateOnly(peak.date,true,peak.date.slice(0,4)!==today.slice(0,4))),icon('next'));
+      labelButton(date,it.name+' · '+t('openRecord')+' · '+date.textContent);
+      date.addEventListener('click',()=>changeView('day',{key:peak.date}));
+      info.append(make('span','',t('volume')+' · '+kgLabel((volumes[id]||0)/100)),weight,date);
+      rows.push(info);
+    }
   }
   if(!rows.length)rows.push(make('p','no-exercises',t('noPlan')));
   $('progress-items').replaceChildren(...rows);
@@ -1071,6 +1340,8 @@ function drawMonth(){
   $('history-today').hidden=currentView==='day' && selected===today && start===firstOf(today);
 }
 function bindProgress(){
+  window.addEventListener('resize',()=>{if(currentView==='progress')fitChartNumbers()});
+  document.fonts?.ready.then(()=>{if(currentView==='progress')fitChartNumbers()});
   for(const btn of $$('[data-period]'))btn.addEventListener('click',()=>{
     if(btn.dataset.period===period)return;
     const [start,end]=rangeFor(periodFocus,period);
@@ -1388,17 +1659,21 @@ function paintCoach(){
     $('coach-reward').textContent=t('earnedDay',{n:number(earned),level:result.level});
   }else if(mode==='rest'){
     $('rest-art').replaceChildren(exerciseArt(item.art));
-    $('rest-next').textContent=item.name+' · '+qtyLabel(item.qty,item.unit,true);
+    $('rest-next').textContent=item.name+' · '+setLabel(item.qty,item.unit,item.kg);
   }else{
-    const next=day.pending[1]||(day.done+1<day.n?day.items.find(it=>it.id===item.id||it.n===day.done+1):null);
+    const candidate=day.items.find(it=>it.goalN>day.done+1&&(it.id===item.id||it.n===day.done+1));
+    const target=candidate&&targetAt(candidate,day.done+1);
+    const next=day.pending[1]||(candidate?{...candidate,qty:target.qty,kg:target.kg}:null);
     $('exercise-figure').replaceChildren(exerciseArt(item.art));
     $('coach-set').textContent=t('setIndex',{n:day.sets+1,total:day.total});
     $('coach-name').textContent=item.name;
     $('coach-amount').classList.remove('time-over');
-    $('coach-amount').textContent=item.unit==='s'?timeText(item.qty):qtyLabel(item.qty,'rep',true);
-    $('coach-next').textContent=next?t('next')+' · '+next.name+' · '+qtyLabel(next.qty,next.unit,true):t('lastSet');
+    $('coach-amount').textContent=item.unit==='s'?timeText(item.qty):setLabel(item.qty,item.unit,item.kg);
+    $('coach-amount').classList.toggle('has-kg',item.kg!=null);
+    $('coach-next').textContent=next?t('next')+' · '+next.name+' · '+setLabel(next.qty,next.unit,next.kg):t('lastSet');
+    $('coach-actual').hidden=item.unit==='s'||item.trackWeight;
     $('timed-controls').hidden=item.unit!=='s';
-    $('coach-done').querySelector('span').textContent=item.unit==='s'?t('setDone'):t('done')+' · +'+item.qty;
+    $('coach-done').querySelector('span').textContent=item.unit==='s'?t('setDone'):item.trackWeight?t('actualReps'):t('done')+' · +'+item.qty;
   }
   soundUI();paintClock();
   $('coach').scrollTop=0;
@@ -1417,11 +1692,12 @@ function startSession(){
   draw();
   openPanel('coach');
 }
-function logGuided(){
+function logGuided(actual=null){
   if(!session||session.phase!=='move'||session.day!==today||selected!==today)return;
   const item=stats(today).pending[0];
   if(!item)return;
-  const result=mark(item.id,1,true);
+  if(item.trackWeight&&!actual){openSetLog(item.id,'guide');return;}
+  const result=mark(item.id,1,true,actual);
   if(!result||!session)return;
   session.canUndo=true;
   const day=result.after;
@@ -1449,7 +1725,11 @@ function bindWorkout(){
   $('timer-start').addEventListener('click',()=>toggleClock(solo));
   $('timer-reset').addEventListener('click',resetSolo);
   $('start-workout').addEventListener('click',startSession);
-  $('coach-done').addEventListener('click',logGuided);
+  $('coach-done').addEventListener('click',()=>logGuided());
+  $('coach-actual').addEventListener('click',()=>{
+    const item=stats(today).pending[0];
+    if(item&&session?.phase==='move')openSetLog(item.id,'guide');
+  });
   $('coach').addEventListener('close',()=>{
     if(session?.phase==='end')endSession();
     draw();
@@ -1699,6 +1979,311 @@ function bindChallenge(){
     },{once:true});
   }
 }
+// The same editor records individual sets, incomplete rounds and guided sets.
+let setDraft=null;
+function startLog(kind){
+  if(readStorage()){onDataChange();return;}
+  if(refreshDay())return;
+  const day=stats(selected);
+  const items=kind==='round'?day.pending:day.items.filter(it=>it.id===kind);
+  if(items.some(it=>it.trackWeight))openSetLog(kind);
+  else mark(kind);
+}
+function openSetLog(kind,mode='single'){
+  if(readStorage()){onDataChange();return;}
+  if(refreshDay()||selected>today)return;
+  const day=stats(selected),isRound=kind==='round';
+  const items=isRound?day.pending:day.items.filter(it=>it.id===kind);
+  if(!items.length||day.off)return;
+  const item=items[0],editing=!isRound&&mode!=='guide'&&item.n&&(item.n===item.goalN||mode==='history');
+  setDraft={day,kind,mode:isRound?'round':mode,items,index:editing?item.n-1:null,stamp:fingerprint(day)};
+  $('log-date').textContent=displayDay(selected,selected.slice(0,4)!==today.slice(0,4));
+  $('set-log').classList.toggle('round-log',isRound);
+  renderSetLog();
+  openPanel('set-log');
+  revealLogChoice();
+}
+function logInput(item,kind,label,value){
+  const wrapper=make('label','set-input'),input=make('input');
+  input.id='log-'+kind+'-'+item.id;
+  input.autocomplete='off';
+  input.setAttribute('aria-describedby','log-error');
+  if(kind==='kg'){
+    input.type='text';input.inputMode='decimal';input.placeholder='—';input.value=kgInput(value);
+  }else{
+    input.type='number';input.inputMode='numeric';input.step='1';input.min='1';
+    input.max=String(qtyMax(item.unit));input.required=true;input.value=String(value);
+  }
+  input.addEventListener('focus',()=>input.select());
+  input.addEventListener('input',()=>{
+    input.removeAttribute('aria-invalid');
+    message($('log-error'),'');
+  });
+  wrapper.append(make('span','',label),input);
+  return wrapper;
+}
+function renderSetLog(){
+  if(!setDraft)return;
+  const {items,mode,index,day}=setDraft,first=items[0],isRound=mode==='round';
+  const editing=index!==null;
+  const title=isRound?t('roundIndex',{n:day.done+1,total:day.n}):first.name;
+  $('log-title').textContent=title;
+  $('save-set').textContent=editing?t('save'):isRound?t('logRound'):t('logSet');
+  message($('log-error'),'');
+  const log=$('logged-sets');
+  log.hidden=isRound||mode==='guide'||first.n===0;
+  log.replaceChildren();
+  if(!log.hidden){
+    const selectSet=(i,caption)=>{
+      const button=make('button','log-pick');
+      button.type='button';
+      button.dataset.index=i===null?'new':String(i);
+      button.setAttribute('aria-pressed',String(i===index));
+      if(i===null)button.append(icon('plus'));
+      else button.append(make('small','',String(i+1)));
+      button.append(make('span','',caption));
+      button.addEventListener('click',()=>{
+        if(!setDraft||i===setDraft.index)return;
+        setDraft.index=i;renderSetLog();
+        $('logged-sets').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+      });
+      return button;
+    };
+    first.row.forEach((v,i)=>log.append(selectSet(i,setLabel(v,first.unit,first.loads[i]))));
+    if(first.n<first.goalN)log.append(selectSet(null,t('newSet')));
+  }
+  $('log-fields').replaceChildren(...items.map(item=>{
+    const row=make('fieldset','log-row');
+    const which=editing?index+1:item.n+1;
+    const goal=targetAt(item,which-1);
+    const hint=setLabel(goal.qty,item.unit,goal.kg);
+    const legend=make('legend','',isRound?item.name:t('setIndex',{n:which,total:item.goalN}));
+    const target=make('p','log-goal',t('setTarget',{goal:hint}));
+    const inputs=make('div','set-inputs');
+    const qty=editing?item.row[index]:item.qty;
+    const kg=editing?item.loads[index]:item.targets?item.kg:(item.kg??item.loads.at(-1));
+    inputs.append(logInput(item,'qty',t(item.unit==='s'?'seconds':'reps'),qty));
+    if(item.unit==='rep')inputs.append(logInput(item,'kg',t('weightKg'),kg));
+    row.append(legend,target,inputs);
+    return row;
+  }));
+  $('log-help').hidden=!items.some(it=>it.unit==='rep');
+  revealLogChoice();
+}
+function revealLogChoice(){
+  const log=$('logged-sets'),active=log.querySelector('[aria-pressed=true]');
+  if(active&&!log.hidden)log.scrollTop=active.offsetTop+active.offsetHeight-log.clientHeight;
+}
+function bindSetLog(){
+  const panel=$('set-log');
+  panel.addEventListener('close',()=>{if(!panel.open)setDraft=null});
+  $('log-form').addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!setDraft||!panel.open)return;
+    if(readStorage()){onDataChange();return;}
+    if(refreshDay())return;
+    const {day,kind,mode,items,index,stamp}=setDraft;
+    if(selected!==day.key || stamp!==fingerprint(stats(selected)) ||
+       (mode==='guide'&&(!session||session.phase!=='move'||stats(today).pending[0]?.id!==kind))){
+      panel.close();notify(t('synced'));return;
+    }
+    const values={};
+    const invalid=(field,reason)=>{
+      field.setAttribute('aria-invalid','true');message($('log-error'),reason);field.focus();
+    };
+    for(const item of items){
+      const qtyEl=$('log-qty-'+item.id),mass=$('log-kg-'+item.id);
+      const qty=qtyEl.valueAsNumber,max=qtyMax(item.unit),kg=mass?readKg(mass.value):undefined;
+      if(!whole(qty,max))return invalid(qtyEl,t('badQty',{max}));
+      if(kg!==undefined&&!validKg(kg))return invalid(mass,t('badWeight'));
+      values[item.id]=makeSet(qty,kg);
+    }
+    panel.close();
+    if(mode==='guide')logGuided({values,index});
+    else mark(kind,1,false,{values,index});
+  });
+}
+// Compare calendar weeks through the same weekday. All dates use the local day.
+function weekTotals(start,end,source=state){
+  const total={start,end,active:0,rounds:0,sets:0,reps:0,seconds:0,volume:0,loaded:0,xp:0,moves:{},days:[]};
+  for(let i=0;i<7;i++){
+    const date=shift(start,i);
+    if(date>end){total.days.push(null);continue;}
+    const day=stats(date,source);
+    total.days.push(day.sets);
+    if(!day.sets)continue;
+    total.active++;total.rounds+=day.done;total.sets+=day.sets;
+    total.xp+=day.sets*10+(day.finished?25:0);
+    for(const it of day.items){
+      if(!it.n)continue;
+      if(it.unit==='s')total.seconds+=it.amount;
+      else total.reps+=it.amount;
+      total.volume+=it.volume;
+      const move=total.moves[it.id]??={id:it.id,name:it.name,unit:it.unit,sets:0,amount:0,volume:0,peak:null};
+      move.sets+=it.n;move.amount+=it.amount;move.volume+=it.volume;
+      it.loads.forEach((kg,n)=>{
+        if(kg==null)return;
+        total.loaded++;
+        const qty=it.row[n];
+        if(!move.peak||kg>move.peak.kg||(kg===move.peak.kg&&qty>move.peak.qty))
+          move.peak={kg,qty,date};
+      });
+    }
+  }
+  return total;
+}
+function compareWeek(anchor,now=today,source=state){
+  const start=mondayOf(anchor>now?now:anchor),last=shift(start,6);
+  const end=now<last?now:last;
+  const current=weekTotals(start,end,source);
+  const previous=weekTotals(shift(start,-7),shift(end,-7),source);
+  return {current,previous};
+}
+function recapDates(span){
+  const showYear=span.start.slice(0,4)!==today.slice(0,4)||span.end.slice(0,4)!==today.slice(0,4);
+  const from=dateOnly(span.start,true,showYear);
+  return span.start===span.end?from:from+' – '+dateOnly(span.end,true,showYear);
+}
+function compactLoad(cents){
+  const kg=cents/100;
+  if(kg>=1000){
+    const scale=kg>=1e9?1e9:kg>=1e6?1e6:1e3;
+    return number(Math.round(kg/scale*10)/10)+(scale===1e9?'B':scale===1e6?'M':'k');
+  }
+  return number(kg);
+}
+function recapMetrics({current,previous}){
+  const fields=[['active','activeDays'],['sets','sets'],['rounds','rounds'],['reps','reps']];
+  if(current.seconds||previous.seconds)fields.push(['seconds','exerciseTime']);
+  if(current.loaded||previous.loaded)fields.push(['volume','volume']);
+  fields.push(['xp','XP']);
+  return fields.map(([key,label])=>{
+    const format=v=>key==='volume'?kgLabel(v/100):key==='seconds'?durationText(v):number(v);
+    const diff=current[key]-previous[key];
+    const hasPrev=!!previous.active&&(key!=='volume'||previous.loaded>0);
+    const hasNow=key!=='volume'||current.loaded>0;
+    const canCompare=hasPrev&&hasNow;
+    return {key,label:label==='XP'?label:t(label),
+      value:hasNow?format(current[key]):'—',before:hasPrev?format(previous[key]):'—',
+      diff:canCompare?diff:null,
+      delta:canCompare?(diff>0?'+':diff<0?'−':'')+format(Math.abs(diff)):'—'};
+  });
+}
+function rankedMoves(week){
+  return Object.values(week.moves).sort((a,b)=>Number(!!b.peak)-Number(!!a.peak)||b.sets-a.sets);
+}
+function recapText(report,includeMoves=false){
+  const {current,previous}=report;
+  const lines=[t('brand')+' · '+t('weekRecap'),recapDates(current),''];
+  for(const m of recapMetrics(report)){
+    if(m.value==='—')continue;
+    lines.push(m.label+' · '+m.value+(m.diff!==null&&m.diff!==0?' ('+m.delta+')':''));
+  }
+  if(previous.active)lines.push(t('comparedWith',{period:recapDates(previous)}));
+  if(includeMoves){
+    lines.push('');
+    for(const move of rankedMoves(current).slice(0,5)){
+      const best=move.peak;
+      const data=best?t('maxLoad')+' '+setLabel(best.qty,'rep',best.kg):qtyLabel(move.amount,move.unit,true);
+      lines.push(move.name+' · '+data);
+    }
+  }
+  return lines.join('\n');
+}
+function recapLink(text){
+  return 'https://t.me/share/url?url='+encodeURIComponent(publicBase+lang+'/')+'&text='+encodeURIComponent(text);
+}
+let weeklyReport=null;
+function drawRecapButton(start){
+  const end=shift(start,6);
+  const week=weekTotals(start,end<today?end:today);
+  $('week-recap').dataset.from=start;
+  $('recap-brief').textContent=recapDates(week)+' · '+setsLabel(week.sets)+(week.loaded?' · '+kgLabel(week.volume/100):'');
+}
+function drawRecap(anchor){
+  weeklyReport=compareWeek(anchor);
+  const {current,previous}=weeklyReport;
+  $('recap-dates').textContent=recapDates(current);
+  $('recap-prev').disabled=current.start<=firstDay;
+  $('recap-next').disabled=shift(current.start,7)>today;
+  $('recap-days').textContent=number(current.active)+' / '+number(current.days.filter(d=>d!==null).length);
+  $('recap-xp').textContent=number(current.xp)+' XP';
+  $('recap-calendar').replaceChildren(...current.days.map((n,i)=>{
+    const date=shift(current.start,i),el=make('span','recap-day');
+    el.classList.toggle('has-sets',!!n);
+    el.classList.toggle('ahead',n===null);
+    if(date===today)el.setAttribute('aria-current','date');
+    const caption=displayDay(date)+(n===null?'':' · '+setsLabel(n));
+    el.setAttribute('role','img');el.setAttribute('aria-label',caption);el.title=caption;
+    el.append(make('small','',shortWeek[i]),n?icon('check'):make('b','',Number(date.slice(-2))));
+    return el;
+  }));
+  $('recap-vs').textContent=t('comparedWith',{period:recapDates(previous)})+
+    (previous.active?'':' · '+t('noBaseline'));
+  $('recap-values').replaceChildren(...recapMetrics(weeklyReport).map(m=>{
+    const load=m.key==='volume';
+    const format=value=>load?value.replace(' '+t('kg'),''):value;
+    const tr=make('tr'),heading=make('th','',load?m.label+', '+t('kg'):m.label);
+    heading.scope='row';tr.dataset.metric=m.key;
+    tr.append(heading,make('td','before',format(m.before)),make('td','now',format(m.value)),
+      make('td',m.diff>0?'gain':'diff',format(m.delta)));
+    return tr;
+  }));
+  $('volume-note').hidden=!current.loaded&&!previous.loaded;
+  const moves=rankedMoves(current);
+  $('recap-movements').hidden=!moves.length;
+  $('recap-exercises').replaceChildren(...moves.map(move=>{
+    const row=make('div','recap-move'),old=previous.moves[move.id];
+    const total=make('div','movement-top');
+    total.append(make('strong','',move.name),make('span','',setsLabel(move.sets)+' · '+qtyLabel(move.amount,move.unit,true)));
+    row.append(total);
+    if(move.peak){
+      const format=p=>setLabel(p.qty,'rep',p.kg);
+      row.append(make('small','',t('maxLoad')+' · '+(old?.peak?format(old.peak)+' → ':'')+format(move.peak)));
+      row.append(make('small','',t('volume')+' · '+(old?.peak?kgLabel(old.volume/100)+' → ':'')+kgLabel(move.volume/100)));
+    }else if(old){
+      row.append(make('small','',t(move.unit==='s'?'exerciseTime':'reps')+' · '+
+        qtyLabel(old.amount,move.unit)+' → '+qtyLabel(move.amount,move.unit)));
+    }
+    return row;
+  }));
+  $('recap-empty').hidden=current.active!==0;
+  $('recap-preview').disabled=!current.active;
+  $('recap').scrollTop=0;
+}
+function drawShareText(){
+  const text=recapText(weeklyReport,$('share-exercises').checked);
+  $('week-copy-text').value=publicBase+lang+'/\n'+text;
+  $('week-copy-text').scrollTop=0;
+  $('week-telegram').href=recapLink(text);
+  message($('shared-feedback'),'');
+}
+function bindRecap(){
+  $('week-recap').addEventListener('click',()=>{
+    sync();
+    drawRecap($('week-recap').dataset.from);
+    openPanel('recap');
+  });
+  for(const [id,n] of [['recap-prev',-7],['recap-next',7]])
+    $(id).addEventListener('click',()=>drawRecap(shift(weeklyReport.current.start,n)));
+  $('recap-preview').addEventListener('click',()=>{
+    if(!weeklyReport?.current.active)return;
+    $('share-exercises').checked=false;drawShareText();openPanel('week-share');
+  });
+  $('share-exercises').addEventListener('change',drawShareText);
+  $('week-share').addEventListener('close',()=>{
+    if($('week-share').open)return;
+    $('week-telegram').removeAttribute('href');
+    $('week-copy-text').value='';$('share-exercises').checked=false;
+  });
+  $('week-copy').addEventListener('click',async()=>{
+    const field=$('week-copy-text');
+    try{
+      await navigator.clipboard.writeText(field.value);
+      message($('shared-feedback'),t('reportCopied'));
+    }catch{field.focus();field.select();message($('shared-feedback'),t('copySelected'));}
+  });
+}
 let incoming=null,dayAlarm=0;
 function saveCopy(){
   if(readStorage())onDataChange();
@@ -1760,6 +2345,8 @@ function refreshDay(){
   if(periodFocus===old||periodFocus>today){periodFocus=today;selectedBucket=null;}
   if(activeMonth===firstOf(old)||activeMonth>today)activeMonth=firstOf(today);
   if($('apply-plan').open)$('apply-plan').close();
+  if($('set-log').open)$('set-log').close();
+  for(const id of ['week-share','recap'])if($(id).open)$(id).close();
   if(!draft?.changed)draft=null;
   endSession();invalidateSummary();rerender();nextMidnight();
   notify(t('newDay')+' · '+dateOnly(today));
@@ -1787,10 +2374,10 @@ $('week').addEventListener('click',event=>{
   const btn=event.target.closest('button[data-day]');if(btn&&!btn.disabled)showDay(btn.dataset.day);
 });
 $('go-today').addEventListener('click',()=>changeView('day'));
-$('add-round').addEventListener('click',()=>mark('round'));
+$('add-round').addEventListener('click',()=>startLog('round'));
 $('undo').addEventListener('click',()=>mark('undo',-1));
 $('off-to-plan').addEventListener('click',()=>changeView('plan',{weekday:weekIndex(today)}));
-bindAppearance();bindLanguages();bindWorkout();bindPlanner();bindProgress();bindProfile();bindSettings();
+bindAppearance();bindLanguages();bindWorkout();bindPlanner();bindProgress();bindProfile();bindSettings();bindSetLog();bindRecap();
 restoreTime();draw();tick();nextMidnight();
 bindChallenge();
 addEventListener('storage',e=>{if(e.key===storeKey||e.key===null)sync();});

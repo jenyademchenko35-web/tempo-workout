@@ -1,0 +1,43 @@
+<dialog id="recap" aria-labelledby="recap-title">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="recap-title">[[weekRecap]]</h2>
+      <button class="close" data-close aria-label="[[close]]">{{icon:close}}</button>
+    </div>
+    <div class="recap-range">
+      <button class="arrow" id="recap-prev" aria-label="[[previous]]">{{icon:prev}}</button>
+      <strong id="recap-dates" aria-live="polite"></strong>
+      <button class="arrow" id="recap-next" aria-label="[[nextPeriod]]">{{icon:next}}</button>
+    </div>
+    <div class="week-panel">
+      <div class="recap-top"><div><small>[[activeDays]]</small><strong id="recap-days"></strong></div><b id="recap-xp"></b></div>
+      <div id="recap-calendar"></div>
+    </div>
+    <p id="recap-vs"></p>
+    <table class="recap-table">
+      <thead><tr><th scope="col"><span class="a11y">[[metric]]</span></th><th scope="col">[[weekBefore]]</th><th scope="col">[[weekNow]]</th><th scope="col">[[difference]]</th></tr></thead>
+      <tbody id="recap-values"></tbody>
+    </table>
+    <p class="compat-note" id="volume-note" hidden>[[volumeNote]]</p>
+    <section id="recap-movements" hidden>
+      <h3>[[exercises]]</h3>
+      <div id="recap-exercises"></div>
+    </section>
+    <p id="recap-empty" class="note" hidden>[[weekEmpty]]</p>
+    <div class="recap-footer"><button class="wide-btn dark" id="recap-preview" aria-haspopup="dialog">{{icon:telegram}}[[telegramShare]]</button></div>
+  </div>
+</dialog>
+<dialog id="week-share" aria-labelledby="share-week-title">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="share-week-title">[[reviewSummary]]</h2>
+      <button class="close" data-close aria-label="[[close]]">{{icon:close}}</button>
+    </div>
+    <label class="toggle" id="share-exercises-label">[[includeSets]]<input type="checkbox" role="switch" id="share-exercises"><span></span></label>
+    <textarea id="week-copy-text" class="text-field" rows="10" readonly aria-label="[[weekRecap]]"></textarea>
+    <p class="compat-note">[[telegramNote]]</p>
+    <div id="shared-feedback" role="status" hidden></div>
+    <a class="wide-btn dark" id="week-telegram" target="_blank" rel="noopener noreferrer">{{icon:telegram}}[[openTelegram]]</a>
+    <button class="wide-btn secondary" id="week-copy">{{icon:link}}[[copy]]</button>
+  </div>
+</dialog>

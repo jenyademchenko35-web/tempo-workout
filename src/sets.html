@@ -1,0 +1,16 @@
+<dialog id="set-log" aria-labelledby="log-title">
+  <form class="dialog-body" id="log-form" novalidate>
+    <div class="dialog-top">
+      <h2 id="log-title">[[logSet]]</h2>
+      <button type="button" class="close" data-close aria-label="[[close]]">{{icon:close}}</button>
+    </div>
+    <div id="log-date"></div>
+    <div id="logged-sets" role="group" aria-label="[[sets]]" hidden></div>
+    <div id="log-fields"></div>
+    <p id="log-help" class="compat-note">[[actualHint]]</p>
+    <div id="log-error" class="error" role="alert" hidden></div>
+    <div class="log-commit">
+      <button type="submit" class="wide-btn dark" id="save-set">[[logSet]]</button>
+    </div>
+  </form>
+</dialog>
