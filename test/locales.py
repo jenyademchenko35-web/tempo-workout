@@ -54,6 +54,11 @@ for entry in ['',*catalogs]:
     assert not any('http' in s['src'] for s in page.tags['script'] if 'src' in s)
     assert catalogs[code]['logRound'] in raw
 assert 'data-challenge' in (root/'3/index.html').read_text(encoding='utf8')
+share=Page()
+share.feed((root/'plan/index.html').read_text(encoding='utf8'))
+assert 'data-plan-share' in share.tags['html'][0] and share.tags['html'][0]['data-base']=='../'
+assert any(m.get('name')=='robots' and m['content']=='noindex' for m in share.tags['meta'])
+assert all((root/'plan'/s['src'].split('?')[0]).is_file() for s in share.tags['script'] if 'src' in s)
 assert (root/'cards/challenge.png').is_file()
 urls.add(build.ROOT+'3/')
 xml=ET.parse(root/'sitemap.xml')
@@ -61,4 +66,5 @@ assert {item.text for item in xml.findall('.//{*}loc')}==urls
 files=json.loads(re.search(r'const resourceNames=(\[.*?\]);',(root/'sw.js').read_text()).group(1))
 assert all((root/name.split('?')[0]).is_file() for name in files)
 assert all(f'{code}/index.html' in files for code in langs)
+assert 'plan/index.html' in files and not any('#plan=' in n for n in files)
 print('Verified',len(langs),'locales,',len(urls),'public URLs, and',len(files),'offline files.')

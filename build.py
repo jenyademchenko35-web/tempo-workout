@@ -167,13 +167,26 @@ def build_site(template,translations):
     save('3/index.html',start.replace('</head>',meta+'</head>'))
     cache_files.append('3/index.html')
     sitemap.append(f'  <url><loc>{launch_url}</loc></url>')
+    # Older offline caches know the normal language routes but cannot import
+    # routines. A dedicated entry loads the new importer on the first visit.
+    # Only the public shell is cached. Workout data stays in the URL fragment.
+    shared={**translations['ru'],'seoTitle':'План тренировки в «Темпе»',
+            'seoDescription':'Открой упражнения, проверь подходы и выбери, в какие дни сохранить план.'}
+    meta=head.format(brand=shared['brand'],canonical=ROOT+'plan/',relative='../',alternates='',region=REGIONS['ru'],
+                     image=ROOT+'cards/ru.png',schema=compact({'@context':'https://schema.org','@type':'WebPage',
+                     'url':ROOT+'plan/','name':shared['seoTitle'],'inLanguage':'ru'}),
+                     **{k:html.escape(shared[k]) for k in ('seoTitle','seoDescription','promoTitle')})
+    meta=meta.replace('href="./manifest.webmanifest"','href="../ru/manifest.webmanifest"')
+    start=fill_page(site,'ru',shared,'ru').replace('__BASE__','../').replace('data-entry="ru"','data-plan-share data-entry="ru"')
+    save('plan/index.html',start.replace('</head>','<meta name="robots" content="noindex">'+meta+'</head>'))
+    cache_files.append('plan/index.html')
     save('sitemap.xml','\n'.join(sitemap+['</urlset>','']))
     sw=(PWA/'sw.js').read_text(encoding='utf-8').replace('__PUBLIC_RESOURCES__',compact(cache_files))
     version=hashlib.sha256(sw.encode())
     for resource in cache_files:
         version.update((TARGET/resource.split('?')[0]).read_bytes())
     save('sw.js',sw.replace('BUILD_VERSION',version.hexdigest()[:16]))
-    print('Built',len(routes)+1,'web routes and',len(cache_files),'offline resources')
+    print('Built',len(routes)+2,'web routes and',len(cache_files),'offline resources')
 
 if __name__=='__main__':
     strings=read_strings()

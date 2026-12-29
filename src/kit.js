@@ -71,7 +71,7 @@ function previewRoutine(data,title,about,mode='load',slot=''){
   message($('preview-error'),'');
   message($('link-feedback'),'');
   if(sharing){
-    $('routine-link').value=publicBase+lang+'/#plan='+encodeRoutine(packRoutine(plan,custom));
+    $('routine-link').value=publicBase+'plan/?lang='+lang+'#plan='+encodeRoutine(packRoutine(plan,custom));
     $('send-routine').hidden=macSave||!navigator.share;
   }
   openPanel('routine-preview');
@@ -85,7 +85,9 @@ function readPlanLink(value){
 function incomingRoutine(){
   if(!location.hash.startsWith('#plan='))return;
   const code=location.hash.slice(6);
-  try{history.replaceState(null,'',location.href.split('#')[0]);}catch{}
+  const clean=appRoot&&document.documentElement.hasAttribute('data-plan-share')?
+    new URL(lang+'/',appRoot):location.href.split('#')[0];
+  try{history.replaceState(null,'',clean);}catch{}
   // Leave an open form untouched. The full link can also be pasted in My plans.
   if(document.querySelector('dialog[open]')){notify(t('pasteLinkInstead'),6000);return;}
   try{

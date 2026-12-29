@@ -17,7 +17,7 @@ const storedLanguage=()=>{
     return isLang(saved)||saved==='auto'?saved:'auto';
   }catch{return 'auto';}
 };
-const routeLanguage=typeof document==='undefined'?'':document.documentElement.hasAttribute('data-challenge')?
+const routeLanguage=typeof document==='undefined'?'':document.documentElement.matches('[data-challenge],[data-plan-share]')?
   new URL(location.href).searchParams.get('lang'):document.documentElement.dataset.entry;
 let languageMode=isLang(routeLanguage)?routeLanguage:storedLanguage();
 let lang=languageMode==='auto'?deviceLanguage():languageMode;
@@ -2595,7 +2595,7 @@ function previewRoutine(data,title,about,mode='load',slot=''){
   message($('preview-error'),'');
   message($('link-feedback'),'');
   if(sharing){
-    $('routine-link').value=publicBase+lang+'/#plan='+encodeRoutine(packRoutine(plan,custom));
+    $('routine-link').value=publicBase+'plan/?lang='+lang+'#plan='+encodeRoutine(packRoutine(plan,custom));
     $('send-routine').hidden=macSave||!navigator.share;
   }
   openPanel('routine-preview');
@@ -2609,7 +2609,9 @@ function readPlanLink(value){
 function incomingRoutine(){
   if(!location.hash.startsWith('#plan='))return;
   const code=location.hash.slice(6);
-  try{history.replaceState(null,'',location.href.split('#')[0]);}catch{}
+  const clean=appRoot&&document.documentElement.hasAttribute('data-plan-share')?
+    new URL(lang+'/',appRoot):location.href.split('#')[0];
+  try{history.replaceState(null,'',clean);}catch{}
   // Leave an open form untouched. The full link can also be pasted in My plans.
   if(document.querySelector('dialog[open]')){notify(t('pasteLinkInstead'),6000);return;}
   try{
