@@ -1,0 +1,79 @@
+.gear{display:none}
+:is(.runner,.head-art)[data-look=speed] .face-speed,
+:is(.runner,.head-art)[data-look=phones] .face-phones,
+:is(.runner,.head-art)[data-look=cap] .face-cap,
+:is(.runner,.head-art)[data-look=crown] .face-crown,
+:is(.runner,.head-art)[data-look=cosmos] .face-cosmos{display:block}
+.runner[data-look=crown]{transform:scale(.92)}
+.head-art[data-look=crown]{transform:scale(.9)}
+.profile-banner{min-height:250px;padding-block:34px}
+.profile-banner .hero-level{justify-content:space-between;gap:6px;line-height:1;font-size:15px;letter-spacing:-.02em;color:#e3e7dd}
+#level-number{color:var(--ink);background:var(--green);font-size:14px;border-radius:20px;padding:8px 13px;font-weight:650;letter-spacing:-.015em}
+.preview #level-number{background:white}
+.pet-name{gap:13px;margin:17px 0 20px}
+.pet-name h2{font-size:55px;letter-spacing:-.055em;font-weight:720;line-height:1.04;overflow-wrap:anywhere;min-width:0}
+.pet-name .long-name{font-size:38px}
+.pet-name .longest-name{font-size:30px}
+#name-change{width:38px;height:38px;border:1px solid #52564d;color:#f1f3ea}
+#name-change .icon{width:16px;height:16px}
+.xp-track{height:9px;overflow:hidden;background:#474d42;border-radius:10px}
+.xp-track i{height:100%;display:block;background:var(--green);border-radius:8px;transition:width .34s ease-out}
+#xp-caption{color:#d7ddd2;font-size:15px;letter-spacing:-.012em;font-weight:480;margin-top:10px}
+#streak{color:#f5f7f0;display:flex;align-items:center;font-size:17px;gap:7px;line-height:1;font-weight:560;letter-spacing:-.02em;margin-top:23px}
+#streak .icon{width:21px;height:21px;stroke:var(--green);fill:#bcf95918}
+.closet,.trophies{margin-top:var(--gap)}
+.closet{padding-block:19px 21px}
+.looks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:13px;margin:13px 0 15px}
+.look{flex-direction:column;justify-content:center;min-width:0;font-size:14px;font-weight:570;letter-spacing:-.012em;gap:7px;border-radius:18px}
+.look-picture{width:100%;height:100px;border-radius:18px;display:grid;place-items:center;position:relative;background:var(--page);transition:background .22s}
+.look[aria-pressed=true] .look-picture{background:var(--ink)}
+.look-picture .head-art{display:block;width:87px;height:auto;max-width:90%;overflow:visible;margin-top:2px;transition:transform .23s}
+.look-picture .icon{position:absolute;width:18px;height:18px;right:7px;top:7px;padding:2px;color:var(--green);stroke-width:3}
+.look.locked .look-picture .icon{color:#65695f;stroke-width:2}
+.locked:not(.is-preview) .head-art{filter:saturate(.6);opacity:.73}
+.look.is-preview .look-picture{box-shadow:inset 0 0 0 1.5px #171916}
+#look-note{color:var(--subtle);font-size:14px;letter-spacing:-.01em;line-height:1.4}
+#trophies{scroll-margin:20px}
+#awards-total{font-weight:620;letter-spacing:-.03em;color:#5a6056;font-size:17px}
+.awards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.medallion{min-width:0;padding:13px;border-radius:18px;gap:12px;justify-content:flex-start;background:#f6f7f4;min-height:94px;text-align:left}
+.medallion.unlocked{background:#edf8dc}
+.award-art{display:block;width:100%;height:auto;aspect-ratio:1/1;fill:none;stroke:#141613;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.disc,.award-preview{flex-shrink:0;position:relative;width:64px;height:64px;display:grid;place-items:center;border:2px solid #151613;background:#c1fa58;border-radius:50%;box-shadow:0 3px 0 #181a18;transform:rotate(-5deg);transition:transform .2s}
+.disc .award-art{width:85%}
+.medallion:not(.unlocked) .disc{background:#ebece7;filter:grayscale(.9);opacity:.5}
+.medal-copy{display:grid;gap:6px;min-width:0}
+.medal-copy strong{font-weight:650;font-size:16px;line-height:1.1;letter-spacing:-.03em;overflow-wrap:anywhere}
+.medal-copy small{color:#60665c;font-size:13px;font-weight:470}
+.medallion>.icon{margin-left:auto;color:#6b7265;height:17px;width:17px}
+.medallion.unlocked>.icon{stroke-width:2.6;color:#4e6923}
+.award-preview{width:126px;height:126px;border-width:3px;box-shadow:0 6px 0 #181a18;margin:18px auto 28px}
+.award-preview .award-art{width:82%}
+#award-info{max-width:min(400px,calc(100% - 32px));text-align:center}
+#award-title{font-size:25px;line-height:1.1;font-weight:680;letter-spacing:-.035em}
+#award-desc{font-size:16px}
+#award-status{padding:10px 18px;font-size:15px;font-weight:540;border-radius:18px;display:inline-flex;background:var(--page);margin:0 auto 23px}
+#award-status.earned{background:var(--pale)}
+#rename .wide-btn{margin-top:16px}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:15px}
+.explain div{padding:18px 15px;background:var(--page);border-radius:16px}
+.explain strong,.explain span{display:block}
+.explain strong{font-size:24px;letter-spacing:-.045em;font-weight:690}
+.explain span{font-size:14px;letter-spacing:-.012em;color:#51584c;margin-top:4px}
+#about-level .note{font-size:15px}
+@media(min-width:761px) and (max-width:940px){
+  .looks{gap:9px}
+  .look-picture{height:78px}
+  .look-picture .head-art{width:68px}
+  .look-picture .icon{top:3px;right:2px}
+  .look{font-size:13px}
+  .medallion{padding:11px;gap:9px}
+  .medallion>.icon{display:none}
+  .disc{width:54px;height:54px}
+  .medal-copy strong{font-size:15px}
+}
+@media(hover:hover){
+  .medallion:hover .disc{transform:rotate(7deg) translateY(-2px)}
+  .look:hover .look-picture .head-art{transform:translateY(-3px) rotate(4deg)}
+  #name-change:hover{background:#ffffff1a}
+}

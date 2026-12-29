@@ -1,0 +1,40 @@
+const vm=require('node:vm');
+const fs=require('node:fs');
+const nodeAssert=require('node:assert/strict');
+const model=fs.readFileSync('src/model.js','utf8');
+vm.runInNewContext(model+`
+const equal=(x,y,n)=>assert.equal(JSON.stringify(x),JSON.stringify(y),n);
+today='2026-12-29';
+state=decode(JSON.stringify({format:'temp-1',rest:60,plans:{'2026-12-29':[5,25,11]},days:{
+'2026-12-24':[[20,20,20,20,20],[10,10,10,10,10]],'2026-12-25':[[20,20,20,20,20],[10,10,10,10,10]],'2026-12-28':[[20,20,20,20,20],[10,10,10,10,10]],
+'2026-12-29':[[20,25],[10,11]]}}));
+equal(stats(today).items.map(it=>[it.amount,it.limit]),[[45,120],[21,54]],'old actual counts + new plan');
+equal([milestones().streak,milestones().bestStreak,milestones().sets,milestones().xp,milestones().level],[1,2,34,415,4]);
+state.rules={...state.rules,'2026-12-26':{5:{...stock(),off:true},6:{...stock(),off:true}}};
+invalidateSummary();
+equal([milestones().streak,milestones().bestStreak,milestones().unlocked.chain],[3,3,'2026-12-28']);
+equal(stats('2026-12-27').off,true);
+equal(stats('2026-12-26').finished,false);
+equal(stats('2026-12-26').percent,0);
+equal(stats('2026-12-25').off,false);
+equal(milestones().dates.push,'2026-12-24');
+const from=JSON.stringify(state);
+state=decode(from);invalidateSummary();
+equal(milestones().streak,3);
+today='2026-12-30';equal([milestones().streak,milestones().bestStreak],[0,3]);
+state=makeState();invalidateSummary();
+equal(milestones().xp,0);equal(milestones().level,1);
+equal(stats(today).done,0);
+const w=weekIndex(today);
+state.custom.u012345={name:'Растяжка',art:'stopwatch',unit:'s',qty:25};
+state.rules={[today]:{[w]:{rounds:2,rest:30,off:false,items:[{id:'u012345',qty:25},{id:'push',qty:14},{id:'squat',qty:6}]}}};
+state.days[today]={push:[14,14],squat:[6],u012345:[25]};
+state=decode(JSON.stringify(state));invalidateSummary();
+equal([stats(today).sets,stats(today).percent,stats(today).pending.map(it=>it.id)],[4,67,['u012345','squat']]);
+equal([milestones().sets,milestones().xp,milestones().rounds,milestones().seconds,milestones().reps],[4,40,1,25,34]);
+equal(milestones().unlocked.mix,today);
+state.days[today].squat.push(6);state.days[today].u012345.push(25);invalidateSummary();
+equal(milestones().xp,85);equal(stats(today).finished,true);
+for (let i=0;i<10000;i++){const lvl=levelFor(i);assert.ok(baseXP(lvl)<=i && baseXP(lvl+1)>i);}
+console.log('PASS v1, v2, date-effective plans, rest days preserve planned streaks, restarts, actual reps, arbitrary timed exercise, levels');
+`,{assert:nodeAssert,console});

@@ -1,0 +1,10 @@
+<g transform="rotate(13 98 52)" stroke-width="3.4">
+  <path d="M94 11h8v17h-8Z" fill="#191a18"/>
+  <rect x="87" y="5" width="22" height="10" rx="4" fill="white"/>
+  <path d="m70 29-6-10 10-7 6 11m46 6 6-10-10-7-6 11" fill="#c1fa58"/>
+  <circle cx="98" cy="56" r="36" fill="#c1fa58"/>
+  <circle cx="98" cy="56" r="28" fill="white"/>
+  <path d="M98 33v23l15-14" stroke-width="4"/>
+  <circle cx="98" cy="56" r="4" fill="#191a18"/>
+  <path d="M77 56h4m17 18v4m18-22h4M48 54H25m29 10H39m8-20h-8" stroke-width="2.7"/>
+</g>

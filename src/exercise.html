@@ -1,0 +1,20 @@
+<article class="exercise" id="{{id}}-card" aria-labelledby="{{id}}-title">
+  <div class="exercise-top">
+    <div class="exercise-info">
+      <h2 id="{{id}}-title">{{label}}</h2>
+      <p id="{{id}}-caption"></p>
+    </div>
+    {{art}}
+  </div>
+  <div class="segments" id="{{id}}-segments" role="progressbar" aria-label="{{label}}" aria-valuemin="0"></div>
+  <div class="exercise-bottom">
+    <div class="totals">
+      <span class="current" id="{{id}}-count">0</span>
+      <span class="out-of">/ <span id="{{id}}-limit"></span></span>
+    </div>
+    <div class="adjust">
+      <button type="button" class="subtract" id="{{id}}-minus" disabled aria-label="{{label}}, убрать подход" title="Убрать подход">{{icon:minus}}</button>
+      <button type="button" class="add dark" id="{{id}}-plus">{{icon:plus}}<span></span></button>
+    </div>
+  </div>
+</article>

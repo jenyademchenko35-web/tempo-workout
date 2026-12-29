@@ -1,0 +1,29 @@
+<svg class="exercise-art push" viewBox="0 0 196 104" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="#181a18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.65">
+  <path d="M12 91h171" stroke-width="2.8"/>
+  <path d="M22 85h56m68 0h19" stroke-width="1.5" opacity=".21"/>
+  <g class="athlete">
+    <!-- Far arm and leg -->
+    <path fill="#f3f5ef" d="M50 41Q37 43 29 60l-3 20c-4 4-9 4-13 7l1 3h20l5-25 23-14Z"/>
+    <path fill="#181a18" d="m108 60 41 16 11 1 4 9 10 5 4-4-7-17-15-2-29-14Z"/>
+    <!-- Shin / shoes -->
+    <path fill="white" d="M113 52q14 1 25 7l23 13-3 9-27-10-23-6Z"/>
+    <path d="m148 66-4 10m8-8-4 9m8-7-4 8" stroke-width="1.8"/>
+    <path fill="#191a18" d="M160 71q8-2 10 3l6 14q-1 4-10 2l-8-9 4-5Z"/>
+    <path stroke="white" d="m167 75 5 12m-9-5 3-1" stroke-width="1.8"/>
+    <!-- Shorts -->
+    <path fill="#191a18" d="M90 41c13-2 22 3 35 12l-7 18-21-6-14-6Z"/>
+    <path stroke="white" d="m101 45 18 10-4 11" stroke-width="1.9"/>
+    <!-- Head & neck -->
+    <path fill="white" d="m47 34-8 9-5 6q-3 2-6-2l-3-5-4-1 1-4-2-6q1-12 13-14c10-1 14 7 15 13l9 5-6 10-9-5"/>
+    <path fill="#191a18" d="M23 32q-10-5-7-14 3 4 7 2c5-7 11-7 18-4 8 2 10 9 6 16l-7 2q-4-7-6-2l-5-2Z"/>
+    <path stroke="white" d="m26 29 15-6" stroke-width="3.3"/>
+    <path d="m27 36 2-1m1 8 3 1" stroke-width="1.8"/>
+    <!-- Tank top -->
+    <path fill="#c1fa58" d="M51 31c16-2 32 6 47 10q1 14-9 22l-18-6q-15 0-28-13c9-3 9-9 8-13Z"/>
+    <path d="m85 57 7 1m-28-24 13 4" stroke-width="1.8"/>
+    <!-- Near arm, hand -->
+    <path fill="white" d="M56 49q-5-7 1-11 5-3 12 3l15 16q3 4-1 10L63 85l-1 5H40c0-5 9-5 14-8l15-20q-6-3-13-13Z"/>
+    <path d="m57 78 8 6m-5-9 8 6m3-22 4 3M47 89l4-2" stroke-width="2"/>
+  </g>
+  <path d="m59 21 3-10m4 14 8-8" stroke-width="2.6"/>
+</svg>

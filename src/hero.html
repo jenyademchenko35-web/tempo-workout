@@ -1,0 +1,25 @@
+<section id="view-hero" class="view" aria-labelledby="pet-title" hidden>
+  <div class="head-row hero-heading">
+    <h1 id="pet-title">Мой герой</h1>
+    <button id="about-xp" class="secondary plan-preview">{{icon:bolt}}Как расти</button>
+  </div>
+  <section class="hero profile-banner" id="profile-banner" aria-label="Уровень героя">
+    <div id="profile-art" class="hero-art" aria-hidden="true"></div>
+    <div class="goal-box">
+      <div class="hero-level"><span id="level-number"></span><span id="xp-total"></span></div>
+      <div class="pet-name"><h2 id="pet-name"></h2><button id="name-change" aria-label="Имя героя" title="Имя героя">{{icon:edit}}</button></div>
+      <div class="xp-track" id="xp-bar" role="progressbar" aria-label="До следующего уровня"><i></i></div>
+      <p id="xp-caption"></p>
+      <div id="streak">{{icon:fire}}<span></span></div>
+    </div>
+  </section>
+  <div class="paper closet">
+    <div class="closet-title"><h2>Облики</h2><label class="toggle" title="Надевать последний открытый облик">Автовыбор<input id="auto-look" type="checkbox" role="switch"><span></span></label></div>
+    <div class="looks" id="looks"></div>
+    <p id="look-note" aria-live="polite"></p>
+  </div>
+  <section class="paper trophies" id="trophies" aria-labelledby="trophies-title">
+    <header><h2 id="trophies-title">Достижения</h2><span id="awards-total"></span></header>
+    <div class="awards" id="awards"></div>
+  </section>
+</section>

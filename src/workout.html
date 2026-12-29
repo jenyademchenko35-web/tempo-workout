@@ -1,0 +1,48 @@
+<dialog id="coach" aria-labelledby="coach-title">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <button class="close" data-close aria-label="Свернуть тренировку" title="Свернуть, сохранив прогресс">{{icon:shrink}}</button>
+      <h2 id="coach-title">Тренировка</h2>
+      <button class="close" id="coach-sound" aria-label="Сигнал таймера">{{icon:sound}}</button>
+    </div>
+    <div class="coach-track" id="coach-track" role="progressbar" aria-valuemin="0" aria-label="Подходы"></div>
+    <section class="coach-screen" id="coach-move">
+      <div id="exercise-figure"></div>
+      <p class="coach-label" id="coach-set"></p>
+      <h3 id="coach-name"></h3>
+      <div class="hero-amount" id="coach-amount"></div>
+      <div class="next-move" id="coach-next"></div>
+      <div class="timed-btns" id="timed-controls" hidden>
+        <button class="secondary" id="timed-toggle">{{icon:play}}<span>Запустить таймер</span></button>
+        <button class="secondary" id="timed-reset" aria-label="В начало" title="В начало">{{icon:restart}}</button>
+      </div>
+      <button class="wide-btn dark" id="coach-done">{{icon:check}}<span>Готово</span></button>
+    </section>
+    <section class="coach-screen" id="coach-rest" hidden>
+      <div class="timer-dial rest-clock">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="94" fill="none" stroke="#42473c" stroke-width="8"/>
+          <circle id="rest-ring" pathLength="100" cx="100" cy="100" r="94" fill="none" stroke="var(--green)" stroke-linecap="round" stroke-width="8" stroke-dasharray="100" transform="rotate(-90 100 100)"/>
+        </svg>
+        <span id="rest-value" role="timer">01:00</span>
+      </div>
+      <div class="rest-tools">
+        <button class="secondary" id="rest-toggle">{{icon:pause}}<span>Пауза</span></button>
+        <button class="secondary" id="rest-add">+15 с</button>
+      </div>
+      <div class="rest-next"><div id="rest-art"></div><div><small>Дальше</small><strong id="rest-next"></strong></div></div>
+      <button class="wide-btn dark" id="rest-skip">Пропустить отдых{{icon:skip}}</button>
+    </section>
+    <section class="coach-screen" id="coach-end" hidden>
+      <div class="hero" id="coach-celebrate"><div class="hero-art" id="end-art"></div></div>
+      <h3>План выполнен!</h3>
+      <p id="coach-result"></p>
+      <div class="reward-line" id="coach-reward"></div>
+      <button class="wide-btn dark" id="coach-stats">Мой прогресс{{icon:arrow}}</button>
+    </section>
+    <div class="session-foot" id="session-foot">
+      <button class="tiny-link" id="coach-undo">{{icon:undo}}Отменить подход</button>
+      <button class="tiny-link" id="coach-exit">Выйти</button>
+    </div>
+  </div>
+</dialog>

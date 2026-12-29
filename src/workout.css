@@ -1,0 +1,97 @@
+#coach{width:min(calc(100vw - 32px),442px)}
+#coach .dialog-body{padding:21px 24px 18px}
+#coach .dialog-top{gap:9px;margin-bottom:17px}
+#coach .dialog-top h2{font-size:21px;letter-spacing:-.032em;text-align:center;font-weight:650}
+#coach-sound .icon{width:20px;height:20px;stroke-width:1.9}
+#coach .close{background:#f1f3ee}
+.coach-track{height:6px;border-radius:20px;overflow:hidden;background:#ecefe8}
+.coach-track:after{display:block;width:var(--done);height:100%;content:"";border-radius:20px;background:#a6e531;transition:width .26s ease-out}
+.coach-screen{text-align:center}
+#exercise-figure{display:grid;place-items:center;min-height:188px;position:relative;background:var(--page);border-radius:20px;margin-top:18px;overflow:hidden;isolation:isolate}
+#exercise-figure:before{content:'';position:absolute;inset:0;background:radial-gradient(#a9ad9f 1px,transparent 1.1px) 50% 50%/6px 6px;mask-image:radial-gradient(closest-side at 55% 60%,#0007 10%,transparent)}
+#exercise-figure:after{content:'';position:absolute;background:var(--green);opacity:.28;width:67%;height:68%;border-radius:100%;transform:rotate(-12deg);z-index:-1}
+#exercise-figure .exercise-art{max-width:306px;width:86%;position:relative}
+.coach-label{font-size:15px;line-height:1.15;letter-spacing:-.015em;color:var(--subtle);margin:23px 0 7px;font-weight:500}
+.coach-screen h3{font-size:28px;line-height:1.1;letter-spacing:-.04em;font-weight:690;overflow-wrap:anywhere}
+.hero-amount{font-size:52px;line-height:1.2;letter-spacing:-.055em;font-weight:720;margin:5px 0 0;font-variant-numeric:tabular-nums}
+.hero-amount.time-over{color:#487310}
+.next-move{color:var(--subtle);font-size:15px;letter-spacing:-.015em;margin-bottom:21px;margin-top:8px;overflow-wrap:anywhere;line-height:1.3}
+#coach .wide-btn{font-size:17px;gap:8px;height:54px}
+.timed-btns,.rest-tools{justify-content:center;gap:8px;margin-bottom:10px}
+.timed-btns button,.rest-tools button{height:46px;padding:0 16px;font-size:15px}
+.timed-btns button:nth-child(1){flex:1}
+.timed-btns button:nth-child(2){width:46px}
+.timed-btns .icon,.rest-tools .icon{height:16px;width:16px}
+#coach-done .icon{width:21px;height:21px;stroke-width:2.5}
+.session-foot{margin:8px 0 -7px}
+#coach-exit{margin-left:auto}
+#coach[data-phase=rest]{background:#1d201c;color:white}
+#coach[data-phase=rest] .close{background:#30352e}
+#coach[data-phase=rest] .coach-track{background:#454b3f}
+#coach[data-phase=rest] .tiny-link{color:#dbe0d5}
+#coach[data-phase=rest] :focus-visible{outline-color:white}
+.rest-clock{margin:24px auto 20px}
+.rest-clock svg{width:min(230px,61vw);height:auto}
+.rest-clock span{font-size:56px;letter-spacing:-.055em;font-weight:680;line-height:1}
+.rest-tools{gap:11px}
+.rest-tools button{border:1px solid #545b4f;background:#ffffff03;font-weight:540;min-width:110px}
+.rest-tools .icon{color:var(--green)}
+.rest-tools button:disabled{opacity:.55}
+.rest-next{border-top:1px solid #3c4239;justify-content:center;padding-top:20px;gap:14px;text-align:left;margin:24px auto 20px;overflow-wrap:anywhere}
+#rest-art{width:87px;height:56px;display:grid;place-items:center;background:var(--page);border-radius:15px;padding:0 4px;flex-shrink:0}
+.rest-next strong,.rest-next small{display:block}
+.rest-next small{color:#c6cdc0;font-size:13px;font-weight:460}
+.rest-next strong{font-weight:600;letter-spacing:-.022em;line-height:1.22;font-size:17px;margin-top:3px}
+#rest-skip{background:var(--green);color:var(--ink)}
+#rest-skip .icon{height:18px;width:18px}
+#coach-celebrate{min-height:224px;margin:18px 0 23px;border-radius:20px}
+#coach-celebrate .hero-art{inset:0;width:100%;height:100%}
+#coach-celebrate .happy-eye{display:block}
+#coach-celebrate .normal-eye{display:none}
+#coach-result{color:var(--subtle);margin:10px auto 16px;font-size:16px}
+.reward-line{display:inline-flex;align-items:center;font-size:15px;color:#294308;background:#effdd4;letter-spacing:-.012em;font-weight:580;border-radius:21px;padding:10px 15px;margin-bottom:20px}
+#coach-stats{margin-bottom:6px}
+@media(min-height:740px) and (prefers-reduced-motion:no-preference){.coach-screen:not([hidden]){animation:appear .24s ease-out}}
+@media(max-height:740px){
+ #coach .dialog-body{padding-block:15px 13px}
+ #coach .dialog-top{margin-bottom:12px}
+ #exercise-figure{min-height:132px;margin-top:12px}
+ #exercise-figure .exercise-art{height:136px}
+ .coach-label{margin-top:16px}
+ .coach-screen h3{font-size:25px}
+ .hero-amount{font-size:44px}
+ .next-move{margin-bottom:15px}
+ .rest-clock svg{width:min(189px,54vw)}
+ .rest-clock span{font-size:45px}
+ .rest-next{padding-top:15px;margin-block:18px 15px}
+ #coach .wide-btn{height:49px}
+ #coach-celebrate{min-height:172px}
+}
+@media(max-height:610px){
+ #coach .dialog-top{margin-bottom:8px}
+ #exercise-figure{min-height:101px;margin-top:10px}
+ #exercise-figure .exercise-art{height:101px}
+ .coach-label{margin:12px 0 4px;font-size:14px}
+ .coach-screen h3{font-size:23px}
+ .hero-amount{font-size:38px;margin-top:4px}
+ .next-move{margin:5px auto 12px;font-size:14px}
+ .rest-clock{margin-block:14px}
+ .rest-clock svg{width:min(158px,53vw)}
+ .rest-clock span{font-size:40px}
+}
+@media(max-width:440px){
+ #coach .dialog-body{padding-inline:19px}
+ #coach .dialog-top h2{font-size:19px}
+ #coach .dialog-top{gap:3px}
+ #coach .tiny-link{font-size:14px}
+ #coach-celebrate{min-height:185px}
+}
+@media(max-width:350px){
+ #coach .dialog-body{padding-inline:15px}
+ #coach .dialog-top h2{font-size:17px}
+ .rest-tools button{min-width:0;padding:0 13px}
+ .rest-next strong{font-size:15px}
+ #rest-art{width:75px}
+ #coach .wide-btn{font-size:15px}
+ .timed-btns button{padding-inline:9px;font-size:14px}
+}

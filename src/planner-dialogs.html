@@ -1,0 +1,66 @@
+<dialog id="overview" aria-labelledby="overview-title">
+  <div class="dialog-body">
+    <div class="dialog-top"><h2 id="overview-title">Обзор недели</h2><button class="close" data-close aria-label="Закрыть">{{icon:close}}</button></div>
+    <div id="week-overview"></div>
+    <p class="compat-note">Сохранённое расписание на ближайшие семь дней.</p>
+  </div>
+</dialog>
+<dialog id="discard" aria-labelledby="discard-title">
+  <div class="dialog-body">
+    <div class="dialog-top"><h2 id="discard-title">План не сохранён</h2><button class="close" data-close aria-label="Закрыть">{{icon:close}}</button></div>
+    <p class="note">Если перейти к другому дню сейчас, изменения пропадут.</p>
+    <button class="wide-btn dark" data-close>Вернуться к плану</button>
+    <button class="wide-btn secondary" id="drop-edits">Перейти без сохранения</button>
+  </div>
+</dialog>
+<dialog id="library" aria-labelledby="library-title">
+  <div class="dialog-body">
+    <div class="dialog-top"><h2 id="library-title">Упражнения</h2><button class="close" data-close aria-label="Закрыть">{{icon:close}}</button></div>
+    <button class="wide-btn dark" id="create-own">{{icon:plus}}Своё упражнение</button>
+    <div id="library-options"></div>
+  </div>
+</dialog>
+<dialog id="move" aria-labelledby="move-title">
+  <form class="dialog-body" id="move-form" novalidate>
+    <div class="dialog-top">
+      <h2 id="move-title">Упражнение</h2><button class="close" type="button" data-close aria-label="Закрыть">{{icon:close}}</button>
+    </div>
+    <div class="move-preview" id="move-preview"></div>
+    <div id="own-fields">
+      <label class="text-title" for="custom-name">Название</label>
+      <input class="text-field" id="custom-name" type="text" placeholder="Например, подъёмы на носки" autocomplete="off" maxlength="36">
+      <div class="segmented" role="group" aria-label="Тип подхода">
+        <button type="button" data-unit="rep">Повторения</button><button type="button" data-unit="s">Секунды</button>
+      </div>
+      <label class="art-picker">Иллюстрация<select id="custom-art"></select>{{icon:caret}}</label>
+    </div>
+    <div class="plan-field">
+      <label for="item-qty" id="qty-label">За подход</label>
+      <div class="stepper">
+        <button type="button" id="qty-minus" aria-label="Уменьшить">{{icon:minus}}</button>
+        <input id="item-qty" type="number" step="1" min="1" max="999" inputmode="numeric" required>
+        <button type="button" id="qty-plus" aria-label="Увеличить">{{icon:plus}}</button>
+      </div>
+    </div>
+    <p id="move-note" class="compat-note" hidden></p>
+    <div class="error" id="move-error" role="alert" hidden></div>
+    <div class="move-foot">
+      <button type="button" class="secondary" id="remove-move" title="Убрать из плана" aria-label="Убрать из плана">{{icon:bin}}</button>
+      <button class="wide-btn dark" type="submit" id="save-move">Добавить</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="apply-plan" aria-labelledby="apply-title">
+  <div class="dialog-body">
+    <div class="dialog-top"><h2 id="apply-title">На какие дни?</h2><button class="close" data-close aria-label="Закрыть">{{icon:close}}</button></div>
+    <div class="apply-daygroup" role="group" id="apply-days" aria-label="Дни недели"></div>
+    <div class="choose-group">
+      <button class="secondary" id="all-days">Вся неделя</button>
+      <button class="secondary" id="weekdays">Будни</button>
+      <button class="secondary" id="only-current"></button>
+    </div>
+    <div class="plan-summary" id="apply-summary"></div>
+    <p class="note" id="apply-note"></p>
+    <button class="wide-btn dark" id="plan-save">Сохранить</button>
+  </div>
+</dialog>

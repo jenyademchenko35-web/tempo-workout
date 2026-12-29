@@ -1,0 +1,10 @@
+<g transform="rotate(-26 98 52)" stroke-width="3.6">
+  <path d="M25 47h146v12H25Z" fill="#fff"/>
+  <rect x="34" y="33" width="17" height="41" rx="6" fill="#191a18"/>
+  <rect x="48" y="24" width="20" height="58" rx="6" fill="#c1fa58"/>
+  <rect x="145" y="33" width="17" height="41" rx="6" fill="#191a18"/>
+  <rect x="128" y="24" width="20" height="58" rx="6" fill="#c1fa58"/>
+  <path d="M55 32v39m80-39v39" stroke-width="2.5"/>
+  <path d="m87 48-5 10m15-10-5 10m15-10-5 10m15-10-5 10" stroke-width="1.9"/>
+</g>
+<path d="m57 28-8-5m16-2-4-10m71 65 8 7m-17 0 3 11"/>

@@ -1,0 +1,193 @@
+let period='week',periodFocus=today,metric='rounds',selectedBucket=null;
+function rangeFor(key,span){
+  if(span==='week'){const start=mondayOf(key);return [start,shift(start,6)];}
+  if(span==='month')return [firstOf(key),lastOf(key)];
+  return [key.slice(0,4)+'-01-01',key.slice(0,4)+'-12-31'];
+}
+const minDay=(a,b)=>a<b?a:b;
+function bucketsFor(start,end){
+  const sections=[];
+  let key=start;
+  while(key<=end){
+    let last=key;
+    if(period==='month')last=minDay(shift(mondayOf(key),6),end);
+    if(period==='year')last=lastOf(key);
+    const startNum=Number(key.slice(-2)),endNum=Number(last.slice(-2));
+    const label=period==='week'?shortWeek[weekIndex(key)]:period==='year'?tinyMonths[Number(key.slice(5,7))-1]:
+      key===last?String(startNum):startNum+'–'+endNum;
+    const tag=period==='week'?dateOnly(key):period==='year'?displayMonth(key):label+' '+genMonths[Number(key.slice(5,7))-1];
+    sections.push({start:key,end:last,label,tag,value:0,planned:0,done:0,sets:0,active:0,counts:{}});
+    key=shift(last,1);
+  }
+  return sections;
+}
+function periodName(start,end){
+  if(period==='year')return start.slice(0,4);
+  if(period==='month')return displayMonth(start);
+  const a=start.slice(0,7)===end.slice(0,7)?Number(start.slice(-2)):dateOnly(start,true);
+  return a+' – '+dateOnly(end,true,end.slice(0,4)!==today.slice(0,4));
+}
+function changePeriod(by){
+  const [start]=rangeFor(periodFocus,period);
+  let next=period==='week'?shift(start,by*7):addMonth(start,by*(period==='month'?1:12));
+  if(next>today||next<firstDay)return;
+  periodFocus=next;selectedBucket=null;drawProgress();
+}
+function metricUnit(count){
+  if(metric==='rounds')return roundWord(count);
+  if(metric==='sets')return plural(count,'подход','подхода','подходов');
+  return namesOf(metric).unit==='s'?'':' '+plural(count,'повторение','повторения','повторений');
+}
+function metricValue(value){
+  if(metric==='rounds')return roundsLabel(value);
+  if(metric==='sets')return setsLabel(value);
+  return qtyLabel(value,namesOf(metric).unit,true);
+}
+function drawProgress(){
+  const score=milestones(),[start,end]=rangeFor(periodFocus,period);
+  const groups=bucketsFor(start,end),totals={},ids=new Set();
+  for(const g of groups){
+    for(let d=g.start;d<=g.end;d=shift(d,1)){
+      const day=stats(d);
+      if(!day.off)g.planned++;
+      for(const row of day.items)ids.add(row.id);
+      if(d>today)continue;
+      if(day.sets)g.active++;
+      g.done+=day.done;g.sets+=day.sets;
+      for(const item of day.items){
+        g.counts[item.id]=(g.counts[item.id]||0)+item.amount;
+        totals[item.id]=(totals[item.id]||0)+item.amount;
+      }
+    }
+  }
+  for(const key of Object.keys(score.best))ids.add(key);
+  const variants=[['rounds','Круги'],['sets','Подходы'],...[...ids].map(id=>[id,namesOf(id).name])];
+  if(!variants.some(([key])=>key===metric))metric='rounds';
+  const selector=$('metric');
+  selector.replaceChildren(...variants.map(([id,text])=>new Option(text,id)));
+  selector.value=metric;
+  const timed=metric!=='rounds' && metric!=='sets' && namesOf(metric).unit==='s';
+  for(const s of groups)s.value=metric==='rounds'?s.done:metric==='sets'?s.sets:s.counts[metric]||0;
+  const maximum=Math.max(1,...groups.map(g=>g.value));
+  const total=sum(groups.map(g=>g.value));
+  $('period-label').textContent=periodName(start,end);
+  $('chart-prev').disabled=start<=firstDay;
+  $('chart-next').disabled=end>=today;
+  $('period-today').hidden=end>=today;
+  $('metric-total').textContent=timed?durationText(total).trim():number(total);
+  $('metric-total').classList.toggle('is-long',String($('metric-total').textContent).length>6);
+  $('metric-unit').textContent=metricUnit(total);
+  $('plot').dataset.period=period;
+  const current=groups.find(g=>g.start===selectedBucket)||groups.find(g=>g.start<=today && g.end>=today)||
+    groups.slice().reverse().find(g=>g.value>0)||groups[0];
+  const choose=group=>{
+    selectedBucket=group.start;
+    const range=group.start===today?'Сегодня':group.tag;
+    const detail=$('chart-detail');
+    detail.querySelector('span').textContent=range+' · '+(!group.planned?'выходной':metricValue(group.value));
+    detail.title=period==='week'?'Открыть тренировку':period==='year'?'Перейти к месяцу':'Перейти к неделе';
+    detail.onclick=()=>{
+      if(period==='week')changeView('day',{key:group.start});
+      else{
+        period=period==='year'?'month':'week';
+        periodFocus=group.start;selectedBucket=null;drawProgress();
+      }
+    };
+    $$('#plot button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.bucket===selectedBucket)));
+  };
+  const bars=groups.map(g=>{
+    const col=make('button','bucket');
+    const rail=make('span','bar-rail'),bar=make('span','bar-part');
+    const display=timed ? g.value>=60?Math.round(g.value/60)+'′':g.value+'″':g.value>9999?(g.value/1000).toFixed(1)+'к':g.value;
+    const label=make('span','bucket-label',g.label);
+    const val=make('span','bucket-tip',g.value?display:'');
+    bar.style.height=String(Math.max(g.value>0?4:0,g.value/maximum*100))+'%';
+    rail.append(bar);col.append(val,rail,label);
+    col.dataset.bucket=g.start;
+    col.disabled=g.start>today;
+    if(!g.planned)col.classList.add('no-plan');
+    col.title=g.tag+' · '+metricValue(g.value);
+    col.setAttribute('aria-description',g.tag+' · '+(g.planned?metricValue(g.value):'выходной'));
+    col.addEventListener('click',()=>choose(g));return col;
+  });
+  $('plot').replaceChildren(...bars);choose(current);
+  for(const btn of $$('button[data-period]'))btn.setAttribute('aria-pressed',String(btn.dataset.period===period));
+  $('best-chain').textContent=daysLabel(score.bestStreak);
+  $('best-day').textContent=number(score.bestRounds);
+  $('full-total').textContent=number(score.fullDays);
+  $('stats-awards').textContent='Достижения · '+Object.keys(score.unlocked).length+' / '+awardCatalog.length;
+  $('period-moves').textContent='Упражнение';
+  $('total-label').textContent=period==='week'?'За неделю':period==='month'?'За месяц':'За год';
+  const rows=[];
+  for(const id of ids){
+    const it=namesOf(id);
+    const row=make('div','move-columns move-stats');
+    const name=make('button','move-name');
+    name.append(exerciseArt(it.art),make('strong','',it.name));
+    name.title='Показать на графике';
+    name.addEventListener('click',()=>{metric=id;drawProgress();$('metric').focus({preventScroll:true});$('view-progress').scrollIntoView({block:'start'});});
+    const best=make('button','best-record');
+    best.disabled=!score.best[id];
+    best.append(make('strong','',qtyLabel(score.best[id]||0,it.unit)));
+    if(score.best[id]){
+      best.append(make('small','',dateOnly(score.dates[id],true,score.dates[id].slice(0,4)!==today.slice(0,4))));
+      best.title='Открыть день рекорда';
+      best.addEventListener('click',()=>changeView('day',{key:score.dates[id]}));
+    }
+    const currentPeriod=make('strong','period-value',qtyLabel(totals[id]||0,it.unit));
+    row.append(name,currentPeriod,best,make('span','all-value',qtyLabel(score.totals[id]||0,it.unit)));
+    rows.push(row);
+  }
+  if(!rows.length)rows.push(make('p','no-exercises','В этом периоде запланирован отдых.'));
+  $('progress-items').replaceChildren(...rows);
+}
+function drawMonth(){
+  const start=activeMonth,last=lastOf(start);
+  $('history-month').textContent=displayMonth(start);
+  $('prev-month').disabled=start<=firstDay;
+  $('next-month').disabled=start>=firstOf(today);
+  const days=[];
+  let rounds=0,sets=0,sessions=0;
+  for(let key=start;key<=last;key=shift(key,1)){
+    const btn=simpleDayButton(key);
+    if(key===start)btn.style.gridColumnStart=String(weekIndex(start)+1);
+    days.push(btn);
+    if(key<=today && state.days[key]){
+      const day=stats(key);
+      rounds+=day.done;sets+=day.sets;
+      if(day.sets)sessions++;
+    }
+  }
+  $('calendar').replaceChildren(...days);
+  $('month-stats').replaceChildren(...[['Дни занятий',sessions],['Круги',rounds],['Подходы',sets]].map(([label,n])=>{
+    const el=make('div');el.append(make('dt','',label),make('dd','',number(n)));return el;
+  }));
+  $('history-today').hidden=currentView==='day' && selected===today && start===firstOf(today);
+}
+function bindProgress(){
+  for(const btn of $$('[data-period]'))btn.addEventListener('click',()=>{
+    if(btn.dataset.period===period)return;
+    const [start,end]=rangeFor(periodFocus,period);
+    periodFocus=today>=start && today<=end?today:selectedBucket||periodFocus;
+    period=btn.dataset.period;selectedBucket=null;drawProgress();
+  });
+  $('metric').addEventListener('change',e=>{metric=e.target.value;drawProgress();});
+  $('chart-prev').addEventListener('click',()=>changePeriod(-1));
+  $('chart-next').addEventListener('click',()=>changePeriod(1));
+  $('period-today').addEventListener('click',()=>{periodFocus=today;selectedBucket=null;drawProgress();});
+  $('stats-to-hero').addEventListener('click',()=>changeView('hero',{awards:true}));
+  $('open-history').addEventListener('click',()=>{
+    sync();
+    activeMonth=currentView==='progress'?firstOf(minDay(today,periodFocus)):currentView==='day'?firstOf(selected):firstOf(today);
+    drawMonth();openPanel('history');
+  });
+  for (const [id,by] of [['prev-month',-1],['next-month',1]])$(id).addEventListener('click',()=>{
+    const month=addMonth(activeMonth,by);
+    if(month>=firstDay && month<=today){activeMonth=month;drawMonth();}
+  });
+  $('calendar').addEventListener('click',e=>{
+    const button=e.target.closest('button[data-day]');
+    if(button&&!button.disabled){$('history').close();changeView('day',{key:button.dataset.day});}
+  });
+  $('history-today').addEventListener('click',()=>{$('history').close();changeView('day');});
+}

@@ -1,0 +1,114 @@
+<dialog id="history" aria-labelledby="history-heading">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="history-heading">История</h2>
+      <button type="button" class="close" data-close aria-label="Закрыть историю">{{icon:close}}</button>
+    </div>
+    <div class="months">
+      <button type="button" id="prev-month" class="arrow" aria-label="Предыдущий месяц">{{icon:prev}}</button>
+      <h3 id="history-month" aria-live="polite"></h3>
+      <button type="button" id="next-month" class="arrow" aria-label="Следующий месяц">{{icon:next}}</button>
+    </div>
+    <div class="calendar-labels" aria-hidden="true">
+      <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+    </div>
+    <div class="calendar" id="calendar" role="group" aria-labelledby="history-month"></div>
+    <div class="legend">
+      <span><i class="full-marker"></i>Цель достигнута</span>
+      <span><i class="some-marker"></i>Частично</span>
+    </div>
+    <div class="history-stats">
+      <h3>За месяц</h3>
+      <dl class="stats" id="month-stats"></dl>
+    </div>
+    <button class="wide-btn dark" type="button" id="history-today">К сегодняшней тренировке</button>
+  </div>
+</dialog>
+
+<dialog id="settings" aria-labelledby="settings-heading">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="settings-heading">Настройки</h2>
+      <button class="close" data-close aria-label="Закрыть настройки">{{icon:close}}</button>
+    </div>
+    <button class="setting-link" id="settings-plan">{{icon:plan}}План недели{{icon:next}}</button>
+    <label class="toggle setting-link">{{icon:sound}}Сигнал таймера<input type="checkbox" role="switch" id="timer-audio"><span></span></label>
+    <div class="backup-box">
+      <h3>Резервная копия</h3>
+      <p class="note" id="location-note">Данные хранятся в этом браузере. Для переноса на другое устройство сохрани копию и загрузи её там.</p>
+      <div class="backup-line">
+        <button class="secondary" id="export">{{icon:export}}Сохранить копию</button>
+        <button class="secondary" id="import">{{icon:import}}Загрузить</button>
+      </div>
+      <p class="compat-note">Подходят копии из обеих версий «Темпа».</p>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+      <div class="error" id="file-error" role="alert" hidden></div>
+    </div>
+  </div>
+</dialog><dialog id="restore" aria-labelledby="restore-heading">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="restore-heading">Загрузить копию?</h2>
+      <button type="button" class="close" data-close aria-label="Закрыть">{{icon:close}}</button>
+    </div>
+    <p id="restore-count"></p>
+    <p class="note">Копия заменит текущий план, историю и героя в «Темпе 2». Можно сначала сохранить копию своих данных.</p>
+    <button type="button" class="wide-btn secondary" id="export-before">Сохранить текущие данные</button>
+    <button type="button" class="wide-btn dark" id="confirm-load">Заменить данные</button>
+  </div>
+</dialog>
+
+<dialog id="timer" aria-labelledby="timer-heading">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="timer-heading">Таймер отдыха</h2>
+      <button type="button" class="close" data-close aria-label="Свернуть таймер">{{icon:close}}</button>
+    </div>
+    <div class="timer-dial" id="dial">
+      <svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="94" fill="none" stroke="#eceee8" stroke-width="8"/>
+        <circle id="countdown" pathLength="100" cx="100" cy="100" r="94" fill="none" stroke="#a2e036" stroke-linecap="round" stroke-width="8" stroke-dasharray="100" transform="rotate(-90 100 100)"/>
+      </svg>
+      <span role="timer" id="timer-display">01:00</span>
+    </div>
+    <div class="time-picks" role="group" aria-label="Длительность отдыха">
+      <button type="button" data-seconds="30">0:30</button>
+      <button type="button" data-seconds="60" aria-pressed="true">1:00</button>
+      <button type="button" data-seconds="90">1:30</button>
+      <button type="button" data-seconds="120">2:00</button>
+    </div>
+    <div class="timer-actions">
+      <button type="button" class="wide-btn dark" id="timer-start">Старт</button>
+      <button type="button" class="wide-btn secondary" id="timer-reset" aria-label="Сбросить таймер" title="Сбросить таймер">{{icon:restart}}</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="rename" aria-labelledby="rename-title">
+  <form class="dialog-body" id="rename-form">
+    <div class="dialog-top"><h2 id="rename-title">Имя героя</h2><button class="close" type="button" data-close aria-label="Закрыть">{{icon:close}}</button></div>
+    <input class="text-field" id="name-input" type="text" aria-label="Имя героя" placeholder="Например, Темп" maxlength="24" autocomplete="off" required>
+    <button class="wide-btn dark" type="submit">Сохранить</button>
+  </form>
+</dialog>
+<dialog id="about-level" aria-labelledby="level-title">
+  <div class="dialog-body">
+    <div class="dialog-top"><h2 id="level-title">Как растёт герой</h2><button class="close" data-close aria-label="Закрыть">{{icon:close}}</button></div>
+    <div class="explain"><div><strong>+10 XP</strong><span>За каждый подход</span></div><div><strong>+25 XP</strong><span>За весь план дня</span></div></div>
+    <p class="note" id="experience-example"></p>
+    <h3>Серия</h3>
+    <p class="note">Заверши все круги в запланированный день, чтобы продлить серию. Выходные её не прерывают.</p>
+    <h3>Облики и достижения</h3>
+    <p class="note">Новые облики открываются с уровнем. Нажми на награду, чтобы узнать её условие. Если исправишь отметку, опыт и награды пересчитаются.</p>
+    <button class="wide-btn dark" data-close>Понятно</button>
+  </div>
+</dialog>
+<dialog id="award-info" aria-labelledby="award-title">
+  <div class="dialog-body">
+    <div class="dialog-top"><h2>Достижение</h2><button class="close" data-close aria-label="Закрыть">{{icon:close}}</button></div>
+    <div class="award-preview" id="award-picture"></div>
+    <h3 id="award-title"></h3>
+    <p class="note" id="award-desc"></p>
+    <div id="award-status"></div>
+    <button class="wide-btn dark" data-close>Готово</button>
+  </div>
+</dialog>

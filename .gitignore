@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+tracker.html
+*.json
+*.log
+*.zip
+node_modules/
+.env*

@@ -1,0 +1,38 @@
+<g class="gear face-speed" stroke="#101110" stroke-width="3">
+  <path d="M225 96q17 3 26 6m-9-6 7 11 4 9q13 13 32 2l9-15 6 2 4 12q14 10 29-3l7-21c-15-3-31 1-44 4q-31-6-54-1Z" fill="#121412"/>
+  <path d="m254 114 12-15 7 1-15 17zm11 4 13-17h4l-13 18zm42-5 10-15 6-1-12 17zm7 2 13-18h4l-12 17Z" fill="#eff3ed" stroke="none"/>
+  <path d="M218 93q10-2 26 5" stroke-width="6"/>
+</g>
+<g class="gear face-phones">
+  <path d="M196 113C169-8 353 3 347 109" stroke-width="17" stroke="#101110"/>
+  <path d="M196 113C169-8 353 3 347 109" stroke-width="9" stroke="#fefefa"/>
+  <path d="M341 92q17-2 16 22t-16 21q-10-12 0-43Z" fill="#151714"/>
+  <rect x="187" y="93" width="38" height="51" rx="14" fill="#fdfdfa" transform="rotate(-10 203 112)" stroke-width="4"/>
+  <path d="M205 94q15-1 16 8l5 22q3 14-9 16" stroke="#101110" stroke-width="7"/>
+  <path d="m195 115 7-10-1 8 7-1-9 14 2-10Z" fill="#171816" stroke-width="1.7"/>
+</g>
+<g class="gear face-cap" stroke-width="4">
+  <path d="M191 82q3-58 72-61 61-1 78 52-56-14-150 9Z" fill="#fdfdfa"/>
+  <path d="M244 24c-26 8-35 22-38 54l-14 3q5-47 52-57Z" fill="#151815"/>
+  <path d="M261 22q-18 17-11 47m23-47q39 9 44 45" stroke-width="2.5"/>
+  <path d="M240 73c49-15 106-11 140 7q-25 16-75 3l-67 1c-12 0-11-7 2-11Z" fill="#1e2523"/>
+  <path d="m267 38 8 1 4 9-9 8h-7l10-9Zm12 0h8l5 9-9 9h-8l9-9Z" fill="#161815" stroke="none"/>
+</g>
+<g class="gear face-crown" stroke-width="4">
+  <path d="M228 61 213 19l30 17 20-30 20 29 28-18-6 41q-39-5-77 3Z" fill="#ffb629"/>
+  <path d="m224 50 80-3-2 11q-40-4-74 3Z" fill="#fff7ca"/>
+  <path d="m262 23 7 10-7 8-7-8Z" fill="#ff7954" stroke-width="2.5"/>
+  <path d="m241 45-16-16 7 16Z" fill="#ffe37e" stroke="none"/>
+  <g fill="#fff4b1" stroke-width="3"><circle cx="213" cy="19" r="5.6"/><circle cx="263" cy="6" r="5.6"/><circle cx="312" cy="16" r="5.6"/></g>
+</g>
+<g class="gear face-cosmos">
+  <path d="M191 148a86 86 0 1 1 113 43" stroke="#121310" stroke-width="12"/>
+  <path d="M191 148a86 86 0 1 1 113 43" stroke="#fafff5" stroke-width="6"/>
+  <path d="M217 86q66-11 120 2c14 39-2 49-21 38q-17-12-34-4-46 19-60-8Z" stroke-width="4" fill="#272440"/>
+  <path d="m253 121 20-31 14 1-19 27Zm21-7 15-23 5 1-12 19Zm40 0 13-22 8 1-13 25Z" fill="#a2c6fc" stroke="none"/>
+  <path d="M242 104q8-1 9-10 1 9 9 10-8 2-9 11-2-9-9-11Zm56-2q7-1 7-8 1 7 8 8-7 1-8 8-1-7-7-8Z" stroke="none" fill="#fff"/>
+  <rect x="186" y="87" width="28" height="43" rx="11" fill="#f8f8f5"/>
+  <path d="M199 88 190 44" stroke-width="4"/>
+  <circle cx="190" cy="44" r="8" fill="#77ebef"/>
+  <path d="M195 100h9m-8 6h9m-8 6h9" stroke-width="2"/>
+</g>

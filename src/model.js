@@ -1,0 +1,247 @@
+const $ = id=> document.getElementById(id);
+const $$ = (selector,root=document)=>[...root.querySelectorAll(selector)];
+const make = (name,cls,value) => {
+  const el=document.createElement(name);
+  if (cls) el.className=cls;
+  if (value!==undefined) el.textContent=value;
+  return el;
+};
+const copy = value=>JSON.parse(JSON.stringify(value));
+const clamp = (x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+const two = n=>String(n).padStart(2,'0');
+const dayKey = date=>[date.getFullYear(),two(date.getMonth()+1),two(date.getDate())].join('-');
+const newDay = ()=>dayKey(new Date());
+const asDate = key=>{
+  const [y,m,d]=key.split('-').map(Number);
+  return new Date(y,m-1,d,12);
+};
+const shift = (key,n)=>{
+  const d=asDate(key); d.setDate(d.getDate()+n);return dayKey(d);
+};
+const weekIndex = key=>(asDate(key).getDay()+6)%7;
+const mondayOf = key=>shift(key,-weekIndex(key));
+const firstOf = key=>key.slice(0,7)+'-01';
+const addMonth = (key,step)=>{
+  const date=asDate(firstOf(key)); date.setMonth(date.getMonth()+step); return dayKey(date);
+};
+const lastOf = key=>shift(addMonth(key,1),-1);
+const cap = str=>str[0].toUpperCase()+str.slice(1);
+const weekdays=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+const shortWeek = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const months=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const genMonths=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const tinyMonths=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const dateOnly=(key,short=false,includeYear=false)=>Number(key.slice(-2))+' '+(short?tinyMonths:genMonths)[Number(key.slice(5,7))-1]+(includeYear?' '+key.slice(0,4):'');
+const displayDay=(key,withYear=true)=>weekdays[weekIndex(key)]+', '+dateOnly(key,false,withYear);
+const displayMonth=key=>months[Number(key.slice(5,7))-1]+' '+key.slice(0,4);
+const plural=(n,one,few,many)=>n%100>=11 && n%100<=14?many:n%10===1?one:n%10>=2 && n%10<=4?few:many;
+const number=n=>n.toLocaleString('ru-RU');
+const setsLabel=n=>number(n)+' '+plural(n,'подход','подхода','подходов');
+const roundWord=n=>plural(n,'круг','круга','кругов');
+const roundsLabel=n=>number(n)+' '+roundWord(n);
+const daysLabel=n=>number(n)+' '+plural(n,'день','дня','дней');
+const movesLabel=n=>number(n)+' '+plural(n,'упражнение','упражнения','упражнений');
+const timeText=s=>two(Math.floor(s/60))+':'+two(s%60);
+const durationText=s=>s<60 ? s+' с' : (s>=3600?Math.floor(s/3600)+' ч ':'')+
+ (Math.floor(s%3600/60)?Math.floor(s%3600/60)+' мин ':'')+(s%60?s%60+' с':'');
+const qtyLabel=(n,unit,verbose=false)=>unit==='s'?durationText(n).trim():number(n)+(verbose?' '+plural(n,'раз','раза','раз'):'');
+const sum = row=>row.reduce((a,b)=>a+b,0);
+const firstDay='1900-01-01';
+const MAX_ITEMS=12, MAX_ROUNDS=20;
+const defaults={
+  push:{name:'Отжимания',art:'push',unit:'rep',qty:20},
+  abs:{name:'Пресс',art:'abs',unit:'rep',qty:10},
+  squat:{name:'Приседания',art:'squat',unit:'rep',qty:15},
+  plank:{name:'Планка',art:'plank',unit:'s',qty:30},
+  lunge:{name:'Выпады',art:'lunge',unit:'rep',qty:12},
+  pull:{name:'Подтягивания',art:'pull',unit:'rep',qty:5},
+  jack:{name:'Прыжки',art:'jack',unit:'s',qty:30},
+  bridge:{name:'Ягодичный мост',art:'bridge',unit:'rep',qty:15}
+};
+const arts=[...Object.keys(defaults),'dumbbell','stopwatch'];
+const looks=[
+  {id:'base',title:'Классика',level:1,color:'#c1fa58',trim:'#fdfefa'},
+  {id:'sky',title:'Волна',level:1,color:'#72deff',trim:'#fcffff'},
+  {id:'speed',title:'Турбо',level:2,color:'#ffae59',trim:'#fffaf3'},
+  {id:'phones',title:'Ритм',level:3,color:'#c5a6ff',trim:'#ffffff'},
+  {id:'cap',title:'Капитан',level:5,color:'#96efcc',trim:'#fffefa'},
+  {id:'crown',title:'Чемпион',level:8,color:'#ffde54',trim:'#fff9da'},
+  {id:'cosmos',title:'Космос',level:12,color:'#ffa3da',trim:'#fffefa'}
+];
+const stock=(n=5,p=20,a=10,rest=60)=>({rounds:n,rest,off:false,items:[{id:'push',qty:p},{id:'abs',qty:a}]});
+const standard=stock();
+const makeState=()=>({format:'temp-2',rules:{},days:{},custom:{},hero:{name:'Темп',look:'auto'},rest:60,sound:true});
+let state=makeState();
+let today=newDay(), selected=today, currentView='day', activeMonth=firstOf(today);
+let undoStack=[];
+const namesOf=(id,source=state)=>Object.hasOwn(defaults,id)?defaults[id]:source.custom[id];
+const qtyMax=unit=>unit==='s'?3600:999;
+const scheduleCache=new WeakMap();
+function timeline(source){
+  if (!scheduleCache.has(source.rules)){
+    const index=Array.from({length:7},()=>[]);
+    for (const date of Object.keys(source.rules).sort()){
+      for(const [d,plan] of Object.entries(source.rules[date])) index[Number(d)].push({date,plan});
+    }
+    scheduleCache.set(source.rules,index);
+  }
+  return scheduleCache.get(source.rules);
+}
+function planOn(key,source=state,weekday=weekIndex(key)){
+  const changes=timeline(source)[weekday];
+  let low=0, high=changes.length;
+  while(low<high){
+    const mid=(low+high)>>>1;
+    if(changes[mid].date<=key) low=mid+1; else high=mid;
+  }
+  return low ? changes[low-1].plan : standard;
+}
+function stats(key,source=state){
+  const plan=planOn(key,source),record=source.days[key]||{};
+  const items=plan.off?[]:plan.items.map(({id,qty})=>{
+    const row=record[id]||[],n=row.length,amount=sum(row),limit=amount+(plan.rounds-n)*qty;
+    return {...namesOf(id,source),id,qty,row,n,amount,limit};
+  });
+  const n=plan.off?0:plan.rounds;
+  const counts=items.map(item=>item.n);
+  const sets=sum(counts),total=n*items.length,finished=!!total && sets===total;
+  const done=items.length?Math.min(...counts):0;
+  const pending=items.filter(item=>item.n===done && done<n);
+  const percent=finished?100:total?Math.min(99,Math.round(100*sets/total)):0;
+  return {key,plan,record,items,n,counts,sets,total,finished,done,pending,percent,off:plan.off};
+}
+const validDay=key=>/^\d{4}-\d{2}-\d{2}$/.test(key) && key>=firstDay && dayKey(asDate(key))===key;
+const whole=(v,max,min=1)=>Number.isInteger(v) && v>=min && v<=max;
+const object=v=>!!v && typeof v==='object' && !Array.isArray(v);
+const tidyText=(s,max)=>typeof s==='string' && s.trim().length>0 && s.length<=max && !/[\x00-\x1f\x7f]/.test(s);
+const validArt=art=>arts.includes(art);
+const validCustomId=id=>/^u[a-z0-9]{6,30}$/.test(id);
+function check(ok){if(!ok) throw Error('Некорректная копия');}
+function classic(raw){
+  const legacy=JSON.parse(raw);
+  check(legacy.format==='temp-1' && object(legacy.plans) && object(legacy.days) && [30,60,90,120].includes(legacy.rest));
+  const result=makeState();
+  result.rest=legacy.rest;
+  for(const [date,values] of Object.entries(legacy.plans)){
+    check(validDay(date) && Array.isArray(values) && values.length===3 && values.every((v,i)=>whole(v,i?999:20)));
+    const day=stock(...values,legacy.rest);
+    result.rules[date]=Object.fromEntries(shortWeek.map((_,i)=>[i,copy(day)]));
+  }
+  for(const [key,record] of Object.entries(legacy.days)){
+    check(validDay(key) && Array.isArray(record) && record.length===2);
+    const plan=planOn(key,result);
+    check(record.every(r=>Array.isArray(r) && r.length<=plan.rounds && r.every(v=>whole(v,999))));
+    const [push,abs]=record;
+    if(push.length||abs.length)result.days[key]={...(push.length?{push}:{}),...(abs.length?{abs}:{})};
+  }
+  return result;
+}
+function validatePlan(plan,source){
+  check(object(plan) && whole(plan.rounds,MAX_ROUNDS) && whole(plan.rest,600,0) && typeof plan.off==='boolean' &&
+        Array.isArray(plan.items) && whole(plan.items.length,MAX_ITEMS));
+  const used=new Set();
+  const items=plan.items.map(item=>{
+    check(object(item) && typeof item.id==='string' && (Object.hasOwn(defaults,item.id)||Object.hasOwn(source.custom,item.id)));
+    check(!used.has(item.id) && whole(item.qty,qtyMax(namesOf(item.id,source).unit)));
+    used.add(item.id);return {id:item.id,qty:item.qty};
+  });
+  return {rounds:plan.rounds,off:plan.off,rest:plan.rest,items};
+}
+function decode(raw){
+  const file=JSON.parse(raw);
+  check(object(file));
+  if (file.format==='temp-1') return classic(raw);
+  check(file.format==='temp-2' && object(file.rules) && object(file.days) && object(file.custom) && object(file.hero));
+  check([30,60,90,120].includes(file.rest) && typeof file.sound==='boolean' && tidyText(file.hero.name,24));
+  check(file.hero.look==='auto'||looks.some(l=>l.id===file.hero.look));
+  const data=makeState();
+  data.hero={name:file.hero.name.trim(),look:file.hero.look};data.sound=file.sound;data.rest=file.rest;
+  for(const [id,item] of Object.entries(file.custom)){
+    check(validCustomId(id) && object(item) && tidyText(item.name,36) && validArt(item.art) &&
+      ['rep','s'].includes(item.unit) && whole(item.qty,qtyMax(item.unit)));
+    data.custom[id]={name:item.name.trim(),art:item.art,unit:item.unit,qty:item.qty};
+  }
+  for(const [key,changes] of Object.entries(file.rules)){
+    check(validDay(key) && object(changes));
+    data.rules[key]={};
+    for(const [index,plan] of Object.entries(changes)){
+      check(/^[0-6]$/.test(index));
+      data.rules[key][index]=validatePlan(plan,data);
+    }
+  }
+  for(const [key,record] of Object.entries(file.days)){
+    check(validDay(key) && object(record));
+    const plan=planOn(key,data);
+    check(!plan.off);
+    const newRecord={};
+    for(const [id,row] of Object.entries(record)){
+      check(plan.items.some(it=>it.id===id) && Array.isArray(row) && row.length<=plan.rounds);
+      check(row.every(v=>whole(v,qtyMax(namesOf(id,data).unit))));
+      if(row.length)newRecord[id]=row;
+    }
+    if(Object.keys(newRecord).length)data.days[key]=newRecord;
+  }
+  return data;
+}
+// Experience is derived from saved sets. Correcting a mistake never awards duplicate points.
+const baseXP=level=>100*(level-1)+25*(level-1)*(level-2)/2;
+function levelFor(xp){
+  let level=1;
+  while(baseXP(level+1)<=xp)level++;
+  return level;
+}
+const awardCatalog=[
+  {id:'go',name:'Старт',desc:'Отметь первый подход',goal:1,key:'sets',icon:'bolt'},
+  {id:'done',name:'Первый финиш',desc:'Выполни план дня целиком',goal:1,key:'fullDays',icon:'flag'},
+  {id:'five',name:'Дай пять',desc:'Заверши 5 кругов за всё время',goal:5,key:'rounds',icon:'hand'},
+  {id:'mix',name:'Универсал',desc:'Попробуй 3 разных упражнения',goal:3,key:'variety',icon:'mix'},
+  {id:'chain',name:'В ритме',desc:'Выполни план 3 тренировочных дня подряд',goal:3,key:'bestStreak',icon:'fire'},
+  {id:'hundred',name:'Сотня',desc:'Сделай 100 повторений за всё время',goal:100,key:'reps',icon:'hundred'},
+  {id:'week',name:'Великолепная семёрка',desc:'Заверши 7 тренировочных дней',goal:7,key:'fullDays',icon:'medal'},
+  {id:'orbit',name:'На орбите',desc:'Заверши 50 кругов за всё время',goal:50,key:'rounds',icon:'planet'},
+  {id:'champ',name:'Чемпион',desc:'Выполни план 30 дней за всё время',goal:30,key:'fullDays',icon:'cup'}
+];
+function hasTraining(from,before){
+  if(!from||from>=before) return false;
+  for(let key=from;key<before;key=shift(key,1)) if(!planOn(key).off) return true;
+  return false;
+}
+let summaryMemo=null;
+function invalidateSummary(){summaryMemo=null;}
+function milestones(){
+  if(summaryMemo && summaryMemo.date===today)return summaryMemo;
+  const score={date:today,sets:0,rounds:0,reps:0,seconds:0,fullDays:0,activeDays:0,variety:0,streak:0,bestStreak:0,bestRounds:0,
+    days:[],totals:{},best:{},dates:{},unlocked:{},xp:0};
+  let lastWin=null;
+  for(const key of Object.keys(state.days).sort()){
+    if(key>today) break;
+    const day=stats(key);
+    if(!day.sets)continue;
+    score.days.push(key);
+    score.activeDays++;
+    score.sets+=day.sets;
+    score.rounds+=day.done;
+    if(day.done>score.bestRounds){score.bestRounds=day.done;score.dates.rounds=key;}
+    for(const it of day.items){
+      if(!it.amount)continue;
+      score.totals[it.id]=(score.totals[it.id]||0)+it.amount;
+      if(it.unit==='s')score.seconds+=it.amount;
+      else score.reps+=it.amount;
+      if(it.amount>(score.best[it.id]||0)){score.best[it.id]=it.amount;score.dates[it.id]=key;}
+    }
+    score.variety=Object.keys(score.totals).length;
+    if(day.finished){
+      score.fullDays++;
+      score.streak=lastWin && !hasTraining(shift(lastWin,1),key)?score.streak+1:1;
+      lastWin=key;
+      if(score.streak>score.bestStreak){score.bestStreak=score.streak;score.dates.streak=key;}
+    }
+    for(const a of awardCatalog) if(!score.unlocked[a.id] && score[a.key]>=a.goal)score.unlocked[a.id]=key;
+  }
+  if(lastWin && hasTraining(shift(lastWin,1),today))score.streak=0;
+  score.xp=score.sets*10+score.fullDays*25;
+  score.level=levelFor(score.xp);
+  score.look=[...looks].reverse().find(l=>l.level<=score.level && (state.hero.look===l.id ||
+    (state.hero.look==='auto' && l.id!=='sky')))||looks[0];
+  return summaryMemo=score;
+}

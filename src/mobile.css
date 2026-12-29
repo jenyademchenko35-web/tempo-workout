@@ -1,0 +1,400 @@
+@media(max-width:760px){
+  html{scroll-padding-bottom:95px}
+  .shell{width:min(calc(100% - 40px),580px);padding-bottom:calc(95px + env(safe-area-inset-bottom))}
+  .masthead{display:flex;justify-content:space-between}
+  .toolbar{gap:7px}
+  .toolbar .tool:not(.ticking):not(.rang){width:44px}
+  .toolbar .tool .icon{width:21px;height:21px}
+  #open-timer.ticking,#open-timer.rang{font-size:14px;gap:6px;padding:0 12px}
+  .tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:max(9px,env(safe-area-inset-bottom));width:min(calc(100% - 26px),572px);border:1px solid #e1e4dc;box-shadow:0px 7px 24px #1721091a,0 1px 5px #1721090a;padding:5px;border-radius:26px;z-index:31;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+  .tabs button{flex-direction:column;justify-content:center;height:51px;gap:3px;padding:0 3px;border-radius:21px;font-size:12px;line-height:1.16;font-weight:550;min-width:0;letter-spacing:-.01em}
+  .tabs .icon{width:20px;height:20px}
+  .new-badge{top:6px;right:calc(50% - 17px)}
+  .snack{bottom:calc(84px + env(safe-area-inset-bottom));font-size:14px;max-width:92vw}
+  .head-row{margin:25px 0 18px;gap:12px}
+  .subtitle{font-size:15px;margin-top:7px}
+  .paper{padding:20px 21px}
+  .paper h2{font-size:23px}
+  #hero .goal-box{width:54%;min-width:0}
+  #hero .hero-actions{gap:8px;margin-top:18px}
+  #hero .cta,.guide-launch{min-width:0;gap:5px;padding-inline:6px;font-size:14px;height:46px}
+  .guide-launch .icon,#hero .cta .icon{width:16px;height:16px}
+  #hero .goal-line{gap:7px;min-height:18px}
+  #hero .undo{height:40px;width:40px;min-width:0;margin:-11px -6px;border:0}
+  #hero .undo span{display:none}
+  #hero .undo .icon{width:18px;height:18px}
+  #hero.off{min-height:200px}
+  #hero .off-card h2{font-size:36px;margin-block:18px 6px}
+  #hero .off-card .cta{margin-top:19px;padding-inline:18px;font-size:15px}
+  #hero .off-card p{font-size:15px}
+  .exercise-info h2{font-size:23px}
+  .exercises.solo .exercise{grid-column:span 1}
+  .exercise .totals.extra{font-size:24px}
+  .plan-preview{font-size:14px;padding-inline:14px;gap:6px;min-height:42px}
+  .plan-preview .icon{width:19px;height:19px}
+  .planner-grid{grid-template-columns:1fr}
+  .schedule-panel{padding:0;background:none;border:0;box-shadow:none}
+  .schedule-panel h2{display:none}
+  .schedule-list{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+  .schedule-day{flex-direction:column;justify-content:center;min-width:0;padding:0;gap:6px;height:66px;background:white;border-radius:16px}
+  .schedule-day .day-name{display:none}
+  .schedule-day .day-short{display:block;font-size:16px;font-weight:640}
+  .schedule-day small{font-size:12px;letter-spacing:-.02em}
+  .editor-panel{padding-block:14px 20px}
+  .editor-heading{margin-bottom:13px}
+  .routine-item{grid-template-columns:80px minmax(0,1fr) auto 22px}
+  .edit-row{min-height:70px}
+  .control-group{gap:6px}
+  .control-group label{font-size:14px}
+  .control-group .stepper button{width:44px;height:44px}
+  .control-group .stepper input{height:44px}
+  .editor-foot{margin-top:15px;padding-top:15px}
+  .editor-foot>span{font-size:14px;line-height:1.3}
+  .editor-foot .wide-btn{height:46px}
+  .action-small{width:44px;height:44px}
+  .insights{grid-template-columns:minmax(0,1fr)}
+  .stats-by-move{grid-column:1;order:3}
+  .activity{padding:16px 19px}
+  .progress-heading{flex-wrap:wrap}
+  .segmented button{padding-inline:13px;font-size:14px}
+  .picker .arrow{width:41px;height:41px}
+  .picker{gap:5px}
+  .picker h2{font-size:16px;min-width:102px}
+  .chart-number{margin:17px 0 8px}
+  #metric-total{font-size:39px}
+  #metric-unit{font-size:18px}
+  #plot{min-height:142px}
+  .bar-rail{min-height:96px;border-radius:9px}
+  .chart-detail{padding-top:12px}
+  .personal{padding:20px}
+  .personal h2{font-size:24px}
+  .personal-caption{margin-top:4px}
+  .personal .podium{width:100px;right:20px;top:3px}
+  .record-list{margin:14px 0 15px}
+  .record-list div{min-height:45px}
+  .record-list dt{font-size:15px}
+  .record-list dd{font-size:18px}
+  .open-awards{min-height:45px}
+  .move-columns{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:7px}
+  .move-headings{margin-top:9px;font-size:13px;line-height:1.2}
+  .move-stats{font-size:15px;min-height:65px}
+  .move-name .exercise-art{display:none}
+  .move-name strong{font-size:15px}
+  .best-record{font-size:15px}
+  .stats-by-move{padding:13px 20px 7px}
+  .profile-banner{min-height:0;padding:24px}
+  .hero-level #level-number{font-size:13px;padding:7px 10px}
+  #xp-total{font-size:14px}
+  .pet-name{margin:13px 0 15px;gap:10px}
+  .pet-name h2{font-size:42px}
+  .pet-name .long-name{font-size:30px}
+  .pet-name .longest-name{font-size:25px}
+  #xp-caption{font-size:14px}
+  #streak{font-size:16px;margin-top:15px}
+  .closet{padding-block:13px 18px}
+  .looks{grid-template-columns:repeat(8,minmax(0,1fr));gap:15px 11px;margin-top:13px}
+  .look-picture{height:91px}
+  .looks .look{grid-column:span 2}
+  .looks .look:nth-child(5){grid-column:2 / span 2}
+  .look-picture .icon{right:4px;top:5px}
+  .look-picture .head-art{width:84px}
+  .awards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .medallion{padding:12px;gap:10px;min-height:85px}
+  .medallion>.icon{display:none}
+  .medal-copy strong{font-size:15px}
+  .disc{width:56px;height:56px}
+  .medal-copy small{font-size:13px}
+}
+@media(min-width:541px) and (max-width:600px){
+  #hero .goal-box{width:57%}
+  #hero .hero-actions{gap:7px}
+  #hero .cta,.guide-launch{font-size:13px;padding-inline:3px}
+  #hero .day-progress{max-width:91%}
+  #hero .hero-art{right:-2.5%;width:51%}
+}
+@media(max-width:540px){
+  .shell{width:calc(100% - 32px);padding-bottom:calc(89px + env(safe-area-inset-bottom))}
+  .head-row{margin:22px 0 17px;gap:8px}
+  .subtitle{font-size:14px;line-height:1.3}
+  .toolbar{gap:6px}
+  .paper{padding:16px 18px}
+  .paper h2{font-size:22px}
+  .plan-preview{padding:0 13px;font-size:14px}
+  #hero .goal-box{width:100%}
+  #hero .goal-line{width:49%;min-height:18px;gap:2px}
+  #hero .goal-line .goal-name{white-space:nowrap;gap:5px}
+  #hero .goal-line:has(.undo:not([hidden])) .goal-name .icon{display:none}
+  #hero .cta,.guide-launch{font-size:14.5px;gap:5px;height:45px;padding:0 7px}
+  #hero .cta .icon{width:17px;height:17px}
+  #hero .hero-actions{margin-top:17px}
+  #hero .undo{width:38px;height:39px}
+  #hero .off-card h2{font-size:28px;margin-block:14px 7px}
+  #hero .off-card p{max-width:52%;font-size:13px;line-height:1.3}
+  #hero .off-card .cta{width:100%;margin-top:25px;font-size:15px}
+  #hero.off{min-height:0}
+  #hero.off:has(#off-to-plan[hidden]) .hero-art{height:100%}
+  .exercise h2{font-size:22px}
+  .exercise .totals.extra{font-size:21px;gap:4px}
+  .exercise.timed-card .add:not(:disabled){font-size:16px;gap:3px}
+  .schedule-list{gap:4px}
+  .schedule-day{height:59px;gap:5px;border-radius:15px}
+  .schedule-day .day-short{font-size:15px}
+  .schedule-day small{font-size:11.5px}
+  #open-overview{width:44px;height:44px;min-height:44px}
+  #open-overview span{display:none}
+  #open-overview .icon{width:21px;height:21px}
+  .editor-panel{padding:13px 17px 17px}
+  .editor-heading{margin-bottom:9px}
+  .editor-heading h2{font-size:22px}
+  .toggle{font-size:14px;gap:9px}
+  .plan-controls{border-radius:16px;gap:5px;padding:12px 8px 10px}
+  .control-group+.control-group{padding-left:5px}
+  .list-heading{margin-top:8px}
+  .list-heading h3{font-size:17px}
+  .routine-item{grid-template-columns:59px minmax(0,1fr) auto 21px;gap:8px;min-height:60px}
+  .routine-item strong{font-size:15px}
+  .routine-item>span{font-size:14px}
+  .routine-item>.icon{width:16px;height:16px}
+  .routine-item:disabled{grid-template-columns:minmax(0,1fr) auto;margin-right:8px}
+  .routine-item:disabled .exercise-art{display:none}
+  .edit-row{min-height:63px}
+  .add-item{font-size:14px;height:46px}
+  .editor-foot{gap:8px}
+  .editor-foot button{font-size:14px;gap:6px}
+  .editor-foot span{font-size:13px}
+  .art-picker{font-size:15px}
+  .apply-daygroup{gap:4px}
+  .apply-daygroup button{height:46px;font-size:15px}
+  .choose-group button{min-height:44px;font-size:13px;padding-inline:11px}
+  .choose-group{gap:6px}
+  #week-overview .preview-day,.library-item{gap:9px}
+  .library-item .exercise-art{max-width:74px}
+  .preview-day strong,.library-item strong{font-size:15px}
+  .preview-day small,.library-item small{font-size:13px}
+  .progress-heading .segmented{width:100%}
+  .progress-heading{flex-direction:column;align-items:flex-start;gap:15px;margin-bottom:12px}
+  .segmented button{min-height:40px}
+  .activity{padding:14px 16px}
+  .chart-toolbar{gap:8px}
+  .picker{gap:4px}
+  .picker h2{font-size:15px;min-width:0;letter-spacing:-.02em}
+  .picker .arrow{width:34px;height:38px}
+  .metric-select{max-width:37%;min-width:0}
+  .metric-select select{height:42px;font-size:14px;padding:0 25px 0 12px}
+  .metric-select .icon{width:15px;right:7px}
+  #metric-total{font-size:36px}
+  #metric-total.is-long{font-size:28px}
+  #metric-unit{font-size:17px}
+  #plot{min-height:128px;gap:3px}
+  #plot .bar-rail{min-height:86px}
+  .bucket-tip{font-size:13px}
+  #plot[data-period=year]{gap:0}
+  #plot[data-period=year] .bucket-tip{font-size:11px}
+  #plot[data-period=year] .bucket-label{font-size:11px}
+  #plot[data-period=year] .bar-rail{width:65%}
+  .chart-detail{font-size:14px}
+  .stats-by-move{padding:11px 16px 6px}
+  .stats-by-move header h2{font-size:20px}
+  .stats-by-move .tiny-link{font-size:13px;width:auto;text-align:right}
+  .stats-by-move .tiny-link .icon{display:none}
+  .move-columns{grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr));gap:5px}
+  .move-headings{font-size:12px;line-height:1.25;align-items:end;letter-spacing:-.018em;overflow-wrap:anywhere}
+  .move-stats,.move-name strong,.best-record{font-size:14px;min-height:0}
+  .move-stats{min-height:65px}
+  .move-name,.best-record{min-height:44px;line-height:1.25}
+  .best-record small{font-size:11px;max-width:100%;text-align:right}
+  .best-record strong{overflow-wrap:anywhere;max-width:100%}
+  .profile-banner{padding:21px 19px}
+  .profile-banner .goal-box{width:52%}
+  .profile-banner .hero-art{height:100%;top:0;width:54%;right:-2.2%}
+  .hero-level #level-number{font-size:12px;padding:6px 9px}
+  #xp-total{font-size:12px;text-align:right}
+  .pet-name h2{font-size:34px}
+  .pet-name .long-name{font-size:24px}
+  .pet-name .longest-name{font-size:20px}
+  .pet-name{gap:6px;margin-block:13px}
+  #name-change{width:34px;height:34px}
+  .xp-track{height:7px}
+  #xp-caption{font-size:12px;margin-top:7px}
+  #streak{font-size:14px;gap:5px;margin-top:13px}
+  #streak .icon{width:17px;height:17px}
+  .closet{padding-block:11px 15px}
+  .looks{gap:12px 7px;margin:9px 0 13px}
+
+  .look{font-size:12px;gap:5px}
+  .look-picture{height:clamp(62px,19vw,84px);border-radius:15px}
+  .look-picture .icon{top:2px;right:2px;width:15px;height:15px}
+  #look-note{font-size:13px}
+  .trophies{padding:19px 16px 17px}
+  .awards{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:16px}
+  .medallion{flex-direction:column;justify-content:flex-start;gap:10px;min-height:121px;text-align:center;padding:11px 3px 10px;border-radius:15px}
+  .disc{width:51px;height:51px;border-width:1.7px;box-shadow:0 2px 0 #181a18}
+  .medal-copy{width:100%;gap:5px;flex:1}
+  .medal-copy strong{font-size:12.5px;line-height:1.1;letter-spacing:-.02em;display:grid;align-items:center}
+  .medal-copy small{font-size:11px;align-self:end}
+}
+@media(max-width:385px){
+ .shell{width:calc(100% - 26px)}
+ #hero .hero-actions{margin-top:14px;gap:6px}
+ #hero .cta,.guide-launch{font-size:14px;padding-inline:5px}
+ #hero .goal-line{width:51%}
+ .exercise h2{font-size:21px}
+ .exercise .totals.extra{font-size:19px}
+ .schedule-day{border-radius:13px}
+ .schedule-day small{font-size:11px}
+ .control-group .stepper input{width:41px}
+ .look{font-size:11px}
+ .move-headings{font-size:11px}
+ .medal-copy strong{font-size:12px}
+ .medal-copy small{font-size:10.5px}
+ .tabs button{font-size:11.5px}
+}
+@media(max-width:359px){
+ .shell{width:calc(100% - 22px)}
+ .brand{width:90px}
+ #open-timer.ticking,#open-timer.rang{padding-inline:9px;gap:4px}
+ #hero .hero-actions .cta .icon{display:none}
+ #hero .hero-actions .cta,.guide-launch{font-size:13px;gap:4px;padding-inline:4px}
+ #hero .goal-line{width:55%}
+ #hero .goal-name{font-size:12px}
+ #hero .off-card h2{font-size:24px}
+ #hero .off-card p{font-size:12px}
+ .exercise.timed-card .add:not(:disabled){font-size:14px;gap:2px;min-width:0;padding:0 7px}
+ .exercise .totals.extra{font-size:17px}
+ .exercise.timed-card .totals.longer{font-size:19px}
+ .exercise .add .icon{width:16px}
+ .exercise h2{font-size:20px}
+ .tabs{width:calc(100% - 14px)}
+ .tabs button{font-size:11px}
+ .head-row .subtitle{font-size:13px;max-width:218px}
+ .plan-preview{font-size:13px}
+ .schedule-list{gap:3px}
+ .schedule-day small{letter-spacing:-.045em;font-size:10px}
+ .schedule-day .day-short{font-size:14px}
+ .editor-panel{padding-inline:12px}
+ .editor-heading h2{font-size:20px}
+ .editor-heading .toggle{font-size:13px;gap:5px}
+ .plan-controls{padding-inline:3px;gap:1px}
+ .control-group+.control-group{padding-left:1px}
+ .control-group .stepper input{font-size:16px;width:34px}
+ .control-group .stepper button{width:40px;height:42px}
+ .routine-item{grid-template-columns:50px 1fr auto 17px;gap:5px}
+ .routine-item strong{font-size:14px}
+ .routine-item>span{font-size:13px}
+ .editor-foot button{padding-inline:12px;font-size:13px}
+ .editor-foot .icon{display:none}
+ .library-item .exercise-art{width:60px}
+ .art-picker{font-size:14px;gap:4px}
+ .art-picker select{font-size:14px}
+ .choose-group button{padding-inline:8px;font-size:12px}
+ .apply-daygroup button{font-size:14px}
+ .toggle{font-size:13px}
+ .profile-banner .goal-box{width:55%}
+ .profile-banner .hero-art{width:51%;right:-2.5%}
+ .pet-name h2{font-size:29px}
+ .pet-name .longest-name{font-size:17px}
+ .hero-level #level-number{font-size:11px;padding-inline:7px}
+ #xp-total{font-size:11px}
+ #xp-caption{font-size:11.5px}
+ .closet,.trophies{padding-inline:11px}
+ .looks{column-gap:4px}
+ .look{font-size:10.5px}
+ .awards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .medal-copy strong{font-size:14px}
+ .activity{padding-inline:12px}
+ .picker h2{font-size:14px}
+ .picker .arrow{height:36px;width:31px}
+ .metric-select select{font-size:13px}
+ .chart-toolbar{gap:6px}
+ .personal{padding:19px 16px}
+ .stats-by-move{padding-inline:10px}
+ .stats-by-move header h2{font-size:18px}
+ .stats-by-move .tiny-link{font-size:12px}
+ .move-columns{gap:4px}
+ .move-headings{letter-spacing:-.03em}
+ .move-stats,.move-name strong,.best-record{font-size:13px}
+ .best-record small{font-size:10.5px}
+}
+@media(max-width:540px) and (max-height:810px){
+ .day-head{margin:14px 0 11px;gap:10px}
+ .week-day{height:55px}
+ #hero{padding-block:16px}
+ #hero .big-score{font-size:44px;margin:9px 0}
+ #hero .big-score.double{font-size:33px}
+ #hero .hero-actions{margin-top:13px}
+ .exercise{padding-block:12px 14px}
+ .exercise-art{max-width:119px}
+ .exercise .segments{margin-block:10px 12px}
+}
+@media(max-width:540px) and (max-height:730px){
+ .tabs button{height:46px}
+ .day-head{margin:11px 0;gap:7px}
+ .week-day{height:50px;gap:5px}
+ #hero .big-score{font-size:39px;margin:7px 0}
+ #hero{padding-block:13px}
+ #hero .hero-actions{margin-top:12px}
+ .exercise{padding-block:10px 12px}
+ .exercise-top{min-height:51px}
+ .exercise-art{max-width:102px}
+ .exercise h2{font-size:21px}
+ .exercise p{font-size:13px;margin-top:3px}
+ .exercise .segments{margin-block:8px 10px}
+}
+@media(max-width:359px){
+ #hero .big-score{font-size:35px}
+ #hero .big-score.double{font-size:29px}
+}
+@media print{.tabs,.toolbar,.hero-actions,.undo,.adjust{display:none!important}.view[hidden]{display:none!important}.shell{width:100%}}
+@media(max-width:760px){
+  html{scroll-padding-bottom:0}
+  .shell{height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;padding-bottom:max(9px,env(safe-area-inset-bottom));overflow:hidden}
+  .masthead{display:contents}
+  .brand,.toolbar{grid-row:1;align-self:center}
+  .toolbar{grid-column:2}
+  .brand{grid-column:1}
+  .tabs{position:static;width:100%;transform:none;grid-row:3;grid-column:1/-1;box-shadow:0px -2px 12px #17210906;align-self:end}
+  .shell>main{grid-row:2;grid-column:1/-1;min-width:0;min-height:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;scroll-padding-bottom:8px;scroll-padding-top:8px;-webkit-overflow-scrolling:touch}
+  .shell>main::-webkit-scrollbar{display:none}
+  .view{padding-bottom:11px;display:flow-root}
+  body:has(dialog[open]) .shell>main{overflow:hidden}
+  .tabs button{padding-inline:1px}
+  .schedule-panel{padding:0}
+  .snack{bottom:calc(80px + env(safe-area-inset-bottom))}
+  .setting-link.toggle{font-size:16px}
+}
+@media(min-width:541px) and (max-width:760px) and (max-height:900px){
+ .day-head{margin:16px 0;gap:12px}
+ .exercise-art{max-width:122px}
+ .exercise{padding-block:14px 16px}
+ .exercise .segments{margin-block:12px}
+ #hero{padding-block:20px}
+}
+@media(max-width:540px) and (max-height:900px){
+ .day-head{margin-top:16px;gap:11px}
+ .exercise{padding-block:13px 15px}
+ .exercise .segments{margin-block:11px 12px}
+ .exercise-art{max-width:125px}
+}
+@media(max-width:540px) and (max-height:820px){
+ .day-head{margin:13px 0 11px;gap:9px}
+ .exercise{padding-block:11px 13px}
+ .exercise .segments{margin-block:10px}
+ .exercise-art{max-width:113px}
+}
+@media(max-width:540px) and (max-height:765px){
+ .exercise-top{min-height:51px}
+ .exercise-art{max-width:101px}
+ .exercise{padding-block:9px 11px}
+ .exercise .segments{margin-block:8px 9px}
+ .exercise h2{font-size:21px}
+ .exercise p{margin-top:3px}
+ #hero{padding-block:12px}
+ #hero .big-score{font-size:39px;margin:7px 0}
+ .day-head{margin:10px 0;gap:8px}
+ .week-day{height:51px}
+ .week-day:after{bottom:3px}
+}
+@media(max-width:359px){
+ #hero .big-score{font-size:35px}
+ #hero .big-score.double{font-size:29px}
+}

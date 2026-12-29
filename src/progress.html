@@ -1,0 +1,41 @@
+<section id="view-progress" class="view" aria-labelledby="progress-title" hidden>
+  <div class="head-row progress-heading">
+    <h1 id="progress-title">Прогресс</h1>
+    <div class="segmented" role="group" aria-label="Период">
+      <button data-period="week" aria-pressed="true">Неделя</button>
+      <button data-period="month" aria-pressed="false">Месяц</button>
+      <button data-period="year" aria-pressed="false">Год</button>
+    </div>
+  </div>
+  <div class="insights">
+    <div class="paper activity">
+      <div class="chart-toolbar">
+        <div class="picker">
+          <button class="arrow" id="chart-prev" aria-label="Предыдущий период">{{icon:prev}}</button>
+          <h2 id="period-label"></h2>
+          <button class="arrow" id="chart-next" aria-label="Следующий период">{{icon:next}}</button>
+        </div>
+        <label class="metric-select"><select id="metric" aria-label="Показатель"></select>{{icon:caret}}</label>
+      </div>
+      <div class="chart-number"><strong id="metric-total"></strong><span id="metric-unit"></span></div>
+      <div id="plot" role="group" aria-label="Показатели по датам"></div>
+      <button id="chart-detail" class="chart-detail"><span></span>{{icon:next}}</button>
+    </div>
+    <aside class="personal" aria-labelledby="record-heading">
+      <div class="podium" aria-hidden="true">{{trophy.svg}}</div>
+      <h2 id="record-heading">Рекорды</h2>
+      <p class="personal-caption">За всё время</p>
+      <dl class="record-list">
+        <div><dt>{{icon:fire}}Лучшая серия</dt><dd id="best-chain"></dd></div>
+        <div><dt>{{icon:target}}Кругов за день</dt><dd id="best-day"></dd></div>
+        <div><dt>{{icon:flag}}Выполнено планов</dt><dd id="full-total"></dd></div>
+      </dl>
+      <button class="open-awards" id="stats-to-hero">{{icon:star}}<span id="stats-awards"></span>{{icon:arrow}}</button>
+    </aside>
+    <section class="paper stats-by-move" aria-labelledby="moves-heading">
+      <header><h2 id="moves-heading">Упражнения</h2><button id="period-today" class="tiny-link" hidden>Текущий период{{icon:restart}}</button></header>
+      <div class="move-columns move-headings"><span id="period-moves"></span><span id="total-label"></span><span>Лучший день</span><span>За всё время</span></div>
+      <div id="progress-items"></div>
+    </section>
+  </div>
+</section>
