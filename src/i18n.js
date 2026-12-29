@@ -1,7 +1,7 @@
 // The build embeds all dictionaries so switching languages works offline.
 const translations=__TEMPO_TRANSLATIONS__;
-const languages={ru:'Русский',en:'English',uk:'Українська',de:'Deutsch',fr:'Français',es:'Español',pt:'Português',pl:'Polski'};
-const localeTags={ru:'ru-RU',en:'en-US',uk:'uk-UA',de:'de-DE',fr:'fr-FR',es:'es-ES',pt:'pt-BR',pl:'pl-PL'};
+const languages={ru:'Русский',en:'English',de:'Deutsch',fr:'Français',es:'Español',pt:'Português',pl:'Polski'};
+const localeTags={ru:'ru-RU',en:'en-US',de:'de-DE',fr:'fr-FR',es:'es-ES',pt:'pt-BR',pl:'pl-PL'};
 const languageKey='temp.language.v1';
 const isLang=key=>typeof key==='string' && Object.hasOwn(languages,key);
 const deviceLanguage=()=>{

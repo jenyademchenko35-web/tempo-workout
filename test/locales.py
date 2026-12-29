@@ -17,7 +17,7 @@ class Page(HTMLParser):
 
 catalogs=build.read_strings()
 langs=set(catalogs)
-assert len(langs)==8
+assert len(langs)==7
 root=build.TARGET
 urls=set()
 for entry in ['',*catalogs]:

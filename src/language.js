@@ -14,7 +14,7 @@ function applyStaticText(root=document.body){
 }
 function languageUI(){
   document.documentElement.lang=lang;
-  document.documentElement.dataset.script=lang==='ru'||lang==='uk'?'cyrl':'latn';
+  document.documentElement.dataset.script=lang==='ru'?'cyrl':'latn';
   document.querySelector('meta[name="description"]').setAttribute('content',t('seoDescription'));
   document.querySelector('meta[name="apple-mobile-web-app-title"]')?.setAttribute('content',t('brand'));
   const manifest=document.querySelector('link[rel="manifest"]');

@@ -44,7 +44,7 @@ def render():
     return '\n'.join(line.rstrip() for line in page.splitlines())+'\n'
 
 ROOT='https://jenyademchenko35-web.github.io/tempo-workout/'
-REGIONS={'ru':'ru_RU','en':'en_US','uk':'uk_UA','de':'de_DE','es':'es_ES','fr':'fr_FR','pl':'pl_PL','pt':'pt_BR'}
+REGIONS={'ru':'ru_RU','en':'en_US','de':'de_DE','es':'es_ES','fr':'fr_FR','pl':'pl_PL','pt':'pt_BR'}
 PWA=base/'pwa'
 TARGET=base/'docs'
 
@@ -66,14 +66,14 @@ def read_strings():
             tokens=lambda s:sorted(re.findall(r'{\w+}',s))
             assert tokens(value)==tokens(all_text['ru'][key]),(code,key)
             if '~' in value:
-                assert len(value.split('~'))==(3 if code in ('pl','ru','uk') else 2),(key,code)
+                assert len(value.split('~'))==(3 if code in ('pl','ru') else 2),(key,code)
     return all_text
 
 def compact(data):
     return json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 
 def fill_page(page,code,strings,entry=None):
-    script='cyrl' if code in ('ru','uk') else 'latn'
+    script='cyrl' if code=='ru' else 'latn'
     attrs='' if entry is None else ' data-entry="'+entry+'" data-base="'+('../' if entry else './')+'"'
     page=page.replace('<html lang="ru">','<html lang="'+code+'" data-script="'+script+'"'+attrs+'>')
     page=page.replace('id="lang-code">RU<','id="lang-code">'+code.upper()+'<')

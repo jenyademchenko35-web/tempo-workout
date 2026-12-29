@@ -1513,6 +1513,8 @@ html[data-script=cyrl] .latin-logo,html[data-script=latn] .cyrl-logo{display:non
 @media(hover:hover){
   .locale-choice:not([aria-pressed=true]):hover{background:#e8ede2}
 }
+#language-list>.locale-choice:nth-child(8):last-child{grid-column:span 2}
+#language-list>.locale-choice:nth-child(8):last-child .icon{margin-left:auto}
 .appearance-setting{margin:0 0 6px}
 .appearance-setting h3{margin:0 0 10px;font-size:16px;font-weight:600;letter-spacing:-.02em}
 .theme-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;border-radius:20px;padding:5px;background:#eff1ec}

@@ -6,7 +6,7 @@
 
 Tempo is a free workout tracker for the browser. Log a whole round in one tap or follow a guided workout with a rest timer. Your plan, records and hero stay on your device.
 
-[English](https://jenyademchenko35-web.github.io/tempo-workout/en/) · [Русский](https://jenyademchenko35-web.github.io/tempo-workout/ru/) · [Українська](https://jenyademchenko35-web.github.io/tempo-workout/uk/) · [Deutsch](https://jenyademchenko35-web.github.io/tempo-workout/de/) · [Français](https://jenyademchenko35-web.github.io/tempo-workout/fr/) · [Español](https://jenyademchenko35-web.github.io/tempo-workout/es/) · [Português](https://jenyademchenko35-web.github.io/tempo-workout/pt/) · [Polski](https://jenyademchenko35-web.github.io/tempo-workout/pl/)
+[English](https://jenyademchenko35-web.github.io/tempo-workout/en/) · [Русский](https://jenyademchenko35-web.github.io/tempo-workout/ru/) · [Deutsch](https://jenyademchenko35-web.github.io/tempo-workout/de/) · [Français](https://jenyademchenko35-web.github.io/tempo-workout/fr/) · [Español](https://jenyademchenko35-web.github.io/tempo-workout/es/) · [Português](https://jenyademchenko35-web.github.io/tempo-workout/pt/) · [Polski](https://jenyademchenko35-web.github.io/tempo-workout/pl/)
 
 ## Your first workout
 
@@ -49,7 +49,7 @@ python3 test/locales.py
 The build uses the Python standard library. The model tests use Node.js built-in modules. The generated web app is in `docs/`. The standalone build is `tracker.html`.
 
 - `src/` contains the UI, data model, chart and timer logic, and original SVG illustrations.
-- `src/locales/` contains eight UTF-8 message catalogs. The build checks for missing keys and mismatched parameters.
+- `src/locales/` contains seven UTF-8 message catalogs. The build checks for missing keys and mismatched parameters.
 - `pwa/` contains the service worker, manifest, icons and localized link previews.
 
 GitHub Pages serves `main` from `/docs`. If you deploy your own copy, update the public URL in `build.py` and `src/language.js`, then rebuild.

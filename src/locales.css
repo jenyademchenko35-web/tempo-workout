@@ -163,3 +163,5 @@ html[data-script=cyrl] .latin-logo,html[data-script=latn] .cyrl-logo{display:non
 @media(hover:hover){
   .locale-choice:not([aria-pressed=true]):hover{background:#e8ede2}
 }
+#language-list>.locale-choice:nth-child(8):last-child{grid-column:span 2}
+#language-list>.locale-choice:nth-child(8):last-child .icon{margin-left:auto}
