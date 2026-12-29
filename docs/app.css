@@ -1513,3 +1513,112 @@ html[data-script=cyrl] .latin-logo,html[data-script=latn] .cyrl-logo{display:non
 @media(hover:hover){
   .locale-choice:not([aria-pressed=true]):hover{background:#e8ede2}
 }
+.appearance-setting{margin:0 0 6px}
+.appearance-setting h3{margin:0 0 10px;font-size:16px;font-weight:600;letter-spacing:-.02em}
+.theme-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;border-radius:20px;padding:5px;background:#eff1ec}
+.theme-options button{height:56px;display:flex;justify-content:center;align-items:center;gap:7px;min-width:0;border-radius:16px;font-size:15px;font-weight:550;color:#555c50}
+.theme-options .icon{width:19px;height:19px}
+.theme-options button[aria-pressed=true]{background:white;color:#1b2017;box-shadow:0 1px 5px #18200d17}
+@media(max-width:500px){
+ .theme-options button{flex-direction:column;gap:4px;height:58px;font-size:13px;font-weight:570}
+ .appearance-setting{margin-bottom:3px}
+ #settings .setting-link{min-height:53px}
+ #settings .backup-box{padding-top:16px}
+}
+:root[data-theme=dark]{
+ color-scheme:dark;--page:#111310;--ink:#f3f5ef;--subtle:#b3bbae;--muted:#a3ac9d;
+ --stroke:#373d34;--white:#20241f;--dark:#20251e;--wire:#30362d;
+ --faint:#252b22;--pale:#324525;--shadow:0 3px 12px #0809071f;
+ --gray:#adb6a8;--soft:#2c322a;--black:#151912;--hover:#363e31;
+}
+[data-theme=dark] :focus-visible{outline-color:#99baff}
+[data-theme=dark] .brand{fill:#f4f6f0}
+[data-theme=dark] .brand rect{fill:var(--green)}
+[data-theme=dark] .brand>path{fill:var(--black)}
+[data-theme=dark] .tabs,[data-theme=dark] .exercise,[data-theme=dark] dialog,[data-theme=dark] .schedule-day,[data-theme=dark] select{
+ background:var(--white);border-color:var(--wire);box-shadow:var(--shadow)
+}
+[data-theme=dark] dialog{box-shadow:0 16px 70px #0007;border:1px solid #3a4236}
+[data-theme=dark] dialog::backdrop{background:#020401a3}
+[data-theme=dark] .tabs button,[data-theme=dark] .setting-link,[data-theme=dark] .toggle,[data-theme=dark] .out-of,[data-theme=dark] .tiny-link,[data-theme=dark] .to-today,[data-theme=dark] .compat-note,[data-theme=dark] #active-language,[data-theme=dark] .locale-choice:first-child small,[data-theme=dark] .bucket-label,[data-theme=dark] #metric-unit,[data-theme=dark] .explain span,[data-theme=dark] .medal-copy small,[data-theme=dark] .medallion>.icon,[data-theme=dark] #awards-total,[data-theme=dark] .routine-item>.icon{color:var(--subtle)}
+[data-theme=dark] #settings .setting-link{color:var(--ink)}
+[data-theme=dark] .tabs [aria-current=page],[data-theme=dark] .week-day[aria-pressed=true],[data-theme=dark] .schedule-day[aria-pressed=true],[data-theme=dark] .apply-daygroup [aria-pressed=true],[data-theme=dark] .calendar .full,[data-theme=dark] .locale-choice[aria-pressed=true]{
+ color:var(--black);background:var(--green);--btnbg:var(--green)
+}
+[data-theme=dark] .tabs .icon{--btnbg:var(--white)}
+[data-theme=dark] .tabs [aria-current=page] .icon{--btnbg:var(--green);color:var(--black)}
+[data-theme=dark] .week-day[aria-pressed=true] small,[data-theme=dark] .schedule-day[aria-pressed=true] small,[data-theme=dark] .locale-choice[aria-pressed=true] .icon,[data-theme=dark] .locale-choice:first-child[aria-pressed=true] small{color:#31401c}
+[data-theme=dark] .week-day[aria-pressed=true]:is(.full,.some,.rest-day):after,[data-theme=dark] .schedule-day.is-today[aria-pressed=true] .day-name:after{background:#435b1e}
+[data-theme=dark] .week-day[aria-current=date]:not([aria-pressed=true]){box-shadow:inset 0 0 0 1.5px #586051}
+[data-theme=dark] .week-day:disabled,[data-theme=dark] .week-day:disabled small,[data-theme=dark] .calendar button:disabled{color:#798074}
+[data-theme=dark] .new-badge{box-shadow:0 0 0 2px var(--white);background:var(--green)}
+[data-theme=dark] .tool.ticking{color:var(--green);background:#25301e;border-color:#485c30}
+[data-theme=dark] .tool.paused{background:#2b3028;color:#dce1d7;border-color:#41483c}
+[data-theme=dark] .tool.rang,[data-theme=dark] .open-awards,[data-theme=dark] #rest-skip,[data-theme=dark] #level-number{color:var(--black)}
+[data-theme=dark] .tool.rang{background:var(--green)}
+[data-theme=dark] .hero,[data-theme=dark] .personal{background:linear-gradient(116deg,#22271f,#191d18);box-shadow:inset 0 0 0 1px #343d2d}
+[data-theme=dark] .hero .goal-name{color:#e4e9de}
+[data-theme=dark] .hero .segments{--rail:#485041}
+[data-theme=dark] .hero .guide-launch{background:#171c15aa;border-color:#606956}
+[data-theme=dark] .hero .slash{color:#838c7d}
+[data-theme=dark] .exercise .segments{--rail:#3b4236;--bar:#b5ed47}
+[data-theme=dark] .exercise-art{filter:url(#night-outline)}
+[data-theme=dark] .dark:not(:disabled){background:#e8eee1;color:#131611}
+[data-theme=dark] .dark:disabled{background:var(--soft);color:#909989}
+[data-theme=dark] .add:disabled{background:var(--green);color:var(--black)}
+[data-theme=dark] .subtract{background:var(--soft);border-color:#444b40}
+[data-theme=dark] .subtract:disabled{background:#2c302a;color:#7b8477;border-color:#2c302a}
+[data-theme=dark] .snack{background:#edeee9;color:#161b13}
+[data-theme=dark] .error,[data-theme=dark] #remove-move{color:#ffaaa0}
+[data-theme=dark] .warning{background:#41351d;color:#ffe4a8}
+[data-theme=dark] .locale-choice,[data-theme=dark] .time-picks,[data-theme=dark] .segmented,[data-theme=dark] .theme-options,[data-theme=dark] .stepper button,[data-theme=dark] .close,[data-theme=dark] .arrow,[data-theme=dark] .add-item,[data-theme=dark] .action-small,[data-theme=dark] .to-today,[data-theme=dark] .metric-select select,[data-theme=dark] #coach .close,[data-theme=dark] .medallion,[data-theme=dark] .text-field{background:var(--soft);border-color:var(--stroke)}
+[data-theme=dark] .locale-choice[aria-pressed=true]{background:var(--green)}
+[data-theme=dark] .locale-letters{background:#171c15;color:#d6e0d0}
+[data-theme=dark] .locale-choice[aria-pressed=true] .locale-letters{background:#243116;color:var(--green)}
+[data-theme=dark] .theme-options button{color:var(--subtle)}
+[data-theme=dark] .theme-options [aria-pressed=true],[data-theme=dark] .segmented [aria-pressed=true],[data-theme=dark] #timer .time-picks [aria-pressed=true]{background:#e7eddf;color:#1b2015}
+[data-theme=dark] .toggle span{background:#555e51}
+[data-theme=dark] .toggle input:checked+span{background:var(--green)}
+[data-theme=dark] .toggle input:checked+span:after{background:#20261b}
+[data-theme=dark] input[type=number]{background:transparent}
+[data-theme=dark] .plan-field+.plan-field,[data-theme=dark] .control-group+.control-group{border-color:var(--stroke)}
+[data-theme=dark] .stepper button:disabled{color:#818a7d}
+[data-theme=dark] .calendar .some,[data-theme=dark] .legend .some-marker{background:#435039}
+[data-theme=dark] .calendar .some:after{background:#c9ec98}
+[data-theme=dark] .calendar button[aria-current=date].full{box-shadow:inset 0 0 0 2px var(--green),inset 0 0 0 3.5px #1a2512}
+[data-theme=dark] #timer .timer-dial circle:first-child{stroke:#3d4538}
+[data-theme=dark] #timer .timer-dial #countdown{stroke:var(--green)}
+[data-theme=dark] .bar-rail{background:#383e34}
+[data-theme=dark] .bar-part{background:#93b763}
+[data-theme=dark] .bucket[aria-pressed=true] .bar-part{background:var(--green)}
+[data-theme=dark] .bucket[aria-pressed=true] .bar-rail{background:#4a583f}
+[data-theme=dark] .bucket[aria-pressed=true] .bucket-label,[data-theme=dark] .bucket[aria-pressed=true] .bucket-tip{color:var(--green)}
+[data-theme=dark] .bucket[aria-pressed=true] .bucket-label:after{background:var(--green)}
+[data-theme=dark] .bucket.no-plan .bar-rail{background:repeating-linear-gradient(130deg,#30362c 0 6px,#393f35 6px 9px)}
+[data-theme=dark] .look-picture{background:#31362d}
+[data-theme=dark] .look[aria-pressed=true] .look-picture{background:#111610;box-shadow:inset 0 0 0 1.7px var(--green)}
+[data-theme=dark] .look.locked .look-picture .icon{color:#d7dfcd}
+[data-theme=dark] .look.is-preview .look-picture{box-shadow:inset 0 0 0 1.5px #e6ecdf}
+[data-theme=dark] .medallion.unlocked,[data-theme=dark] .reward-line,[data-theme=dark] #award-status.earned{color:#dbfac0;background:#2c3c24}
+[data-theme=dark] .medallion.unlocked .medal-copy small,[data-theme=dark] .medallion.unlocked>.icon{color:#c0efa1}
+[data-theme=dark] .medallion:not(.unlocked) .disc{opacity:.63}
+[data-theme=dark] #exercise-figure:after{opacity:.16}
+[data-theme=dark] .hero-amount.time-over{color:var(--green)}
+[data-theme=dark] .coach-track{background:#43483e}
+[data-theme=dark] .rest-next small{color:#c6cdc0}
+[data-theme=dark] #rest-art{background:#2b3028}
+@media(hover:hover){
+ [data-theme=dark] .tool:not(.ticking):not(.rang):hover,[data-theme=dark] .secondary:hover,[data-theme=dark] .subtract:enabled:hover,[data-theme=dark] .week-day:enabled:not([aria-pressed=true]):hover,[data-theme=dark] .tabs button:not([aria-current]):hover,[data-theme=dark] .locale-choice:not([aria-pressed=true]):hover,[data-theme=dark] .schedule-day:not([aria-pressed=true]):hover,[data-theme=dark] .segmented button:not([aria-pressed=true]):enabled:hover,[data-theme=dark] .arrow:enabled:hover,[data-theme=dark] .close:hover,[data-theme=dark] .stepper button:enabled:hover,[data-theme=dark] .add-item:hover,[data-theme=dark] .action-small:enabled:hover,[data-theme=dark] .to-today:hover,[data-theme=dark] .calendar button:enabled:not(.full):hover{background:var(--hover);color:var(--ink);border-color:#59614f}
+ [data-theme=dark] .dark:not(:disabled):hover{background:#fcfff9;color:var(--black)}
+ [data-theme=dark] .hero .guide-launch:hover{background:#323b2c}
+ [data-theme=dark] .tiny-link:hover,[data-theme=dark] .setting-link:is(button):hover{color:white}
+ [data-theme=dark] #rest-skip:hover{background:#d0ff7b}
+}
+@media(max-width:760px){
+ [data-theme=dark] .schedule-panel{background:transparent}
+ [data-theme=dark] .schedule-day:not([aria-pressed=true]){background:var(--white)}
+}
+#settings #copy-link-title{margin-left:0}
+[data-theme=dark] .schedule-day{box-shadow:none}
+[data-theme=dark] .add:enabled:focus-visible{outline-color:#95b9ff}
+[data-theme=dark] .setting-link:focus-visible{outline-color:#95b9ff}

@@ -292,3 +292,7 @@ nativeGuided=Treino guiado
 window=Janela
 minimize=Minimizar
 open=Abrir
+theme=Tema
+system=Sistema
+light=Claro
+dark=Escuro

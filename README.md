@@ -15,7 +15,12 @@ Tempo is a free workout tracker for the browser. Log a whole round in one tap or
 3. Check **Progress** for weekly, monthly and yearly totals. Select an exercise to chart it, or tap a personal record to see that day.
 4. Visit **Hero** to pick a look and check your achievements. Each set earns 10 XP, plus 25 XP for finishing a daily plan. Planned rest days preserve your streak.
 
-[![Today view with round counter, push-ups and crunches](images/tempo.png)](https://jenyademchenko35-web.github.io/tempo-workout/en/)
+<a href="https://jenyademchenko35-web.github.io/tempo-workout/en/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/tempo-dark.png">
+    <img alt="Today’s workout in Tempo" src="images/tempo.png">
+  </picture>
+</a>
 
 ## Offline use and privacy
 
@@ -23,7 +28,7 @@ Open the website once while connected. After the cache loads, the tracker works 
 
 No account is needed. Tempo does not send workout records to a server. The website, the standalone file and different browsers have separate local storage. Before switching devices or clearing browser data, use **Settings → Save backup**. Choose **Import** on the new device. Confirming an import replaces the current data. Keep your backup private.
 
-The globe button switches languages without resetting a workout. **Settings → Copy app link** shares a localized URL without your history.
+Use **Settings → Theme** to choose light, dark or your device setting. The globe button switches languages without resetting a workout. **Settings → Copy app link** shares a localized URL without your history.
 
 ## Run locally
 

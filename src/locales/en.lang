@@ -292,3 +292,7 @@ nativeGuided=Guided Workout
 window=Window
 minimize=Minimize
 open=Open
+theme=Theme
+system=System
+light=Light
+dark=Dark

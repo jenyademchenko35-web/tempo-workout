@@ -4,12 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f6f2">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
+  <script data-appearance-boot>(()=>{
+  let mode=window.tempoTheme;
+  try {mode=mode||localStorage.getItem('temp.appearance.v1');}catch{}
+  const scheme=mode==='light'||mode==='dark'?mode:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  document.documentElement.dataset.theme=scheme;
+  document.querySelector('meta[name="theme-color"]').content=scheme==='dark'?'#111310':'#f5f6f2';
+})();</script>
   <meta name="description" content="Log sets, plan your week and track personal records. Tempo is a free workout tracker with a rest timer, achievements and offline access. No sign-up needed.">
   <meta name="referrer" content="no-referrer">
   <title>Tempo — Home Workout Tracker &amp; Rest Timer</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTMiIGZpbGw9IiMxNzE5MTYiLz48cGF0aCBkPSJNOSAxMGg3LjRsNiAxMC0xMCAxMEg1LjVsOS44LTEwWm0xMS42IDBIMjhsNiAxMC0xMCAxMGgtNy41bDEwLTEwWiIgZmlsbD0iI2MxZmE1OCIvPjwvc3ZnPgo=">
-  <link rel="stylesheet" href="../app.css?v=7dea5316144f">
+  <link rel="stylesheet" href="../app.css?v=82b16daee236">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Tempo">
@@ -108,7 +115,15 @@
 <symbol id="i-shrink" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" stroke-width="2.3"/></symbol>
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 4q.6 8.3 8 9-7.4.7-8 9-.7-8.3-8-9 7.3-.7 8-9ZM19 2v6m-3-3h6"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5C6.5 7 6.5 17 12 21.5 17.5 17 17.5 7 12 2.5Z"/></symbol>
-<symbol id="i-link" viewBox="0 0 24 24"><path d="m8.7 15.3 6.6-6.6m-5.8-.9 3.2-3.2a4.7 4.7 0 0 1 6.7 6.7l-3.2 3.2m-1.7 1.7-3.2 3.2a4.7 4.7 0 0 1-6.7-6.7l3.2-3.2"/></symbol><symbol id="award-bolt" viewBox="0 0 80 80">
+<symbol id="i-link" viewBox="0 0 24 24"><path d="m8.7 15.3 6.6-6.6m-5.8-.9 3.2-3.2a4.7 4.7 0 0 1 6.7 6.7l-3.2 3.2m-1.7 1.7-3.2 3.2a4.7 4.7 0 0 1-6.7-6.7l3.2-3.2"/></symbol>
+<symbol id="i-device" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13" rx="2.5"/><path d="M12 16.5v4M8 20.5h8"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.7v2.1M12 20.2v2.1M1.7 12h2.1m16.4 0h2.1M4.6 4.6l1.5 1.5m11.8 11.8 1.5 1.5m0-14.8-1.5 1.5M6.1 17.9l-1.5 1.5"/></symbol>
+<filter id="night-outline" x="-14%" y="-18%" width="128%" height="136%" color-interpolation-filters="sRGB">
+  <feMorphology in="SourceAlpha" operator="dilate" radius="1.5" result="edge"/>
+  <feFlood flood-color="#e4ebdf" result="color"/>
+  <feComposite in="color" in2="edge" operator="in" result="stroke"/>
+  <feMerge><feMergeNode in="stroke"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter><symbol id="award-bolt" viewBox="0 0 80 80">
   <path d="m46 7-30 38 19 1-4 27 33-41H44Z" fill="#ffdf53"/>
   <path d="m25 40 14-19m6 22 8-7" stroke-width="2"/>
   <path d="m17 18 5 6m-11 1 7 4m41 22 8 2m-11 6 5 5"/>
@@ -401,6 +416,14 @@
       <h2 id="settings-heading"><!--loc:settings-->Settings</h2>
       <button class="close" data-close aria-label="Close settings" data-msg-aria-label="closeSettings"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+    <section class="appearance-setting" aria-labelledby="theme-title">
+      <h3 id="theme-title"><!--loc:theme-->Theme</h3>
+      <div class="theme-options" role="group" aria-labelledby="theme-title">
+        <button data-appearance="system"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-device"/></svg><!--loc:system-->System</button>
+        <button data-appearance="light"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><!--loc:light-->Light</button>
+        <button data-appearance="dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rest"/></svg><!--loc:dark-->Dark</button>
+      </div>
+    </section>
     <button class="setting-link" id="settings-language"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg><!--loc:language-->Language<small id="active-language"></small><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></button>
     <button class="setting-link" id="settings-plan"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg><!--loc:weeklyPlan-->Weekly plan<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></button>
     <label class="toggle setting-link"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sound"/></svg><!--loc:sound-->Timer sound<input type="checkbox" role="switch" id="timer-audio"><span></span></label>
@@ -953,7 +976,7 @@
   <circle cx="98" cy="56" r="4" fill="#191a18"/>
   <path d="M77 56h4m17 18v4m18-22h4M48 54H25m29 10H39m8-20h-8" stroke-width="2.7"/>
 </g></svg></template>
-<script src="../app.js?v=0d082e3cbf65"></script>
+<script src="../app.js?v=0a9c8e84b649"></script>
 <!--
 Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest)
 

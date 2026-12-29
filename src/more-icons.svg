@@ -26,3 +26,11 @@
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 4q.6 8.3 8 9-7.4.7-8 9-.7-8.3-8-9 7.3-.7 8-9ZM19 2v6m-3-3h6"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5C6.5 7 6.5 17 12 21.5 17.5 17 17.5 7 12 2.5Z"/></symbol>
 <symbol id="i-link" viewBox="0 0 24 24"><path d="m8.7 15.3 6.6-6.6m-5.8-.9 3.2-3.2a4.7 4.7 0 0 1 6.7 6.7l-3.2 3.2m-1.7 1.7-3.2 3.2a4.7 4.7 0 0 1-6.7-6.7l3.2-3.2"/></symbol>
+<symbol id="i-device" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13" rx="2.5"/><path d="M12 16.5v4M8 20.5h8"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.7v2.1M12 20.2v2.1M1.7 12h2.1m16.4 0h2.1M4.6 4.6l1.5 1.5m11.8 11.8 1.5 1.5m0-14.8-1.5 1.5M6.1 17.9l-1.5 1.5"/></symbol>
+<filter id="night-outline" x="-14%" y="-18%" width="128%" height="136%" color-interpolation-filters="sRGB">
+  <feMorphology in="SourceAlpha" operator="dilate" radius="1.5" result="edge"/>
+  <feFlood flood-color="#e4ebdf" result="color"/>
+  <feComposite in="color" in2="edge" operator="in" result="stroke"/>
+  <feMerge><feMergeNode in="stroke"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>

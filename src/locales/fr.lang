@@ -292,3 +292,7 @@ nativeGuided=Séance guidée
 window=Fenêtre
 minimize=Réduire
 open=Ouvrir
+theme=Thème
+system=Système
+light=Clair
+dark=Sombre

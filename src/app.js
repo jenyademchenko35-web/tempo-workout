@@ -89,7 +89,7 @@ $('go-today').addEventListener('click',()=>changeView('day'));
 $('add-round').addEventListener('click',()=>mark('round'));
 $('undo').addEventListener('click',()=>mark('undo',-1));
 $('off-to-plan').addEventListener('click',()=>changeView('plan',{weekday:weekIndex(today)}));
-bindLanguages();bindWorkout();bindPlanner();bindProgress();bindProfile();bindSettings();
+bindAppearance();bindLanguages();bindWorkout();bindPlanner();bindProgress();bindProfile();bindSettings();
 restoreTime();draw();tick();nextMidnight();
 addEventListener('storage',e=>{if(e.key===storeKey||e.key===null)sync();});
 addEventListener('pageshow',sync);

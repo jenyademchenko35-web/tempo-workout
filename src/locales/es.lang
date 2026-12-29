@@ -292,3 +292,7 @@ nativeGuided=Entrenamiento guiado
 window=Ventana
 minimize=Minimizar
 open=Abrir
+theme=Tema
+system=Sistema
+light=Claro
+dark=Oscuro
