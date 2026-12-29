@@ -12,6 +12,7 @@
 <symbol id="i-rest" viewBox="0 0 24 24"><path d="M20.5 14.4A9.1 9.1 0 0 1 9.6 3.5a9.1 9.1 0 1 0 10.9 10.9Zm-2.8-12V8m-2.8-2.8h5.6"/></symbol>
 <symbol id="i-skip" viewBox="0 0 24 24"><path d="m4 5 10 7L4 19Zm15 0v14"/></symbol>
 <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.8 2 3.5 14h7.6l-1 8 10.4-12h-7.7Z"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 2.7 3-2.7M9 20.5l3-2.7 3 2.7M3.1 10.3l3.8-1.2-.8-3.8m11.8 13.4-.8-3.8 3.8-1.2M6.1 18.7l.8-3.8-3.8-1.2m17.8-3.4-3.8-1.2.8-3.8"/></symbol>
 <symbol id="i-fire" viewBox="0 0 24 24"><path d="M11 2.5c2.3 4.8 1.6 7.8-.9 10.3C8.5 12 7.4 10.4 7 8.6 2 14 4.3 21.7 12 21.7c4.5 0 7.9-3 7.9-7.6 0-4.8-4.1-9-8.9-11.6Z"/></symbol>
 <symbol id="i-cup" viewBox="0 0 24 24"><path d="M6.5 3.5h11v5a5.5 5.5 0 0 1-11 0ZM6.3 5.7H2.5q0 6 5.2 6.2m10-6.2h3.8q0 6-5.2 6.2M12 14v4m-3 0h6m-8 3h10"/></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>

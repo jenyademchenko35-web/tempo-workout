@@ -23,7 +23,7 @@
   <ellipse cx="265" cy="271" rx="125" ry="5.8" fill="#10110f"/>
   <g class="sprint" stroke="#101110" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.3">
     <!-- Ribbons -->
-    <path fill="#fdfdfa" d="M211 83C178 35 159 56 127 31c16 34 31 39 61 39ZM211 83c-19-27-36 4-69-14 10 22 24 20 44 14q13-5 25 0Z"/>
+    <path class="runner-ribbons" fill="#fdfdfa" d="M211 83C178 35 159 56 127 31c16 34 31 39 61 39ZM211 83c-19-27-36 4-69-14 10 22 24 20 44 14q13-5 25 0Z"/>
     <path stroke-width="2.2" d="M202 74c-19-18-47-10-66-34M201 78c-18-5-27 12-51-1"/>
     <!-- Far arm -->
     <path d="M222 123C165 97 155 105 136 139M328 122c36 34 69 36 81-20" stroke-width="23"/>
@@ -62,9 +62,11 @@
     <g class="face" transform="rotate(-10 270 113)">
       <circle cx="270" cy="113" r="77.5" fill="#c1fa58" stroke-width="4"/>
       <path d="M203 78c-13 54 21 110 91 108-49 14-105-22-101-78Z" fill="url(#dotgrid)" stroke="none"/>
-      <path fill="#fffefa" d="M192 81c4-11 7-17 17-21q58-16 119 0c8 2 15 15 15 23 0 6-3 8-7 7-40-11-99-11-139 0-5 1-7-4-5-9Z"/>
-      <path d="M196 74c40-14 102-17 142-2" stroke-width="2.6"/>
-      <path d="m252 57-10 26 8-1 10-26Zm13-1-10 26 8-1 10-25Z" fill="#101110" stroke="none"/>
+      <g class="headband">
+        <path fill="#fffefa" d="M192 81c4-11 7-17 17-21q58-16 119 0c8 2 15 15 15 23 0 6-3 8-7 7-40-11-99-11-139 0-5 1-7-4-5-9Z"/>
+        <path d="M196 74c40-14 102-17 142-2" stroke-width="2.6"/>
+        <path d="m252 57-10 26 8-1 10-26Zm13-1-10 26 8-1 10-25Z" fill="#101110" stroke="none"/>
+      </g>
       <g fill="#101110" stroke="none" class="normal-eye">
         <ellipse cx="273" cy="109" rx="7.4" ry="16.2" transform="rotate(9 273 109)"/>
         <ellipse cx="315" cy="108" rx="7.1" ry="15.3" transform="rotate(9 315 108)"/>

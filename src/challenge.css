@@ -1,6 +1,15 @@
-:is(.runner,.head-art)[data-look=neon] .face-neon{display:block}
-.looks{grid-template-columns:repeat(8,minmax(0,1fr))}
-.look.locked[data-look=neon] .head-art{opacity:1;filter:none}
+:is(.runner,.head-art):is([data-look=neon],[data-look=newyear]) .face-neon,
+:is(.runner,.head-art)[data-look=newyear] .face-newyear{display:block}
+:is(.runner,.head-art)[data-look=newyear]{--visor:#2077ee;--glare:#71e6ff}
+:is(.runner,.head-art)[data-look=newyear] :is(.headband,.neon-flash){display:none}
+.runner[data-look=newyear] .runner-ribbons{fill:#ff4954}
+.runner[data-look=newyear] .sparkles{fill:#ffe695}
+.hero:has(.hero-art[data-look=newyear]){background:radial-gradient(ellipse at 86% 30%,#15475b,transparent 58%),#16262e}
+.looks{grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}
+.look.locked:is([data-look=neon],[data-look=newyear]) .head-art{opacity:1;filter:none}
+.look[data-look=newyear] .look-picture{background:#e2f5ff}
+[data-theme=dark] .look[data-look=newyear] .look-picture{background:#1c3948}
+.look[data-look=newyear][aria-pressed=true] .look-picture{background:#102e3c}
 .look[data-look=neon] .look-picture{background:#d9fff4}
 [data-theme=dark] .look[data-look=neon] .look-picture{background:#223c36}
 .look[data-look=neon][aria-pressed=true] .look-picture{background:#171c18}
@@ -9,6 +18,11 @@
 .week-promo:before{content:'';position:absolute;inset:5px 0;border:1px solid #d6e5c4;background:#e8f4da;border-radius:20px;z-index:-1}
 .week-promo.achieved:before{background:#c9fff0;border-color:#96ebce}
 .week-promo .icon{width:16px;height:16px;fill:currentColor}
+.week-promo.winter .icon{fill:none;stroke-width:2}
+.week-promo.winter:not(.achieved){color:#135265}
+.week-promo.winter:not(.achieved):before{background:#e2f5ff;border-color:#c3e3ed}
+[data-theme=dark] .week-promo.winter:not(.achieved){color:#adf2ff}
+[data-theme=dark] .week-promo.winter:not(.achieved):before{background:#1b3441;border-color:#355961}
 [data-theme=dark] .week-promo:before{background:#26331f;border-color:#405135}
 [data-theme=dark] .week-promo{color:var(--green)}
 [data-theme=dark] .week-promo.achieved{color:#57f7cd}
@@ -19,12 +33,37 @@
 .challenge-stage{background:#1a1e20;overflow:hidden;border-radius:22px;position:relative;display:flex;align-items:center;isolation:isolate;min-height:148px;padding:26px;color:white}
 .challenge-stage:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(118deg,transparent 0 42px,#ffffff08 43px 90px,transparent 90px 125px);z-index:-1}
 .challenge-stage:after{content:'';position:absolute;inset:-70px -50px -80px 26%;background:radial-gradient(#85f7db66 .85px,transparent 1px) 50% 50%/6px 6px;mask-image:radial-gradient(closest-side,black 10%,transparent 99%);z-index:-1}
-.stage-copy{width:61%;position:relative;z-index:2}
+.stage-copy{width:57%;position:relative;z-index:2}
+#challenge-heading:focus{outline:none}
 .stage-copy strong,.stage-copy span{display:block}
 .stage-copy strong{font-size:clamp(38px,11vw,57px);font-weight:750;color:#63ffda;letter-spacing:-.065em;line-height:1.04}
 .stage-copy span{font-size:16px;font-weight:530;line-height:1.24;letter-spacing:-.02em;margin-top:8px}
 #neon-head{display:grid;place-items:center;position:absolute;right:2%;top:0;width:41%;height:100%}
 #neon-head .head-art{display:block;width:100%;height:100%;max-height:144px;transform:rotate(-5deg);overflow:visible}
+.holiday-lights{display:none;pointer-events:none;position:absolute;inset:0;width:100%;height:100%;color:#e1ffff}
+.challenge-stage[data-look=newyear]{background:radial-gradient(ellipse at 84% 77%,#126481,transparent 58%),linear-gradient(115deg,#10202e,#0f3f54)}
+.challenge-stage[data-look=newyear]:before{opacity:.6}
+.challenge-stage[data-look=newyear]:after{background-image:radial-gradient(#9ffbff55 1px,transparent 1.15px);background-size:8px 8px}
+.challenge-stage[data-look=newyear] .holiday-lights{display:block}
+.challenge-stage[data-look=newyear] .stage-copy{padding-top:12px}
+.challenge-stage[data-look=newyear] .stage-copy strong{color:#8bffe5}
+.challenge-stage[data-look=newyear] #neon-head .head-art{transform:rotate(-2deg) scale(.97)}
+.reward-choice{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:17px;background:var(--page);margin-top:10px}
+.reward-choice button{min-width:0;gap:7px;min-height:40px;padding:6px;border-radius:13px;font-size:14px;letter-spacing:-.018em;font-weight:600;line-height:1.2;color:var(--subtle)}
+.reward-choice button[aria-pressed=true]{color:#102a31;background:white;box-shadow:0 1px 5px #1326371a}
+.reward-choice .icon{width:17px;height:17px;flex-shrink:0;stroke-width:2}
+.reward-choice [aria-pressed=true][data-reward=newyear] .icon{color:#077895}
+.reward-choice [aria-pressed=true][data-reward=neon] .icon{color:#7536d0}
+[data-theme=dark] .reward-choice{background:#171c17}
+[data-theme=dark] .reward-choice [aria-pressed=true]{background:#354347;color:#f6fcfb}
+[data-theme=dark] .reward-choice [aria-pressed=true][data-reward=newyear] .icon{color:#88eee7}
+[data-theme=dark] .reward-choice [aria-pressed=true][data-reward=neon] .icon{color:#e2bbff}
+@media(prefers-reduced-motion:no-preference){
+ .holiday-lights .snow-dots{animation:wintersnow 3.8s ease-in-out infinite alternate}
+ #challenge[open] .head-art{animation:reward-in .24s ease-out}
+ @keyframes wintersnow{from{opacity:.62;transform:translateY(-3px)}to{opacity:1;transform:translateY(4px)}}
+ @keyframes reward-in{from{opacity:.5;translate:0 5px}to{opacity:1;translate:0 0}}
+}
 .challenge-date.upcoming b{color:var(--subtle)}
 #challenge-rule{font-size:16px;letter-spacing:-.012em;line-height:1.43;margin-top:18px}
 .challenge-score{display:flex;justify-content:space-between;align-items:center;margin-top:19px;font-size:15px;font-weight:540;letter-spacing:-.018em}
@@ -47,11 +86,11 @@
 }
 @media(min-width:761px) and (max-width:950px){
  .looks{gap:7px}
- .look{font-size:12px}
+ .look{font-size:12px;justify-content:flex-start}
  .look-picture .head-art{width:83%}
 }
 @media(max-width:760px){
- .looks{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .looks{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 9px}
  .looks .look,.looks .look:nth-child(5){grid-column:auto}
  .channel-footer{gap:9px}
  .week-promo{font-size:13px;padding:0 10px}
@@ -61,6 +100,7 @@
  #challenge .dialog-body{padding:16px 18px 9px}
  .challenge-stage{padding:18px;min-height:129px}
  .stage-copy span{font-size:14px}
+ .reward-choice button{font-size:13px}
  #challenge-rule{font-size:15px;margin-top:14px}
  #challenge-week{gap:3px}
  .challenge-date{border-radius:12px;height:54px}
@@ -80,6 +120,8 @@
   #challenge .dialog-body{padding-block:9px 5px}
   #challenge .dialog-top{margin-bottom:8px}
   .challenge-stage{min-height:98px;padding-block:12px}
+  .reward-choice{margin-top:6px;padding:2px}
+  .reward-choice button{min-height:35px}
   #neon-head .head-art{max-height:100px}
   .stage-copy strong{font-size:36px}
   .stage-copy span{font-size:13px;margin-top:3px}

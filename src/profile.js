@@ -60,7 +60,7 @@ function drawProfile(lookId=null){
     if(locked)button.setAttribute('aria-label',look.title+', '+button.title);
     button.addEventListener('click',()=>{
       if(readStorage()){onDataChange();return;}
-      if(look.challenge && locked){showChallenge();return;}
+      if(look.challenge && locked){showChallenge(look.id);return;}
       if(locked)drawProfile(look.id===previewLook?null:look.id);
       else{
         state.hero.look=look.id;persist();drawProfile();draw();

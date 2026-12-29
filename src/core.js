@@ -55,7 +55,7 @@ function persist(){
   invalidateSummary();
   if(storageBlocked)return false;
   try{
-    const raw=JSON.stringify(state);
+    const raw=encodeState(state);
     if(macSave){macSave.postMessage(raw);nativeData=raw;}
     else localStorage.setItem(storeKey,raw);
     lastStored=raw;return true;
@@ -201,6 +201,9 @@ function draw(){
   drawRunner($('day-hero'),milestones().look);
   drawCards(day);
   const promoButton=$('day-challenge');
+  const winter=featuredReward(today)==='newyear';
+  promoButton.classList.toggle('winter',winter);
+  iconTo(promoButton,winter?'snow':'bolt');
   promoButton.classList.toggle('achieved',!!milestones().week.earned);
   labelButton(promoButton,t('inviteIntro')+' · '+milestones().week.completed.size+' / 3');
   if($('challenge').open)drawChallenge();

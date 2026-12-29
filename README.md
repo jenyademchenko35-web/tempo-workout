@@ -10,7 +10,7 @@ Tempo is a free workout tracker for the browser. Log a whole round in one tap or
 
 ## [Join the 3 in 7 challenge](https://jenyademchenko35-web.github.io/tempo-workout/3/?lang=en)
 
-Log at least one set on three different days within a week to unlock **Neon**. A rest day never resets this challenge. Use **Invite a friend** to share a public invitation without sharing your logs or personal records.
+Log at least one set on three different days in any seven-day window to unlock **Neon** and **New Year** together. Preview both in the challenge and switch between them in **Hero**. If you already earned Neon, New Year is in your collection too. Both stay available year-round. **Invite a friend** shares a public invitation without your workout history.
 
 ## Your first workout
 

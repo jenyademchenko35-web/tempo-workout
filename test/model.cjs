@@ -56,4 +56,34 @@ assert.equal(challenge([0,2,6,9,13],30).completed.size,3);
 assert.equal(challenge([0,2,6],2).earned,null);
 assert.equal(challenge([0,2,6,10],30).earned,plus(6));
 console.log('PASS distinct local days, rolling week, future entries and retained Neon reward');
+for (const [d,look] of [
+  ['2026-11-30','neon'],['2026-12-01','newyear'],['2026-12-31','newyear'],
+  ['2027-01-01','newyear'],['2027-01-14','newyear'],['2027-01-15','neon'],['2028-02-29','neon']
+])assert.equal(featuredReward(d),look);
+state=makeState();
+today=plus(6);
+state.days={[day]:{push:[20]},[plus(2)]:{abs:[10]}};
+state.hero.look='newyear';
+invalidateSummary();
+assert.equal(milestones().look.id,'base','locked reward cannot be equipped by a backup');
+state.days[today]={push:[20]};
+invalidateSummary();
+assert.equal(milestones().look.id,'newyear');
+assert.equal(milestones().xp,30);
+const exported=encodeState(state,2);
+assert.equal(JSON.parse(exported).hero.look,'neon','compatible with 3.1');
+assert.equal(state.hero.look,'newyear','export does not change the active look');
+state=decode(exported);today=plus(151);invalidateSummary();
+assert.equal(milestones().look.id,'newyear','the outfit survives the winter and a restore');
+assert.equal(milestones().sets,3);
+state.hero.look='neon';
+const classicNeon=encodeState(state);
+assert.equal(JSON.parse(classicNeon).hero.variant,undefined);
+state=decode(classicNeon);invalidateSummary();
+assert.equal(milestones().look.id,'neon','existing Neon selection is respected');
+assert.equal(milestones().week.earned,plus(6));
+assert.equal(looks.filter(x=>x.challenge).length,2);
+state.hero.look='auto';invalidateSummary();
+assert.equal(milestones().look.id,'base','preview does not take over automatic selection');
+console.log('PASS New Year boundaries, reward access, selection, 3.1 fallback and saved data');
 `,{assert:nodeAssert,console});

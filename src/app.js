@@ -1,7 +1,7 @@
 let incoming=null,dayAlarm=0;
 function saveCopy(){
   if(readStorage())onDataChange();
-  const text=JSON.stringify(state,null,2),name=t('brand')+'-3-'+today+'.json';
+  const text=encodeState(state,2),name=t('brand')+'-3-'+today+'.json';
   if(window.webkit?.messageHandlers?.tempoBackup){
     window.webkit.messageHandlers.tempoBackup.postMessage({text,name});return;
   }

@@ -12,12 +12,31 @@ function challengeWeek(activeDays,day){
   const completed=new Set(activeDays.filter(key=>key>=begin && key<=(earned||day)));
   return {earned,begin,end,completed};
 }
+// Both looks are earned together. Local dates only affect the initial preview.
+function featuredReward(day){
+  const mmdd=day.slice(5);
+  return mmdd>='12-01'||mmdd<='01-14'?'newyear':'neon';
+}
+let previewReward=null;
+function drawReward(){
+  const score=milestones(),got=!!score.week.earned;
+  const reward=looks.find(look=>look.challenge && look.id===(previewReward||featuredReward(today)));
+  const stage=$('reward-stage');
+  if(stage.dataset.look!==reward.id){
+    stage.dataset.look=reward.id;
+    $('neon-head').replaceChildren(runnerArt(reward,true));
+  }
+  for(const button of $$('#reward-choice button'))
+    button.setAttribute('aria-pressed',String(button.dataset.reward===reward.id));
+  const isWearing=score.look.id===reward.id;
+  $('begin-challenge').textContent=got?(isWearing?t('myHero'):t('wearLook',{name:reward.title})):
+    t(stats(today).off?'today':'challengeStart');
+}
 function drawChallenge(){
   const score=milestones(),week=score.week;
   const got=!!week.earned;
   const progress=week.completed.size+' / 3';
-  const neon=looks.find(look=>look.id==='neon');
-  $('neon-head').replaceChildren(runnerArt(neon,true));
+  drawReward();
   $('challenge-gift').textContent=t(got?'neonEarned':'neonGift');
   $('challenge-rule').textContent=t(got?'neonDaysDone':'challengeRule');
   $('challenge-count').textContent=progress;
@@ -32,13 +51,11 @@ function drawChallenge(){
     if(date>today)cell.classList.add('upcoming');
     return cell;
   }));
-  const isWearing=score.look.id==='neon';
-  const primary=$('begin-challenge');
-  primary.textContent=got?(isWearing?t('myHero'):t('wearNeon')):t(stats(today).off?'today':'challengeStart');
   $('challenge').classList.toggle('won',got);
 }
-function showChallenge(){
+function showChallenge(lookId){
   sync();
+  previewReward=looks.find(look=>look.challenge && look.id===lookId)?.id || featuredReward(today);
   $('invite-fallback').hidden=true;
   $('invite-feedback').hidden=true;
   drawChallenge();
@@ -68,15 +85,21 @@ async function inviteFriend(){
   }
 }
 function bindChallenge(){
-  $('day-challenge').addEventListener('click',showChallenge);
+  $('day-challenge').addEventListener('click',()=>showChallenge());
+  for(const button of $$('#reward-choice button')){
+    button.addEventListener('click',()=>{
+      previewReward=button.dataset.reward;
+      drawReward();
+    });
+  }
   $('invite-friend').addEventListener('click',inviteFriend);
   $('begin-challenge').addEventListener('click',()=>{
     if(readStorage()){onDataChange();return;}
     const score=milestones();
     $('challenge').close();
     if(score.week.earned){
-      if(score.look.id!=='neon'){
-        state.hero.look='neon';persist();draw();
+      if(score.look.id!==previewReward){
+        state.hero.look=previewReward;persist();draw();
       }
       changeView('hero');animate($('profile-banner'));
     }else changeView('day');

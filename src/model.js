@@ -65,7 +65,8 @@ const looks=[
   {id:'cap',get title(){return t('look_cap')},level:5,color:'#96efcc',trim:'#fffefa'},
   {id:'crown',get title(){return t('look_crown')},level:8,color:'#ffde54',trim:'#fff9da'},
   {id:'cosmos',get title(){return t('look_cosmos')},level:12,color:'#ffa3da',trim:'#fffefa'},
-  {id:'neon',get title(){return t('look_neon')},challenge:true,color:'#57f7cd',trim:'#fffefa'}
+  {id:'neon',get title(){return t('look_neon')},challenge:true,color:'#57f7cd',trim:'#fffefa'},
+  {id:'newyear',get title(){return t('look_newyear')},challenge:true,color:'#78ffda',trim:'#f9ffff'}
 ];
 const stock=(n=5,p=20,a=10,rest=60)=>({rounds:n,rest,off:false,items:[{id:'push',qty:p},{id:'abs',qty:a}]});
 const standard=stock();
@@ -146,6 +147,11 @@ function validatePlan(plan,source){
   });
   return {rounds:plan.rounds,off:plan.off,rest:plan.rest,items};
 }
+// A 3.1 tab or a 3.1 backup reader can still open the log and show the base Neon look.
+function encodeState(data,space){
+  if(data.hero.look!=='newyear')return JSON.stringify(data,null,space);
+  return JSON.stringify({...data,hero:{...data.hero,look:'neon',variant:'newyear'}},null,space);
+}
 function decode(raw){
   const file=JSON.parse(raw);
   check(object(file));
@@ -155,6 +161,7 @@ function decode(raw){
   check(file.hero.look==='auto'||looks.some(l=>l.id===file.hero.look));
   const data=makeState();
   data.hero={name:file.hero.name.trim(),look:file.hero.look,named:file.hero.named===true||file.hero.name!=='Темп'};data.sound=file.sound;data.rest=file.rest;
+  if(file.hero.look==='neon' && file.hero.variant==='newyear')data.hero.look='newyear';
   for(const [id,item] of Object.entries(file.custom)){
     check(validCustomId(id) && object(item) && tidyText(item.name,36) && validArt(item.art) &&
       ['rep','s'].includes(item.unit) && whole(item.qty,qtyMax(item.unit)));
