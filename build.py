@@ -15,12 +15,13 @@ def render():
     page=page.replace('{{fonts}}',defs).replace('{{license}}','<!--\n'+(fonts/'OFL.txt').read_text()+'\n-->').replace('{{favicon}}',uri(src/'favicon.svg','image/svg+xml'))
     page=page.replace('{{wordmarks}}',read('brand.svg')+'\n'+read('brand-latin.svg'))
     page=page.replace('{{language-dialog}}',read('language.html'))
-    for tag in ('theme-boot.js','basic.html','challenge.html','progress.html','plan.html','hero.html','workout.html','planner-dialogs.html','sets.html','recap.html','kit.html'):
+    for tag in ('theme-boot.js','basic.html','challenge.html','progress.html','plan.html','hero.html','workout.html','planner-dialogs.html','sets.html','recap.html','kit.html','training.html','account.html'):
         page=page.replace('{{'+tag+'}}',read(tag))
+    page=page.replace('{{disk-logo}}',uri(src/'art/yandex-disk.svg','image/svg+xml'))
     page=page.replace('{{trophy.svg}}',read('art/trophy.svg'))
     page=page.replace('{{channel-url}}',CHANNEL_URL).replace('{{channel-handle}}','@'+CHANNEL_HANDLE)
-    styles='\n'.join(read(f) for f in ('base.css','home.css','planner.css','progress.css','profile.css','workout.css','mobile.css','locales.css','theme.css','challenge.css','sets.css','recap.css','kit.css'))
-    scripts='\n'.join(read(f) for f in ('i18n.js','model.js','routines.js','core.js','planner.js','progress.js','profile.js','workout.js','language.js','theme.js','challenge.js','sets.js','recap.js','kit.js','app.js'))
+    styles='\n'.join(read(f) for f in ('base.css','home.css','planner.css','progress.css','profile.css','workout.css','mobile.css','locales.css','theme.css','challenge.css','sets.css','recap.css','kit.css','training.css','account.css'))
+    scripts='\n'.join(read(f) for f in ('i18n.js','model.js','routines.js','trends.js','sync-model.js','yandex.js','sync-service.js','core.js','planner.js','progress.js','profile.js','workout.js','language.js','theme.js','challenge.js','sets.js','recap.js','kit.js','training.js','poster.js','account.js','app.js'))
     page=page.replace('{{styles}}',styles).replace('{{scripts}}',scripts)
     runner=read('runner.svg')
     deps=re.search(r'<defs>(.*?)</defs>',runner,re.S).group(1)
@@ -111,6 +112,9 @@ def build_site(template,translations):
     site=re.sub(r'<script>.*?</script>',lambda _: '<script src="__BASE__'+cache_files[1]+'"></script>',template,flags=re.S)
     site=re.sub(r'<style>.*?</style>',lambda _: '<link rel="stylesheet" href="__BASE__'+cache_files[0]+'">',site,flags=re.S)
     save('.nojekyll','')
+    save('auth/index.html',read('auth.html')+'\n')
+    save('auth/return.js',read('auth-return.js')+'\n')
+    save('privacy/index.html',(PWA/'privacy.html').read_text(encoding='utf-8'))
     for img in ['apple-touch-icon.png','tempo-192.png','tempo-512.png','tempo-maskable.png']:
         rel='icons/'+img
         save(rel,(PWA/rel).read_bytes())

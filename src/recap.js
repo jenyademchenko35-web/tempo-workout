@@ -103,6 +103,8 @@ function drawRecap(anchor){
   $('recap-next').disabled=shift(current.start,7)>today;
   $('recap-days').textContent=number(current.active)+' / '+number(current.days.filter(d=>d!==null).length);
   $('recap-xp').textContent=number(current.xp)+' XP';
+  const goal=assessGoal(weeklyGoalFor(current.start),current);
+  message($('weekly-goal-report'),goal?t('goalWeek')+' · '+goalCaption(goal):'');
   $('recap-calendar').replaceChildren(...current.days.map((n,i)=>{
     const date=shift(current.start,i),el=make('span','recap-day');
     el.classList.toggle('has-sets',!!n);
@@ -163,12 +165,13 @@ function bindRecap(){
     $(id).addEventListener('click',()=>drawRecap(shift(weeklyReport.current.start,n)));
   $('recap-preview').addEventListener('click',()=>{
     if(!weeklyReport?.current.active)return;
-    $('share-exercises').checked=false;drawShareText();openPanel('week-share');
+    $('share-exercises').checked=false;switchReport('text');drawShareText();openPanel('week-share');
   });
   $('share-exercises').addEventListener('change',drawShareText);
   $('week-share').addEventListener('close',()=>{
     if($('week-share').open)return;
     $('week-telegram').removeAttribute('href');
+    resetPoster();
     $('week-copy-text').value='';$('share-exercises').checked=false;
   });
   $('week-copy').addEventListener('click',async()=>{

@@ -1,4 +1,4 @@
-let period='week',periodFocus=today,metric='rounds',selectedBucket=null;
+let period='week',periodFocus=today,metric='rounds',selectedBucket=null,metricChosen=false;
 function rangeFor(key,span){
   if(span==='week'){const start=mondayOf(key);return [start,shift(start,6)];}
   if(span==='month')return [firstOf(key),lastOf(key)];
@@ -62,6 +62,7 @@ function metricValue(value){
 function drawProgress(){
   const score=milestones(),[start,end]=rangeFor(periodFocus,period);
   drawRecapButton(period==='week'?start:mondayOf(today));
+  drawGoalBrief();
   const volumes={};
   const groups=bucketsFor(start,end),totals={},ids=new Set();
   for(const g of groups){
@@ -89,7 +90,10 @@ function drawProgress(){
   const variants=[['rounds',t('rounds')],['sets',t('sets')],...[...ids].map(id=>[id,namesOf(id).name])];
   if(Object.keys(score.heaviest).length)variants.splice(2,0,['volume',t('volume')+' · '+t('kg')]);
   for(const id of ids)if(score.heaviest[id])variants.push(['peak:'+id,namesOf(id).name+' · '+t('maxLoad')]);
-  if(!variants.some(([key])=>key===metric))metric='rounds';
+  if(!variants.some(([key])=>key===metric))metricChosen=false;
+  // A complete round may require many different exercises. Show logged work
+  // immediately, even before the first full round, until a metric is chosen.
+  if(!metricChosen)metric=groups.some(g=>g.sets)&&!groups.some(g=>g.done)?'sets':'rounds';
   const selector=$('metric');
   selector.replaceChildren(...variants.map(([id,text])=>new Option(text,id)));
   selector.value=metric;
@@ -154,7 +158,7 @@ function drawProgress(){
     const name=make('button','move-name');
     name.append(exerciseArt(it.art),make('strong','',it.name));
     name.title=t('showChart');
-    name.addEventListener('click',()=>{metric=id;drawProgress();$('metric').focus({preventScroll:true});$('view-progress').scrollIntoView({block:'start'});});
+    name.addEventListener('click',()=>{metricChosen=true;metric=id;drawProgress();$('metric').focus({preventScroll:true});$('view-progress').scrollIntoView({block:'start'});});
     const best=make('button','best-record');
     best.disabled=!score.best[id];
     best.append(make('strong','',qtyLabel(score.best[id]||0,it.unit)));
@@ -172,7 +176,7 @@ function drawProgress(){
       weight.append(icon('chart'),make('strong','',t('maxLoad')+' · '+kgLabel(peak.kg)));
       weight.dataset.peak=id;
       labelButton(weight,it.name+' · '+t('showChart')+' · '+t('maxLoad'));
-      weight.addEventListener('click',()=>{metric='peak:'+id;drawProgress();$('metric').focus({preventScroll:true});$('view-progress').scrollIntoView({block:'start'});});
+      weight.addEventListener('click',()=>{metricChosen=true;metric='peak:'+id;drawProgress();$('metric').focus({preventScroll:true});$('view-progress').scrollIntoView({block:'start'});});
       const date=make('button','max-load');
       date.append(make('span','',dateOnly(peak.date,true,peak.date.slice(0,4)!==today.slice(0,4))),icon('next'));
       labelButton(date,it.name+' · '+t('openRecord')+' · '+date.textContent);
@@ -216,7 +220,7 @@ function bindProgress(){
     periodFocus=today>=start && today<=end?today:selectedBucket||periodFocus;
     period=btn.dataset.period;selectedBucket=null;drawProgress();
   });
-  $('metric').addEventListener('change',e=>{metric=e.target.value;drawProgress();});
+  $('metric').addEventListener('change',e=>{metricChosen=true;metric=e.target.value;drawProgress();});
   $('chart-prev').addEventListener('click',()=>changePeriod(-1));
   $('chart-next').addEventListener('click',()=>changePeriod(1));
   $('period-today').addEventListener('click',()=>{periodFocus=today;selectedBucket=null;drawProgress();});

@@ -1,7 +1,10 @@
 <section id="view-plan" class="view" aria-labelledby="planner-title" hidden>
   <div class="head-row">
     <div><h1 id="planner-title">[[weeklyPlan]]</h1><p class="subtitle">[[repeats]]</p></div>
-    <button class="secondary plan-preview" id="open-overview" aria-label="[[overview]]" title="[[overview]]">{{icon:calendar}}<span>[[overview]]</span></button>
+    <div class="plan-shortcuts">
+      <button class="secondary plan-preview" id="quick-plan" aria-haspopup="dialog" aria-label="[[quickStart]]" title="[[quickStart]]">{{icon:spark}}<span>[[quickStart]]</span></button>
+      <button class="secondary plan-preview" id="open-overview" aria-label="[[overview]]" title="[[overview]]">{{icon:calendar}}<span>[[overview]]</span></button>
+    </div>
   </div>
   <div class="planner-grid">
     <aside class="paper schedule-panel" aria-label="[[schedule]]">

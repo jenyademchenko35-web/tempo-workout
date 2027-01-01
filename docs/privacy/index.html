@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Темп · Как хранятся данные</title>
+  <link rel="icon" href="../icons/tempo-192.png">
+  <style>
+    :root{color-scheme:light dark;--back:#f5f6f2;--ink:#181a18;--muted:#565f55;--border:#d6dcd0;--accent:#c1fa58}
+    @media(prefers-color-scheme:dark){:root{--back:#141714;--ink:#edf1ea;--muted:#bec8b8;--border:#354033}}
+    *{box-sizing:border-box}body{background:var(--back);color:var(--ink);font:17px/1.54 system-ui,sans-serif;margin:0}
+    main{max-width:730px;margin:auto;padding:36px 23px 70px}header{display:flex;justify-content:space-between;align-items:center;gap:14px}
+    a{color:inherit;text-underline-offset:3px}a:focus-visible{outline:3px solid #6797f0;outline-offset:4px}
+    header a:first-child{display:flex;gap:10px;align-items:center;font-weight:780;font-size:23px;text-decoration:none;letter-spacing:-.055em}
+    header img{width:36px;height:36px;border-radius:11px}h1{margin:42px 0 18px;font-size:clamp(34px,6vw,52px);line-height:1.08;letter-spacing:-.055em}
+    h2{margin:30px 0 5px;font-size:23px;line-height:1.23;letter-spacing:-.035em}p{color:var(--muted);margin:10px 0}
+    .lead{font-size:19px;color:var(--ink);font-weight:520}.note{font-size:14px}
+    .start{display:inline-block;background:var(--accent);color:#161c13;font-weight:650;text-decoration:none;border-radius:28px;padding:12px 20px;margin:15px 0}
+    section{margin-top:30px;border-top:1px solid var(--border);padding-top:6px}
+  </style>
+</head>
+<body>
+<main>
+  <header><a href="../ru/"><img src="../icons/tempo-192.png" alt="">Темп</a><a href="#en" lang="en">English</a></header>
+  <h1>Как хранятся данные</h1>
+  <p class="note">Версия 3.7.3 · 1 января 2027 г.</p>
+  <p class="lead">Для тренировок аккаунт не нужен. Если выбрать «Продолжить без входа», записи останутся в этом приложении или браузере.</p>
+  <h2>Что попадает в журнал</h2>
+  <p>«Темп» сохраняет даты тренировок, упражнения, подходы, число повторений, вес снарядов, длительность, планы, шаблоны, цели, настройки инвентаря, имя и облик героя. Статистика и награды рассчитываются на устройстве.</p>
+  <h2>Вход и синхронизация</h2>
+  <p>Если войти через Яндекс ID и разрешить доступ, «Темп» сохранит версии журнала в <a href="https://yandex.ru/dev/yandex-360/disk/rest/ru/concepts/app-folders">папке приложения на твоём Яндекс Диске</a>. Они нужны для продолжения тренировки на другом устройстве. При изменении записей обмен запускается автоматически. Для двух разных заполненных журналов приложение предлагает проверить данные перед объединением.</p>
+  <p>Пароль вводится у Яндекса. «Темп» запрашивает только доступ к своей папке. Для синхронизации приложение напрямую обращается к сервисам Яндекса. Данные входа в резервную копию журнала не входят. Язык, тема, звук и работающие таймеры остаются местными.</p>
+  <p>В браузере вход действует до закрытия или перезагрузки вкладки. На Mac и Android можно выбрать «Запомнить вход». Для хранения данных входа используются Связка ключей macOS или шифрование с ключом Android Keystore.</p>
+  <h2>Копии и отправка другим людям</h2>
+  <p>Выгруженный файл JSON содержит журнал и героя. Храни его в личной папке. Ссылку на план сможет прочитать любой, кому она попадёт. В ней есть упражнения, нагрузка и отдых. Карточка PNG показывает сводные итоги недели. Для отправки в Telegram ты сам выбираешь получателя. Проверь текст, особенно если включил подробные результаты.</p>
+  <h2>Как отключить обмен и удалить записи</h2>
+  <p>В настройках аккаунта выбери «Выйти на этом устройстве». Выход сохраняет местные записи и файлы на Диске. Разрешение можно отозвать в <a href="https://id.yandex.ru/">Яндекс ID</a>. Чтобы убрать облачные версии, сначала выйди на всех устройствах, затем удали файлы в папке «Темп» на Диске и при необходимости очисти их из корзины.</p>
+  <p>Местные данные можно удалить в настройках браузера или очисткой хранилища приложения в Android. На Mac приложение и виджет используют общий журнал. Перед удалением данных или переходом на другое устройство сохрани нужную копию. Отдельно проверь свои выгруженные файлы.</p>
+  <h2>Сторонние сервисы</h2>
+  <p>Сайт размещён на GitHub Pages. К работе сайтов и облака применяются правила соответствующих сервисов. Подробнее в <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">документации GitHub</a> и <a href="https://yandex.ru/legal/confidential/">политике Яндекса</a>.</p>
+  <p>О работе приложения можно спросить на <a href="https://github.com/jenyademchenko35-web/tempo-workout/issues">странице проекта</a>. Обращения там открытые. Не прикладывай свой журнал, код входа и личные данные.</p>
+  <a class="start" href="../ru/">Открыть «Темп»</a>
+  <section lang="en" id="en">
+    <h2>Tempo · Your data</h2>
+    <p>Guest mode stores your workout journal in this app or browser. Workouts, dates, plans, exercise names, weights, reps, durations, goals, equipment, templates and your hero are included. Statistics are computed on your device.</p>
+    <p>Signing in with Yandex ID enables automatic sync in Tempo’s own Yandex Disk folder. Your password stays with Yandex. You can choose to remember sign-in on a Mac or Android device. Web sign-in ends on reload or close. Language, appearance, sound and running timers stay local.</p>
+    <p>Signing out stops sync on this device. To remove cloud copies, sign out everywhere, revoke access in Yandex ID and remove your files from Yandex Disk. You can clear local data in browser or device settings. Keep exported backups private. A shared routine link includes exercise names and targets. Check what you share before choosing a recipient.</p>
+    <p>For public support, use <a href="https://github.com/jenyademchenko35-web/tempo-workout/issues">GitHub Issues</a>. Keep private information out of public reports.</p>
+    <a class="start" href="../en/">Open Tempo</a>
+  </section>
+</main>
+</body>
+</html>

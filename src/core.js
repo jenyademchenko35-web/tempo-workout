@@ -2,6 +2,7 @@ const storeKey='temp.workout.v2';
 const macSave=window.webkit?.messageHandlers?.tempoSave;
 let nativeData=window.tempoSeed??null;
 let lastStored=null, storageBlocked=false, outgoingNotice=0;
+let journalSaved=()=>{};
 function icon(name){
   const el=document.createElementNS('http://www.w3.org/2000/svg','svg');
   el.setAttribute('class','icon');el.setAttribute('aria-hidden','true');
@@ -51,14 +52,16 @@ function readStorage(){
     return true;
   }catch{storageIssue(true);return false;}
 }
-function persist(){
+function persist(fromDisk=false){
   invalidateSummary();
   if(storageBlocked)return false;
   try{
     const raw=encodeState(state);
     if(macSave){macSave.postMessage(raw);nativeData=raw;}
     else localStorage.setItem(storeKey,raw);
-    lastStored=raw;return true;
+    lastStored=raw;
+    if(!fromDisk)queueMicrotask(journalSaved);
+    return true;
   }catch{storageIssue();return false;}
 }
 if(macSave){
@@ -123,17 +126,24 @@ function cardFor(it){
   box.innerHTML=$('card-template').innerHTML.replaceAll('@@',it.id);
   const card=box.firstElementChild;
   card.querySelector('.exercise-top').append(exerciseArt(it.art));
-  card.querySelector('h2').textContent=it.name;
+  const detail=make('button','move-history');
+  detail.type='button';detail.id=it.id+'-history';
+  detail.append(make('span','',it.name),icon('chart'));
+  detail.setAttribute('aria-haspopup','dialog');
+  labelButton(detail,t('moveHistory')+' · '+it.name);
+  detail.addEventListener('click',()=>openMoveHistory(it.id,selected));
+  card.querySelector('h2').append(detail);
   card.querySelector('.segments').setAttribute('aria-label',it.name);
   card.dataset.key=it.id;
   card.querySelector('.subtract').addEventListener('click',()=>mark(it.id,-1));
   card.querySelector('.add').addEventListener('click',()=>startLog(it.id));
+  card.querySelector('.add-extra').addEventListener('click',()=>openSetLog(it.id,'extra'));
   card.querySelector('.edit-sets').addEventListener('click',()=>openSetLog(it.id));
   card.querySelector('.logged-load').addEventListener('click',()=>openSetLog(it.id,'history'));
   return card;
 }
 function drawCards(day){
-  const sig=JSON.stringify(day.items.map(it=>[it.id,it.name,it.art]));
+  const sig=lang+JSON.stringify(day.items.map(it=>[it.id,it.name,it.art]));
   if($('exercises').dataset.structure!==sig){
     $('exercises').dataset.structure=sig;
     $('exercises').replaceChildren(...day.items.map(cardFor));
@@ -150,6 +160,7 @@ function drawCards(day){
       $(id+'-caption').textContent=complete?setsLabel(n)+' · '+t('done'):
         t('setIndex',{n:n+1,total:item.goalN})+' · '+setLabel(qty,unit,item.kg);
     }else if(item.kg!=null)$(id+'-caption').textContent+=' · '+kgLabel(item.kg);
+    if(item.extra)$(id+'-caption').textContent=setsLabel(n)+' · '+t('aboveGoal',{n:item.extra});
     labelButton($(id+'-sets'),item.name+' · '+$(id+'-caption').textContent+' · '+t('editSets'));
     const logged=$(id+'-load');
     logged.hidden=!(item.hasLoads||item.trackWeight&&n);
@@ -177,12 +188,18 @@ function drawCards(day){
     const minus=$(id+'-minus'),plus=$(id+'-plus');
     minus.disabled=n===0;
     labelButton(minus,item.name+', '+t('removeSet')+(n?' ('+setLabel(row[n-1],unit,item.loads[n-1],false)+')':''));
-    plus.disabled=complete;
+    const extra=$(id+'-extra');
+    extra.hidden=!complete||n>=MAX_ROUNDS;
+    extra.querySelector('span').textContent=t('oneMore');
+    labelButton(extra,item.name+' · '+t('extraSet'));
+    plus.disabled=complete;plus.hidden=!extra.hidden;
     iconTo(plus,complete?'check':'plus');
     plus.querySelector('span').textContent=complete?'':unit==='s'&&qty>=600?timeText(qty):qtyText;
     labelButton(plus,item.name+', '+(complete?t('complete'):t('addSet')+', '+setLabel(qty,unit,item.kg)));
-    const label=t('setIndex',{n,total:item.goalN})+', '+fractionText(qtyLabel(amount,unit),qtyLabel(limit,unit));
-    segments($(id+'-segments'),Array.from({length:item.goalN},(_,i)=>i<n?1:0),item.trackWeight?n:amount,item.trackWeight?item.goalN:limit,label);
+    const label=t('setIndex',{n:item.inPlan,total:item.goalN})+', '+fractionText(qtyLabel(amount,unit),qtyLabel(limit,unit))+
+      (item.extra?', '+t('aboveGoal',{n:item.extra}):'');
+    const asSets=!!item.targets||item.trackWeight||!!item.extra;
+    segments($(id+'-segments'),Array.from({length:item.goalN},(_,i)=>i<n?1:0),asSets?item.inPlan:amount,asSets?item.goalN:limit,label);
   }
 }
 function scoreText(day){
@@ -204,7 +221,7 @@ function draw(){
   $('rounds-unit').textContent=roundWord(day.n);
   $('big-score').classList.toggle('double',day.n>9);
   $('percentage').textContent=day.percent+'%';
-  segments($('all-segments'),Array.from({length:day.n},(_,i)=>day.items.filter(it=>it.n>i).length/day.items.filter(it=>it.goalN>i).length),day.percent,100,day.percent+'%. '+scoreText(day));
+  segments($('all-segments'),Array.from({length:day.n},(_,i)=>day.items.filter(it=>it.inPlan>i).length/day.items.filter(it=>it.goalN>i).length),day.percent,100,day.percent+'%. '+scoreText(day));
   $('add-round').disabled=day.finished||day.off;
   $('round-text').textContent=day.finished?t('planDone'):uneven?t('finishRound'):t('logRound');
   const desc=day.finished?t('allDone'):day.pending.map(it=>it.name+' · '+setLabel(it.qty,it.unit,it.kg)).join(', ');
@@ -220,6 +237,7 @@ function draw(){
   $('start-workout').setAttribute('aria-haspopup',String(!toProfile));
   drawRunner($('day-hero'),milestones().look);
   drawCards(day);
+  updateStartHint(day);
   const promoButton=$('day-challenge');
   const winter=featuredReward(today)==='newyear';
   promoButton.classList.toggle('winter',winter);
@@ -293,7 +311,7 @@ function mark(kind,step=1,fromGuide=false,actual=null){
         if(actual?.index!=null){
           if(!whole(actual.index,row.length-1,0))return null;
           row[actual.index]=value;
-        }else if(row.length<item.goalN)row.push(value);
+        }else if(row.length<item.goalN||(actual?.extra===true&&row.length<MAX_ROUNDS))row.push(value);
         else return null;
       }else return null;
       if(!row.length)delete next[kind];
@@ -302,6 +320,7 @@ function mark(kind,step=1,fromGuide=false,actual=null){
     if(undoStack.length>300)undoStack.shift();
   }
   if(Object.keys(next).length)state.days[selected]=next;else delete state.days[selected];
+  if(before.items.some(it=>(next[it.id]?.length||0)>it.goalN))state.format='temp-5';
   if(state.format==='temp-2'&&Object.values(next).some(row=>row.some(v=>typeof v!=='number')))state.format='temp-3';
   if(!fromGuide && selected===today && session)endSession();
   persist();

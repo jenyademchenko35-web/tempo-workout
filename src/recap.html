@@ -13,6 +13,7 @@
       <div class="recap-top"><div><small>[[activeDays]]</small><strong id="recap-days"></strong></div><b id="recap-xp"></b></div>
       <div id="recap-calendar"></div>
     </div>
+    <p id="weekly-goal-report" class="goal-message" hidden></p>
     <p id="recap-vs"></p>
     <table class="recap-table">
       <thead><tr><th scope="col"><span class="a11y">[[metric]]</span></th><th scope="col">[[weekBefore]]</th><th scope="col">[[weekNow]]</th><th scope="col">[[difference]]</th></tr></thead>
@@ -24,7 +25,7 @@
       <div id="recap-exercises"></div>
     </section>
     <p id="recap-empty" class="note" hidden>[[weekEmpty]]</p>
-    <div class="recap-footer"><button class="wide-btn dark" id="recap-preview" aria-haspopup="dialog">{{icon:telegram}}[[telegramShare]]</button></div>
+    <div class="recap-footer"><button class="wide-btn dark" id="recap-preview" aria-haspopup="dialog">{{icon:export}}[[shareWeek]]</button></div>
   </div>
 </dialog>
 <dialog id="week-share" aria-labelledby="share-week-title">
@@ -33,11 +34,24 @@
       <h2 id="share-week-title">[[reviewSummary]]</h2>
       <button class="close" data-close aria-label="[[close]]">{{icon:close}}</button>
     </div>
+    <div class="segmented share-types" role="group" aria-label="[[shareWeek]]">
+      <button id="share-tab-text" aria-pressed="true">[[textReport]]</button>
+      <button id="share-tab-image" aria-pressed="false">[[posterReport]]</button>
+    </div>
+    <div id="text-report">
     <label class="toggle" id="share-exercises-label">[[includeSets]]<input type="checkbox" role="switch" id="share-exercises"><span></span></label>
     <textarea id="week-copy-text" class="text-field" rows="10" readonly aria-label="[[weekRecap]]"></textarea>
     <p class="compat-note">[[telegramNote]]</p>
     <div id="shared-feedback" role="status" hidden></div>
     <a class="wide-btn dark" id="week-telegram" target="_blank" rel="noopener noreferrer">{{icon:telegram}}[[openTelegram]]</a>
     <button class="wide-btn secondary" id="week-copy">{{icon:link}}[[copy]]</button>
+    </div>
+    <div id="poster-report" hidden>
+      <canvas id="share-canvas" width="1080" height="1350" role="img" aria-label="[[weekRecap]]"></canvas>
+      <p class="compat-note">[[posterInfo]]</p>
+      <p class="error" id="poster-error" role="alert" hidden></p>
+      <button type="button" class="wide-btn dark" id="poster-save">{{icon:export}}[[savePoster]]</button>
+      <button type="button" class="wide-btn secondary" id="poster-send" hidden>{{icon:link}}[[sendPoster]]</button>
+    </div>
   </div>
 </dialog>

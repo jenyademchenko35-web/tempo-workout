@@ -137,17 +137,23 @@ function stats(key,source=state){
     // Sum integer hundredths of kg so 3 × 1.15 kg is exactly 3.45 kg.
     const volume=loads.reduce((total,v,i)=>total+(v==null?0:Math.round(v*100)*row[i]),0);
     const trackWeight=meta.unit==='rep' && (!!targets||meta.strength||kg!=null||hasLoads||!!defaults[meta.art]?.strength);
-    const limit=targets?sum(targets.map(s=>s.qty)):trackWeight?goalN*qty:amount+(goalN-n)*qty;
-    return {...meta,id,qty,kg,targets,goalN,row,loads,hasLoads,volume,trackWeight,n,amount,limit};
+    const extra=Math.max(0,n-goalN),inPlan=n-extra;
+    const limit=targets?sum(targets.map(s=>s.qty)):trackWeight?goalN*qty:
+      sum(row.slice(0,inPlan))+(goalN-inPlan)*qty;
+    return {...meta,id,qty,kg,targets,goalN,row,loads,hasLoads,volume,trackWeight,n,inPlan,extra,amount,limit};
   });
   const n=plan.off?0:scheduledRounds(plan);
   const counts=items.map(item=>item.n);
-  const sets=sum(counts),total=plan.off?0:plannedTotal(plan),finished=!!total && sets===total;
+  const sets=sum(counts),total=plan.off?0:plannedTotal(plan);
+  // Extra work earns XP and contributes to volume, but cannot stand in for a
+  // planned set of a different exercise or award a second completion bonus.
+  const plannedDone=sum(items.map(it=>it.inPlan)),extra=sets-plannedDone;
+  const finished=!!total && plannedDone===total;
   // A shorter exercise drops out after its own last set.
   const done=items.reduce((round,it)=>it.n<it.goalN?Math.min(round,it.n):round,n);
   const pending=items.filter(item=>item.n===done&&item.n<item.goalN);
-  const percent=finished?100:total?Math.min(99,Math.round(100*sets/total)):0;
-  return {key,plan,record,items,n,counts,sets,total,finished,done,pending,percent,off:plan.off};
+  const percent=finished?100:total?Math.min(99,Math.round(100*plannedDone/total)):0;
+  return {key,plan,record,items,n,counts,sets,plannedDone,extra,total,finished,done,pending,percent,off:plan.off};
 }
 const validDay=key=>/^\d{4}-\d{2}-\d{2}$/.test(key) && key>=firstDay && dayKey(asDate(key))===key;
 const whole=(v,max,min=1)=>Number.isInteger(v) && v>=min && v<=max;
@@ -214,7 +220,7 @@ function decode(raw){
   const file=JSON.parse(raw);
   check(object(file));
   if (file.format==='temp-1') return classic(raw);
-  check(['temp-2','temp-3','temp-4'].includes(file.format) && object(file.rules) && object(file.days) && object(file.custom) && object(file.hero));
+  check(['temp-2','temp-3','temp-4','temp-5'].includes(file.format) && object(file.rules) && object(file.days) && object(file.custom) && object(file.hero));
   check([30,60,90,120].includes(file.rest) && typeof file.sound==='boolean' && tidyText(file.hero.name,24));
   check(file.hero.look==='auto'||looks.some(l=>l.id===file.hero.look));
   const data=makeState();
@@ -228,6 +234,15 @@ function decode(raw){
     if(item.kg!==undefined||defaults[item.art]?.strength)data.format='temp-3';
   }
   let advanced=file.format==='temp-4';
+  const extended=file.format==='temp-5';
+  if(file.weeklyGoals!==undefined){
+    check(extended&&object(file.weeklyGoals));
+    data.weeklyGoals={};
+    for(const [date,g] of Object.entries(file.weeklyGoals)){
+      check(validDay(date)&&weekIndex(date)===0&&object(g)&&whole(g.days,7,0)&&whole(g.sets,7*MAX_ITEMS*MAX_ROUNDS,0));
+      data.weeklyGoals[date]={days:g.days,sets:g.sets};
+    }
+  }
   if(file.templates!==undefined){
     check(object(file.templates));
     data.templates={};
@@ -260,7 +275,7 @@ function decode(raw){
     const newRecord={};
     for(const [id,row] of Object.entries(record)){
       const item=plan.items.find(it=>it.id===id);
-      check(item && Array.isArray(row) && row.length<=plannedSets(item,plan));
+      check(item && Array.isArray(row) && row.length<=(extended?MAX_ROUNDS:plannedSets(item,plan)));
       const unit=namesOf(id,data).unit;
       check(row.every(v=>validSet(v,unit)));
       if(row.length)newRecord[id]=row.map(v=>{
@@ -271,7 +286,8 @@ function decode(raw){
     }
     if(Object.keys(newRecord).length)data.days[key]=newRecord;
   }
-  if(advanced)data.format='temp-4';
+  if(extended)data.format='temp-5';
+  else if(advanced)data.format='temp-4';
   return data;
 }
 // Experience is derived from saved sets. Correcting a mistake never awards duplicate points.

@@ -14,7 +14,9 @@ function openSetLog(kind,mode='single'){
   const day=stats(selected),isRound=kind==='round';
   const items=isRound?day.pending:day.items.filter(it=>it.id===kind);
   if(!items.length||day.off)return;
-  const item=items[0],editing=!isRound&&mode!=='guide'&&item.n&&(item.n===item.goalN||mode==='history');
+  const item=items[0];
+  if(mode==='extra'&&(isRound||item.n<item.goalN||item.n>=MAX_ROUNDS))return;
+  const editing=!isRound&&mode!=='guide'&&mode!=='extra'&&item.n&&(item.n>=item.goalN||mode==='history');
   setDraft={day,kind,mode:isRound?'round':mode,items,index:editing?item.n-1:null,stamp:fingerprint(day)};
   $('log-date').textContent=displayDay(selected,selected.slice(0,4)!==today.slice(0,4));
   $('set-log').classList.toggle('round-log',isRound);
@@ -47,6 +49,7 @@ function renderSetLog(){
   const editing=index!==null;
   const title=isRound?t('roundIndex',{n:day.done+1,total:day.n}):first.name;
   $('log-title').textContent=title;
+  const extra=!isRound&&!editing&&first.n>=first.goalN;
   $('save-set').textContent=editing?t('save'):isRound?t('logRound'):t('logSet');
   message($('log-error'),'');
   const log=$('logged-sets');
@@ -69,18 +72,19 @@ function renderSetLog(){
       return button;
     };
     first.row.forEach((v,i)=>log.append(selectSet(i,setLabel(v,first.unit,first.loads[i]))));
-    if(first.n<first.goalN)log.append(selectSet(null,t('newSet')));
+    if(first.n<MAX_ROUNDS)log.append(selectSet(null,t(first.n>=first.goalN?'extraSet':'newSet')));
   }
   $('log-fields').replaceChildren(...items.map(item=>{
     const row=make('fieldset','log-row');
     const which=editing?index+1:item.n+1;
     const goal=targetAt(item,which-1);
     const hint=setLabel(goal.qty,item.unit,goal.kg);
-    const legend=make('legend','',isRound?item.name:t('setIndex',{n:which,total:item.goalN}));
-    const target=make('p','log-goal',t('setTarget',{goal:hint}));
+    const above=which>item.goalN;
+    const legend=make('legend','',isRound?item.name:above?t('extraNumber',{n:which}):t('setIndex',{n:which,total:item.goalN}));
+    const target=make('p','log-goal',above?t('extraHint'):t('setTarget',{goal:hint}));
     const inputs=make('div','set-inputs');
-    const qty=editing?item.row[index]:item.qty;
-    const kg=editing?item.loads[index]:item.targets?item.kg:(item.kg??item.loads.at(-1));
+    const qty=editing?item.row[index]:extra?item.row.at(-1):item.qty;
+    const kg=editing?item.loads[index]:extra?item.loads.at(-1):item.targets?item.kg:(item.kg??item.loads.at(-1));
     inputs.append(logInput(item,'qty',t(item.unit==='s'?'seconds':'reps'),qty));
     if(item.unit==='rep')inputs.append(logInput(item,'kg',t('weightKg'),kg));
     row.append(legend,target,inputs);
@@ -120,6 +124,6 @@ function bindSetLog(){
     }
     panel.close();
     if(mode==='guide')logGuided({values,index});
-    else mark(kind,1,false,{values,index});
+    else mark(kind,1,false,{values,index,extra:mode!=='round'&&index===null&&items[0].n>=items[0].goalN});
   });
 }

@@ -16,7 +16,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Темп — трекер домашних тренировок и таймер отдыха</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTMiIGZpbGw9IiMxNzE5MTYiLz48cGF0aCBkPSJNOSAxMGg3LjRsNiAxMC0xMCAxMEg1LjVsOS44LTEwWm0xMS42IDBIMjhsNiAxMC0xMCAxMGgtNy41bDEwLTEwWiIgZmlsbD0iI2MxZmE1OCIvPjwvc3ZnPgo=">
-  <link rel="stylesheet" href="../app.css?v=3c2c38a689f4">
+  <link rel="stylesheet" href="../app.css?v=0fe4e750770d">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Темп">
@@ -88,6 +88,7 @@
     <path id="glint" d="M0-15C1.6-4 3-2.2 13 0 3 2 1.8 4 0 15-2 4-3 2-13 0-3-2.1-1.6-4 0-15Z"/>
     <path id="soleBolt" d="m0 0 9-8-3 7 9-3L3 7l4-9Z"/>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.2a2 2 0 0 1 .8-1.6l6.9-5.3a2 2 0 0 1 2.6 0l6.9 5.3a2 2 0 0 1 .8 1.6V19a2 2 0 0 1-2 2h-4.1v-6a1 1 0 0 0-1-1h-3.8a1 1 0 0 0-1 1v6H5a2 2 0 0 1-2-2Z"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 7.5 0 0 1 16 0"/></symbol>
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-7m7 7V4m7 16V9" stroke-width="3.1"/></symbol>
 <symbol id="i-plan" viewBox="0 0 24 24"><rect x="4" y="4.3" width="16" height="17" rx="3"/><rect x="8" y="2.1" width="8" height="4.4" rx="1.8" fill="var(--btnbg,white)"/><path d="m8 13.3 2.6 2.6 5.5-5.5"/></symbol>
 <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8.6 10V9m6.8 1V9m-7 5.5q3.6 4.1 7.2 0"/></symbol>
@@ -260,6 +261,7 @@
           </div>
         </div>
       </section>
+      <button type="button" id="start-hint" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg><span><!--loc:startHint-->Настроить первую тренировку</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></button>
       <section class="exercises" id="exercises" aria-label="Упражнения" data-msg-aria-label="exercises"></section>
       <footer class="channel-footer">
         <button id="day-challenge" class="week-promo" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg><span><!--loc:threeOfSeven-->3 из 7</span></button>
@@ -277,11 +279,18 @@
       <button data-period="year" aria-pressed="false"><!--loc:year-->Год</button>
     </div>
   </div>
+  <div class="progress-actions">
   <button id="week-recap" class="week-recap" aria-haspopup="dialog">
     <span class="recap-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg></span>
     <span class="recap-intro"><strong><!--loc:weekRecap-->Итоги недели</strong><small id="recap-brief"></small></span>
     <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
   </button>
+  <button id="open-goals" class="week-recap weekly-goals" aria-haspopup="dialog">
+    <span class="recap-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"/></svg></span>
+    <span class="recap-intro"><strong><!--loc:goalWeek-->Цель на неделю</strong><small id="goal-brief"></small></span>
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-next"/></svg>
+  </button>
+  </div>
   <div class="insights">
     <div class="paper activity">
       <div class="chart-toolbar">
@@ -321,7 +330,9 @@
       <button class="open-awards" id="stats-to-hero"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><span id="stats-awards"></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
     </aside>
     <section class="paper stats-by-move" aria-labelledby="moves-heading">
-      <header><h2 id="moves-heading"><!--loc:exercises-->Упражнения</h2><button id="period-today" class="tiny-link" hidden><!--loc:currentPeriod-->Текущий период<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-restart"/></svg></button></header>
+      <header><h2 id="moves-heading"><!--loc:exercises-->Упражнения</h2><button id="period-today" class="tiny-link" hidden><!--loc:currentPeriod-->Текущий период<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-restart"/></svg></button>
+        <button id="all-move-history" class="tiny-link" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><!--loc:moveHistory-->История упражнения</button>
+      </header>
       <div class="move-columns move-headings"><span id="period-moves"></span><span id="total-label"></span><span><!--loc:bestDay-->Лучший день</span><span><!--loc:allTime-->За всё время</span></div>
       <div id="progress-items"></div>
     </section>
@@ -330,7 +341,10 @@
     <section id="view-plan" class="view" aria-labelledby="planner-title" hidden>
   <div class="head-row">
     <div><h1 id="planner-title"><!--loc:weeklyPlan-->План недели</h1><p class="subtitle"><!--loc:repeats-->Расписание повторяется каждую неделю</p></div>
-    <button class="secondary plan-preview" id="open-overview" aria-label="Обзор недели" data-msg-aria-label="overview" title="Обзор недели" data-msg-title="overview"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg><span><!--loc:overview-->Обзор недели</span></button>
+    <div class="plan-shortcuts">
+      <button class="secondary plan-preview" id="quick-plan" aria-haspopup="dialog" aria-label="Быстрый старт" data-msg-aria-label="quickStart" title="Быстрый старт" data-msg-title="quickStart"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg><span><!--loc:quickStart-->Быстрый старт</span></button>
+      <button class="secondary plan-preview" id="open-overview" aria-label="Обзор недели" data-msg-aria-label="overview" title="Обзор недели" data-msg-title="overview"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg><span><!--loc:overview-->Обзор недели</span></button>
+    </div>
   </div>
   <div class="planner-grid">
     <aside class="paper schedule-panel" aria-label="Расписание" data-msg-aria-label="schedule">
@@ -440,6 +454,11 @@
       <h2 id="settings-heading"><!--loc:settings-->Настройки</h2>
       <button class="close" data-close aria-label="Закрыть настройки" data-msg-aria-label="closeSettings"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+    <button id="settings-account" class="setting-link" aria-haspopup="dialog">
+      <span class="account-avatar"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-person"/></svg></span>
+      <span class="account-caption"><strong><!--loc:accountLabel-->Аккаунт и синхронизация</strong><small id="account-state"><!--loc:loginYandex-->Войти с Яндекс ID</small></span>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-next"/></svg>
+    </button>
     <section class="appearance-setting" aria-labelledby="theme-title">
       <h3 id="theme-title"><!--loc:theme-->Тема</h3>
       <div class="theme-options" role="group" aria-labelledby="theme-title">
@@ -459,7 +478,7 @@
     <p class="compat-note share-hint" id="share-hint"><!--loc:shareInfo-->Ссылка открывает трекер без твоих данных.</p>
     <div class="backup-box">
       <h3><!--loc:backup-->Резервная копия</h3>
-      <p class="note" id="location-note"><!--loc:storageNote-->Данные хранятся в этом браузере. Для переноса на другое устройство сохрани копию и загрузи её там.</p>
+      <p class="note" id="location-note"><!--loc:storageNote-->Журнал сохраняется в этом браузере. Для переноса на другое устройство включи синхронизацию или сохрани копию.</p>
       <div class="backup-line">
         <button class="secondary" id="export"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-export"/></svg><!--loc:export-->Сохранить копию</button>
         <button class="secondary" id="import"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-import"/></svg><!--loc:import-->Загрузить</button>
@@ -755,6 +774,7 @@
       <div class="recap-top"><div><small><!--loc:activeDays-->Дни занятий</small><strong id="recap-days"></strong></div><b id="recap-xp"></b></div>
       <div id="recap-calendar"></div>
     </div>
+    <p id="weekly-goal-report" class="goal-message" hidden></p>
     <p id="recap-vs"></p>
     <table class="recap-table">
       <thead><tr><th scope="col"><span class="a11y"><!--loc:metric-->Показатель</span></th><th scope="col"><!--loc:weekBefore-->Было</th><th scope="col"><!--loc:weekNow-->Сейчас</th><th scope="col"><!--loc:difference-->Разница</th></tr></thead>
@@ -766,7 +786,7 @@
       <div id="recap-exercises"></div>
     </section>
     <p id="recap-empty" class="note" hidden><!--loc:weekEmpty-->На этой неделе пока нет отметок. Запиши подход или выбери другую неделю.</p>
-    <div class="recap-footer"><button class="wide-btn dark" id="recap-preview" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg><!--loc:telegramShare-->Поделиться в Telegram</button></div>
+    <div class="recap-footer"><button class="wide-btn dark" id="recap-preview" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-export"/></svg><!--loc:shareWeek-->Поделиться итогами</button></div>
   </div>
 </dialog>
 <dialog id="week-share" aria-labelledby="share-week-title">
@@ -775,12 +795,25 @@
       <h2 id="share-week-title"><!--loc:reviewSummary-->Перед отправкой</h2>
       <button class="close" data-close aria-label="Закрыть" data-msg-aria-label="close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+    <div class="segmented share-types" role="group" aria-label="Поделиться итогами" data-msg-aria-label="shareWeek">
+      <button id="share-tab-text" aria-pressed="true"><!--loc:textReport-->Текст</button>
+      <button id="share-tab-image" aria-pressed="false"><!--loc:posterReport-->Карточка</button>
+    </div>
+    <div id="text-report">
     <label class="toggle" id="share-exercises-label"><!--loc:includeSets-->Упражнения и вес (до 5)<input type="checkbox" role="switch" id="share-exercises"><span></span></label>
     <textarea id="week-copy-text" class="text-field" rows="10" readonly aria-label="Итоги недели" data-msg-aria-label="weekRecap"></textarea>
     <p class="compat-note"><!--loc:telegramNote-->В Telegram выбери чат и подтверди отправку. Передаётся только показанный текст и ссылка.</p>
     <div id="shared-feedback" role="status" hidden></div>
     <a class="wide-btn dark" id="week-telegram" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg><!--loc:openTelegram-->Открыть Telegram</a>
     <button class="wide-btn secondary" id="week-copy"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><!--loc:copy-->Скопировать</button>
+    </div>
+    <div id="poster-report" hidden>
+      <canvas id="share-canvas" width="1080" height="1350" role="img" aria-label="Итоги недели" data-msg-aria-label="weekRecap"></canvas>
+      <p class="compat-note"><!--loc:posterInfo-->Только итоги недели. Имя, названия упражнений и вес на карточку не попадут.</p>
+      <p class="error" id="poster-error" role="alert" hidden></p>
+      <button type="button" class="wide-btn dark" id="poster-save"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-export"/></svg><!--loc:savePoster-->Сохранить PNG</button>
+      <button type="button" class="wide-btn secondary" id="poster-send" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><!--loc:sendPoster-->Поделиться картинкой</button>
+    </div>
   </div>
 </dialog>
 <dialog id="presets" aria-labelledby="presets-title">
@@ -868,6 +901,193 @@
       <p class="kit-note" id="pairs-feedback" role="status" hidden></p>
     </details>
     <button class="wide-btn dark" id="use-mass" hidden></button>
+  </div>
+</dialog>
+<dialog id="starter" aria-labelledby="starter-title">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="starter-title"><!--loc:quickStart-->Быстрый старт</h2>
+      <button class="close" data-close aria-label="Закрыть" data-msg-aria-label="close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="segmented start-options" role="group" aria-labelledby="starter-title">
+      <button data-starter="home"><!--loc:home-->Дом</button>
+      <button data-starter="gym"><!--loc:gym-->Зал</button>
+      <button data-starter="custom"><!--loc:ownPlan-->Свой</button>
+    </div>
+    <div id="starter-fields">
+      <small><!--loc:repsSet-->Повторов за подход</small>
+      <div id="starter-moves"></div>
+    </div>
+    <p class="kit-note" id="starter-tip"></p>
+    <div class="starter-row">
+      <label for="starter-rounds"><!--loc:rounds-->Круги</label>
+      <div class="stepper">
+        <button data-step-for="starter-rounds" data-amount="-1" aria-label="Уменьшить число кругов" data-msg-aria-label="lessRounds"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg></button>
+        <input id="starter-rounds" type="number" step="1" min="1" max="20" inputmode="numeric" required>
+        <button data-step-for="starter-rounds" data-amount="1" aria-label="Увеличить число кругов" data-msg-aria-label="moreRounds"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
+      </div>
+    </div>
+    <div class="starter-row">
+      <label for="starter-rest"><!--loc:restSec-->Отдых, сек</label>
+      <div class="stepper">
+        <button data-step-for="starter-rest" data-amount="-15" aria-label="Сократить отдых" data-msg-aria-label="lessRest"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg></button>
+        <input id="starter-rest" type="number" step="1" min="0" max="600" inputmode="numeric" required>
+        <button data-step-for="starter-rest" data-amount="15" aria-label="Продлить отдых" data-msg-aria-label="moreRest"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
+      </div>
+    </div>
+    <p id="starter-warning" class="compat-note" hidden><!--loc:replaceDraft-->Если продолжишь, текущие несохранённые правки в плане пропадут.</p>
+    <p id="starter-error" class="error" role="alert" hidden></p>
+    <button class="wide-btn dark" id="start-plan"><span><!--loc:openInPlan-->Открыть в плане</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+    <button class="wide-btn secondary" id="starter-paste" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-import"/></svg><!--loc:importRoutine-->Вставить план</button>
+  </div>
+</dialog>
+
+<dialog id="exercise-history" aria-labelledby="exercise-history-heading">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="exercise-history-heading"><!--loc:moveHistory-->История упражнения</h2>
+      <button class="close" data-close aria-label="Закрыть" data-msg-aria-label="close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+    </div>
+    <label class="history-picker">
+      <span id="history-art" aria-hidden="true"></span>
+      <select id="history-exercise" aria-label="Упражнение" data-msg-aria-label="exercise"></select><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-caret"/></svg>
+    </label>
+    <p id="history-empty" class="kit-note" hidden><!--loc:firstEntryHint-->Отметь подход, и здесь появится первый результат. После второй тренировки сможешь сравнить подходы.</p>
+    <div id="history-data" hidden>
+      <div class="record-tools">
+        <label class="metric-select"><select id="history-field" aria-label="Показатель" data-msg-aria-label="metric"></select><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-caret"/></svg></label>
+        <button id="history-best" class="tiny-link"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cup"/></svg><span></span></button>
+      </div>
+      <div class="history-graph">
+        <div class="history-numbers" aria-live="polite">
+          <strong id="history-value"></strong>
+          <span id="history-change"></span>
+        </div>
+        <div id="history-plot" role="group" aria-label="Показатели по датам" data-msg-aria-label="dataByDate"></div>
+        <div class="history-legend"><i></i><!--loc:recordLine-->Личный рекорд</div>
+      </div>
+      <p id="history-volume" class="compat-note" hidden><!--loc:volumeNote-->Объём складывается из повторов × кг в каждом подходе с указанным весом.</p>
+      <div class="recap-range history-nav">
+        <button class="arrow" id="history-older" aria-label="Предыдущий период" data-msg-aria-label="previous"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-prev"/></svg></button>
+        <button class="tiny-link" id="history-day" title="Открыть тренировку" data-msg-title="openDay"></button>
+        <button class="arrow" id="history-newer" aria-label="Следующий период" data-msg-aria-label="nextPeriod"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></button>
+      </div>
+      <table class="recap-table comparisons">
+        <thead><tr><th scope="col">#</th><th scope="col" id="before-heading"></th><th scope="col" id="now-heading"></th><th scope="col"><!--loc:difference-->Разница</th></tr></thead>
+        <tbody id="set-comparison"></tbody>
+      </table>
+      <p class="compat-note" id="history-tip"></p>
+      <p class="error" id="history-error" role="alert" hidden></p>
+      <button id="repeat-exercise" class="wide-btn dark" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-restart"/></svg><!--loc:repeatExercise-->Повторить в плане</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="goal-dialog" aria-labelledby="goal-heading">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="goal-heading"><!--loc:goalWeek-->Цель на неделю</h2>
+      <button class="close" data-close aria-label="Закрыть" data-msg-aria-label="close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="goal-preview" class="goal-preview" aria-live="polite"></div>
+    <div class="starter-row">
+      <label for="goal-days"><!--loc:activeDays-->Дни занятий</label>
+      <div class="stepper">
+        <button data-step-for="goal-days" data-amount="-1" aria-label="Уменьшить" data-msg-aria-label="less"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg></button>
+        <input id="goal-days" type="number" min="0" max="7" step="1" inputmode="numeric" required>
+        <button data-step-for="goal-days" data-amount="1" aria-label="Увеличить" data-msg-aria-label="more"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
+      </div>
+    </div>
+    <div class="starter-row">
+      <label for="goal-sets"><!--loc:sets-->Подходы</label>
+      <div class="stepper">
+        <button data-step-for="goal-sets" data-amount="-1" aria-label="Уменьшить" data-msg-aria-label="less"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg></button>
+        <input id="goal-sets" type="number" min="0" max="1680" step="1" inputmode="numeric" required>
+        <button data-step-for="goal-sets" data-amount="1" aria-label="Увеличить" data-msg-aria-label="more"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
+      </div>
+    </div>
+    <p class="kit-note"><!--loc:weeklyHelp-->День засчитывается с первого подхода. 0 отключает показатель. Цель действует с этой недели и повторяется каждый понедельник.</p>
+    <p class="error" id="goal-error" role="alert" hidden></p>
+    <button id="save-goal" class="wide-btn dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><!--loc:save-->Сохранить</button>
+    <button id="clear-goal" class="wide-btn secondary" hidden><!--loc:goalOff-->Отключить цель</button>
+  </div>
+</dialog>
+<dialog id="account" aria-labelledby="account-title">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="account-title"><!--loc:syncTitle-->Синхронизация</h2>
+      <button class="close" data-close aria-label="Закрыть" data-msg-aria-label="close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="account-brand">
+      <span class="account-logo" aria-hidden="true"><svg width="47" height="47" viewBox="0 0 40 40"><path d="M7 10h7.4l6 10-10 10H3.5l9.8-10 0 0Zm11.6 0H26l6 10-10 10h-7.5l10-10Z" fill="currentColor" transform="translate(2 0)"/></svg></span>
+      <i></i><span class="transfer-symbol"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-restart"/></svg></span><i></i>
+      <span class="account-logo disk-logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYyIgeDE9IjQyLjElIiB4Mj0iNTAlIiB5MT0iNDYuOTklIiB5Mj0iNTkuNTQlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkZGIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjRkZGIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxmaWx0ZXIgaWQ9ImEiIHdpZHRoPSIyNDQuNyUiIGhlaWdodD0iMzUyLjYlIiB4PSItNzIuMyUiIHk9Ii0xMjYuMyUiIGZpbHRlclVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCI+PGZlTW9ycGhvbG9neSBpbj0iU291cmNlQWxwaGEiIG9wZXJhdG9yPSJkaWxhdGUiIHJhZGl1cz0iMS41IiByZXN1bHQ9InNoYWRvd1NwcmVhZE91dGVyMSIvPjxmZU9mZnNldCBpbj0ic2hhZG93U3ByZWFkT3V0ZXIxIiByZXN1bHQ9InNoYWRvd09mZnNldE91dGVyMSIvPjxmZUdhdXNzaWFuQmx1ciBpbj0ic2hhZG93T2Zmc2V0T3V0ZXIxIiByZXN1bHQ9InNoYWRvd0JsdXJPdXRlcjEiIHN0ZERldmlhdGlvbj0iMyIvPjxmZUNvbG9yTWF0cml4IGluPSJzaGFkb3dCbHVyT3V0ZXIxIiB2YWx1ZXM9IjAgMCAwIDAgMSAwIDAgMCAwIDEgMCAwIDAgMCAxIDAgMCAwIDAuNiAwIi8+PC9maWx0ZXI+PHBhdGggaWQ9ImIiIGQ9Ik0yMC43OCAyNy42MmMtNS4xLTIuNC04LjU1LTUuNzQtNy43Mi03LjQ2LjgyLTEuNzIgNS42Mi0xLjE4IDEwLjcgMS4yMiA1LjEgMi40IDguNTUgNS43MyA3LjcyIDcuNDUtLjgyIDEuNzMtNS42MiAxLjE4LTEwLjctMS4yMXoiLz48L2RlZnM+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBmaWxsPSIjMDAwIiBkPSJNMTMuOCA3Ljc4YTEzLjY4IDEzLjY4IDAgMCAwLTYuMyA2LjA0Yy0uOTMgMS44Mi0xLjczIDMuOTMtMi45NCA1LjE0Qy44NCAyMi44Ny0uODMgMjYuOS40IDI5LjQ1YzIuNjkgNS42MSA0MS41LTEyLjY1IDM4LjgtMTguMjctMS4wNS0yLjItNS41OC0zLjU0LTExLjM1LTMuMTYtMS42Ni0uMDItMi43OC0uNS00LjEyLS45M2ExMy44IDEzLjggMCAwIDAtOS45My43eiIvPjxwYXRoIGZpbGw9IiMwN0YiIGQ9Ik0yNC4wOCAyOS4yN0MzNC44NCAyNC4yIDQxLjI2IDE1LjMgMzkuNTIgMTEuNjVjLTEuNzUtMy42NC0xMi4yNC0yLjk5LTIzIDIuMDhDNS43OCAxOC43OS0xLjE4IDI2LjM1LjU3IDI5Ljk5YzEuNzQgMy42NSAxMi43NiA0LjM0IDIzLjUyLS43MnoiLz48ZyB0cmFuc2Zvcm09Im1hdHJpeCgtMSAwIDAgMSA0NC41NCAwKSI+PHVzZSBmaWxsPSIjMDAwIiBmaWx0ZXI9InVybCgjYSkiIHhsaW5rOmhyZWY9IiNiIi8+PHVzZSBmaWxsPSIjRkZGIiB4bGluazpocmVmPSIjYiIvPjwvZz48cGF0aCBmaWxsPSJ1cmwoI2MpIiBvcGFjaXR5PSIuNCIgZD0iTTEzLjEzIDI4Ljg4bC4wOCA2LjQ2IDE0LjE2LS44MiA5LjQtOS4yOC01LjUyLTUuMjd6Ii8+PC9nPjwvc3ZnPg==" alt="" width="36" height="36"></span>
+    </div>
+    <section id="account-start">
+      <h3><!--loc:syncIntro-->Твой план на всех устройствах</h3>
+      <p class="account-note"><!--loc:syncDetails-->После входа «Темп» автоматически сохраняет каждое изменение журнала в своей папке на твоём Яндекс Диске.</p>
+      <label id="remember-choice" class="toggle" hidden><!--loc:rememberDevice-->Запомнить вход на этом устройстве<input type="checkbox" role="switch" id="remember-device"><span></span></label>
+      <button class="wide-btn dark" id="account-login"><!--loc:loginYandex-->Войти с Яндекс ID<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg></button>
+      <button type="button" class="wide-btn secondary" id="account-guest" data-close><!--loc:continueGuest-->Продолжить без входа</button>
+      <p class="account-sub" id="guest-notice"><!--loc:syncGuest-->Без входа тренировки сохраняются на этом устройстве.</p>
+      <button class="tiny-link" id="use-code" hidden><!--loc:loginCodeInstead-->Войти по коду</button>
+    </section>
+    <section id="account-code" hidden>
+      <h3 id="account-code-title"><!--loc:confirmYandex-->Подтверди вход</h3>
+      <p id="manual-tip" class="account-note"><!--loc:loginInstructions-->Разреши доступ к папке «Темпа» в Яндексе, затем скопируй и вставь сюда код целиком, вместе с буквами.</p>
+      <p id="return-tip" class="account-note"><!--loc:browserInstructions-->Подтверди вход в Яндексе. Если браузер предложит открыть «Темп», разреши. Код копировать не нужно.</p>
+      <form id="code-form" autocomplete="off" novalidate>
+        <input id="yandex-code" type="text" inputmode="text" autocorrect="off"
+          spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Одноразовый код Яндекса" data-msg-placeholder="oneTimeCode"
+          aria-label="Одноразовый код Яндекса" data-msg-aria-label="oneTimeCode" aria-describedby="manual-tip" dir="ltr" required>
+        <button id="exchange-code" class="wide-btn dark" type="submit" disabled><!--loc:confirmCode-->Проверить код<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+      </form>
+      <button id="restart-login" class="tiny-link"><!--loc:newYandexCode-->Запросить новый код</button>
+    </section>
+    <section id="account-preview" hidden>
+      <h3 id="match-title"></h3>
+      <p id="match-summary" class="account-note"></p>
+      <div class="compare-devices">
+        <div><small><!--loc:onDevice-->На устройстве</small><strong id="match-device"></strong><span id="match-device-sets"></span></div>
+        <div><small><!--loc:onDisk-->На Диске</small><strong id="match-disk"></strong><span id="match-disk-sets"></span></div>
+      </div>
+      <div id="sync-conflicts"></div>
+      <p class="account-sub" id="match-notice"></p>
+      <button id="sync-accept" class="wide-btn dark"></button>
+      <button id="sync-use-disk" class="wide-btn secondary" aria-haspopup="dialog" hidden><!--loc:diskOnly-->Заменить местный журнал копией с Диска</button>
+      <button id="sync-cancel" class="tiny-link"><!--loc:syncCancel-->Остаться без синхронизации</button>
+    </section>
+    <section id="account-active" hidden>
+      <div class="account-status">
+        <span class="sync-dot"></span>
+        <strong id="sync-live"></strong>
+      </div>
+      <p class="account-note" id="sync-time"></p>
+      <div id="sync-tally"></div>
+      <p class="account-sub" id="sync-duration"></p>
+      <button type="button" class="wide-btn dark" id="account-done" data-close><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><!--loc:done-->Готово</button>
+      <button id="sync-now" class="wide-btn secondary"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-restart"/></svg><!--loc:syncNow-->Синхронизировать сейчас</button>
+      <button id="account-logout" class="tiny-link"><!--loc:logoutYandex-->Выйти на этом устройстве</button>
+    </section>
+    <p id="sync-working" class="account-note" role="status" hidden><!--loc:syncBusy-->Синхронизация…</p>
+    <p id="sync-error" class="error" role="alert" hidden></p>
+    <button id="sync-retry" class="wide-btn secondary" hidden><!--loc:again-->Ещё раз</button>
+    <details id="sync-about">
+      <summary><!--loc:syncPrivacy-->Как хранятся данные</summary>
+      <p><!--loc:syncNotice-->С твоего согласия «Темп» сохраняет версии журнала в папке приложения на Яндекс Диске. В них входят тренировки, планы, упражнения, цели, инвентарь и герой. Файлы занимают место на Диске. Язык, тема и таймер остаются на устройстве.</p>
+      <p><!--loc:syncLogoutNote-->Выход останавливает синхронизацию на этом устройстве. Записи здесь и на Диске сохраняются. Отозвать разрешение можно в настройках Яндекс ID.</p>
+      <button id="sync-backup" class="tiny-link" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-export"/></svg><!--loc:syncBackup-->Скачать копию до объединения</button>
+    </details>
+  </div>
+</dialog>
+<dialog id="sync-replace" aria-labelledby="sync-replace-title">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="sync-replace-title"><!--loc:restoreTitle-->Загрузить копию?</h2>
+      <button class="close" data-close aria-label="Закрыть" data-msg-aria-label="close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+    </div>
+    <p class="account-note"><!--loc:diskReplaceWarning-->План, история и герой на устройстве будут заменены данными с Диска. Копию прежнего журнала можно скачать в разделе «Как хранятся данные».</p>
+    <button class="wide-btn dark" id="sync-replace-yes"><!--loc:replaceData-->Заменить данные</button>
   </div>
 </dialog>
 <div class="snack" id="snack" role="status" hidden></div>
@@ -1121,6 +1341,7 @@
     <div class="adjust">
       <button type="button" class="subtract" id="@@-minus" disabled aria-label="Убрать подход" data-msg-aria-label="removeSet" title="Убрать подход" data-msg-title="removeSet"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg></button>
       <button type="button" class="add dark" id="@@-plus"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><span></span></button>
+      <button type="button" class="add add-extra" id="@@-extra" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><span></span></button>
     </div>
   </div>
 </article></template>
@@ -1370,7 +1591,7 @@
   <circle cx="98" cy="56" r="4" fill="#191a18"/>
   <path d="M77 56h4m17 18v4m18-22h4M48 54H25m29 10H39m8-20h-8" stroke-width="2.7"/>
 </g></svg></template>
-<script src="../app.js?v=eca0c66830e3"></script>
+<script src="../app.js?v=aa57af389d55"></script>
 <!--
 Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest)
 

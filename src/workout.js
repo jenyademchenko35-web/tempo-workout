@@ -163,7 +163,7 @@ function paintCoach(){
   $('coach-undo').hidden=!session.canUndo||!undoStack.length;
   const track=$('coach-track');
   track.style.setProperty('--done',day.percent+'%');
-  track.setAttribute('aria-valuenow',String(day.sets));track.setAttribute('aria-valuemax',String(day.total));
+  track.setAttribute('aria-valuenow',String(day.plannedDone));track.setAttribute('aria-valuemax',String(day.total));
   if(mode==='end'){
     const result=milestones();
     drawRunner($('end-art'),result.look);animate($('coach-celebrate'));
@@ -178,7 +178,7 @@ function paintCoach(){
     const target=candidate&&targetAt(candidate,day.done+1);
     const next=day.pending[1]||(candidate?{...candidate,qty:target.qty,kg:target.kg}:null);
     $('exercise-figure').replaceChildren(exerciseArt(item.art));
-    $('coach-set').textContent=t('setIndex',{n:day.sets+1,total:day.total});
+    $('coach-set').textContent=t('setIndex',{n:day.plannedDone+1,total:day.total});
     $('coach-name').textContent=item.name;
     $('coach-amount').classList.remove('time-over');
     $('coach-amount').textContent=item.unit==='s'?timeText(item.qty):setLabel(item.qty,item.unit,item.kg);

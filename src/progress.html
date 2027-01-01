@@ -7,11 +7,18 @@
       <button data-period="year" aria-pressed="false">[[year]]</button>
     </div>
   </div>
+  <div class="progress-actions">
   <button id="week-recap" class="week-recap" aria-haspopup="dialog">
     <span class="recap-icon">{{icon:chart}}</span>
     <span class="recap-intro"><strong>[[weekRecap]]</strong><small id="recap-brief"></small></span>
     {{icon:arrow}}
   </button>
+  <button id="open-goals" class="week-recap weekly-goals" aria-haspopup="dialog">
+    <span class="recap-icon">{{icon:target}}</span>
+    <span class="recap-intro"><strong>[[goalWeek]]</strong><small id="goal-brief"></small></span>
+    {{icon:next}}
+  </button>
+  </div>
   <div class="insights">
     <div class="paper activity">
       <div class="chart-toolbar">
@@ -38,7 +45,9 @@
       <button class="open-awards" id="stats-to-hero">{{icon:star}}<span id="stats-awards"></span>{{icon:arrow}}</button>
     </aside>
     <section class="paper stats-by-move" aria-labelledby="moves-heading">
-      <header><h2 id="moves-heading">[[exercises]]</h2><button id="period-today" class="tiny-link" hidden>[[currentPeriod]]{{icon:restart}}</button></header>
+      <header><h2 id="moves-heading">[[exercises]]</h2><button id="period-today" class="tiny-link" hidden>[[currentPeriod]]{{icon:restart}}</button>
+        <button id="all-move-history" class="tiny-link" aria-haspopup="dialog">{{icon:chart}}[[moveHistory]]</button>
+      </header>
       <div class="move-columns move-headings"><span id="period-moves"></span><span id="total-label"></span><span>[[bestDay]]</span><span>[[allTime]]</span></div>
       <div id="progress-items"></div>
     </section>

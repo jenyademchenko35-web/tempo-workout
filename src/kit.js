@@ -59,7 +59,7 @@ function routineRow(item,plan,custom){
 let nextRoutine=null;
 function previewRoutine(data,title,about,mode='load',slot=''){
   const {plan,custom}=data,sharing=mode==='share',saving=mode==='save';
-  nextRoutine={...data,mode,slot,day:currentView==='plan'&&draft?draft.day:weekIndex(today)};
+  nextRoutine={...data,mode,slot,day:data.day??(currentView==='plan'&&draft?draft.day:weekIndex(today))};
   $('preview-title').textContent=title;
   $('preview-about').textContent=about;
   $('preview-details').textContent=routineDetails(plan);
@@ -107,7 +107,7 @@ function applyRoutine(){
   }
   // Import is a draft only. The existing weekday picker and compatibility
   // checks are the only path that changes the user's training schedule.
-  for(const id of ['routine-preview','routine-paste','presets'])$(id).close();
+  for(const id of ['routine-preview','routine-paste','presets','exercise-history','starter'])$(id).close();
   draft={day,plan:copy(plan),custom:copy(custom),changed:true};
   arranging=false;
   changeView('plan');
@@ -118,7 +118,7 @@ function savePreset(slot){
   if(!draft||draft.plan.off||!reviewDraft())return false;
   const before=state;
   const templates={...state.templates,[slot]:packRoutine(draft.plan,draft.custom)};
-  state={...state,templates,format:'temp-4'};
+  state={...state,templates,format:state.format==='temp-5'?'temp-5':'temp-4'};
   if(!persist()){
     state=before;message($('slot-feedback'),t('saveError'));return false;
   }
@@ -166,7 +166,7 @@ function checkPaste(){
   message($('paste-error'),'');
   try{
     const data=/^https?:\/\//i.test(raw)?readPlanLink(raw):unpackRoutine(
-      parseRoutineText(raw,$('paste-order').value,whole(draft.plan.rest,600,0)?draft.plan.rest:60,state.custom),
+      parseRoutineText(raw,$('paste-order').value,whole(draft?.plan.rest,600,0)?draft.plan.rest:60,state.custom),
       state.custom,nextUid);
     previewRoutine(data,t('previewRoutine'),t('checkRoutine'));
   }catch(err){
@@ -333,7 +333,7 @@ function bindKit(){
     let equipment;
     try{equipment=currentEquipment();}catch{paintPlates();return;}
     const before=state;
-    state={...state,equipment,format:'temp-4'};
+    state={...state,equipment,format:state.format==='temp-5'?'temp-5':'temp-4'};
     const saved=persist();
     if(!saved)state=before;
     message($('pairs-feedback'),t(saved?'pairsSaved':'saveError'));

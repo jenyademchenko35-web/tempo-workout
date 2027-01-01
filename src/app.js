@@ -1,7 +1,10 @@
 let incoming=null,dayAlarm=0;
 function saveCopy(){
   if(readStorage())onDataChange();
-  const text=encodeState(state,2),name=t('brand')+'-3-'+today+'.json';
+  exportJournal(state);
+}
+function exportJournal(journal){
+  const text=encodeState(journal,2),name=t('brand')+'-3-'+today+'.json';
   if(window.webkit?.messageHandlers?.tempoBackup){
     window.webkit.messageHandlers.tempoBackup.postMessage({text,name});return;
   }
@@ -36,11 +39,12 @@ function bindSettings(){
   $('restore').addEventListener('close',()=>{incoming=null;});
   $('confirm-load').addEventListener('click',()=>{
     if(!incoming)return;
+    pauseForImport();
     state=incoming;incoming=null;
     endSession();storageBlocked=false;message($('storage-warning'),'');
     const saved=persist();
     undoStack=[];draft=null;
-    resetSolo();periodFocus=today;period='week';metric='rounds';selectedBucket=null;
+    resetSolo();periodFocus=today;period='week';metric='rounds';metricChosen=false;selectedBucket=null;
     $('restore').close();$('settings').close();changeView('day');
     notify(saved?t('restored'):t('sessionOnly'));
   });
@@ -60,7 +64,7 @@ function refreshDay(){
   if(activeMonth===firstOf(old)||activeMonth>today)activeMonth=firstOf(today);
   if($('apply-plan').open)$('apply-plan').close();
   if($('set-log').open)$('set-log').close();
-  for(const id of ['week-share','recap'])if($(id).open)$(id).close();
+  for(const id of ['week-share','recap','exercise-history','goal-dialog','starter','routine-preview'])if($(id).open)$(id).close();
   if(!draft?.changed)draft=null;
   endSession();invalidateSummary();rerender();nextMidnight();
   notify(t('newDay')+' · '+dateOnly(today));
@@ -93,7 +97,8 @@ $('undo').addEventListener('click',()=>mark('undo',-1));
 $('off-to-plan').addEventListener('click',()=>changeView('plan',{weekday:weekIndex(today)}));
 bindAppearance();bindLanguages();bindWorkout();bindPlanner();bindProgress();bindProfile();bindSettings();bindSetLog();bindRecap();
 restoreTime();draw();tick();nextMidnight();
-bindChallenge();bindKit();
+bindChallenge();bindKit();bindTraining();bindPosters();
+bindAccount();
 addEventListener('storage',e=>{if(e.key===storeKey||e.key===null)sync();});
 addEventListener('pageshow',sync);
 addEventListener('focus',sync);

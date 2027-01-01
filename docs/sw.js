@@ -2,8 +2,8 @@
 // This cache contains only public files, including every localized entry point.
 const scope=self.registration.scope;
 const prefix='tempo-workout@'+new URL(scope).pathname+':';
-const cacheName=prefix+'ed5057a89c66974d';
-const resourceNames=["app.css?v=3c2c38a689f4","app.js?v=eca0c66830e3","icons/apple-touch-icon.png","icons/tempo-192.png","icons/tempo-512.png","icons/tempo-maskable.png","index.html","manifest.webmanifest","ru/index.html","ru/manifest.webmanifest","en/index.html","en/manifest.webmanifest","de/index.html","de/manifest.webmanifest","es/index.html","es/manifest.webmanifest","fr/index.html","fr/manifest.webmanifest","pl/index.html","pl/manifest.webmanifest","pt/index.html","pt/manifest.webmanifest","3/index.html","plan/index.html"];
+const cacheName=prefix+'9c46665bea904986';
+const resourceNames=["app.css?v=0fe4e750770d","app.js?v=aa57af389d55","icons/apple-touch-icon.png","icons/tempo-192.png","icons/tempo-512.png","icons/tempo-maskable.png","index.html","manifest.webmanifest","ru/index.html","ru/manifest.webmanifest","en/index.html","en/manifest.webmanifest","de/index.html","de/manifest.webmanifest","es/index.html","es/manifest.webmanifest","fr/index.html","fr/manifest.webmanifest","pl/index.html","pl/manifest.webmanifest","pt/index.html","pt/manifest.webmanifest","3/index.html","plan/index.html"];
 const resources=new Set(resourceNames.map(name=>new URL(name,scope).href));
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{

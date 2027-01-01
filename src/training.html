@@ -1,0 +1,109 @@
+<dialog id="starter" aria-labelledby="starter-title">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="starter-title">[[quickStart]]</h2>
+      <button class="close" data-close aria-label="[[close]]">{{icon:close}}</button>
+    </div>
+    <div class="segmented start-options" role="group" aria-labelledby="starter-title">
+      <button data-starter="home">[[home]]</button>
+      <button data-starter="gym">[[gym]]</button>
+      <button data-starter="custom">[[ownPlan]]</button>
+    </div>
+    <div id="starter-fields">
+      <small>[[repsSet]]</small>
+      <div id="starter-moves"></div>
+    </div>
+    <p class="kit-note" id="starter-tip"></p>
+    <div class="starter-row">
+      <label for="starter-rounds">[[rounds]]</label>
+      <div class="stepper">
+        <button data-step-for="starter-rounds" data-amount="-1" aria-label="[[lessRounds]]">{{icon:minus}}</button>
+        <input id="starter-rounds" type="number" step="1" min="1" max="20" inputmode="numeric" required>
+        <button data-step-for="starter-rounds" data-amount="1" aria-label="[[moreRounds]]">{{icon:plus}}</button>
+      </div>
+    </div>
+    <div class="starter-row">
+      <label for="starter-rest">[[restSec]]</label>
+      <div class="stepper">
+        <button data-step-for="starter-rest" data-amount="-15" aria-label="[[lessRest]]">{{icon:minus}}</button>
+        <input id="starter-rest" type="number" step="1" min="0" max="600" inputmode="numeric" required>
+        <button data-step-for="starter-rest" data-amount="15" aria-label="[[moreRest]]">{{icon:plus}}</button>
+      </div>
+    </div>
+    <p id="starter-warning" class="compat-note" hidden>[[replaceDraft]]</p>
+    <p id="starter-error" class="error" role="alert" hidden></p>
+    <button class="wide-btn dark" id="start-plan"><span>[[openInPlan]]</span>{{icon:arrow}}</button>
+    <button class="wide-btn secondary" id="starter-paste" aria-haspopup="dialog">{{icon:import}}[[importRoutine]]</button>
+  </div>
+</dialog>
+
+<dialog id="exercise-history" aria-labelledby="exercise-history-heading">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="exercise-history-heading">[[moveHistory]]</h2>
+      <button class="close" data-close aria-label="[[close]]">{{icon:close}}</button>
+    </div>
+    <label class="history-picker">
+      <span id="history-art" aria-hidden="true"></span>
+      <select id="history-exercise" aria-label="[[exercise]]"></select>{{icon:caret}}
+    </label>
+    <p id="history-empty" class="kit-note" hidden>[[firstEntryHint]]</p>
+    <div id="history-data" hidden>
+      <div class="record-tools">
+        <label class="metric-select"><select id="history-field" aria-label="[[metric]]"></select>{{icon:caret}}</label>
+        <button id="history-best" class="tiny-link">{{icon:cup}}<span></span></button>
+      </div>
+      <div class="history-graph">
+        <div class="history-numbers" aria-live="polite">
+          <strong id="history-value"></strong>
+          <span id="history-change"></span>
+        </div>
+        <div id="history-plot" role="group" aria-label="[[dataByDate]]"></div>
+        <div class="history-legend"><i></i>[[recordLine]]</div>
+      </div>
+      <p id="history-volume" class="compat-note" hidden>[[volumeNote]]</p>
+      <div class="recap-range history-nav">
+        <button class="arrow" id="history-older" aria-label="[[previous]]">{{icon:prev}}</button>
+        <button class="tiny-link" id="history-day" title="[[openDay]]"></button>
+        <button class="arrow" id="history-newer" aria-label="[[nextPeriod]]">{{icon:next}}</button>
+      </div>
+      <table class="recap-table comparisons">
+        <thead><tr><th scope="col">#</th><th scope="col" id="before-heading"></th><th scope="col" id="now-heading"></th><th scope="col">[[difference]]</th></tr></thead>
+        <tbody id="set-comparison"></tbody>
+      </table>
+      <p class="compat-note" id="history-tip"></p>
+      <p class="error" id="history-error" role="alert" hidden></p>
+      <button id="repeat-exercise" class="wide-btn dark" aria-haspopup="dialog">{{icon:restart}}[[repeatExercise]]</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="goal-dialog" aria-labelledby="goal-heading">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="goal-heading">[[goalWeek]]</h2>
+      <button class="close" data-close aria-label="[[close]]">{{icon:close}}</button>
+    </div>
+    <div id="goal-preview" class="goal-preview" aria-live="polite"></div>
+    <div class="starter-row">
+      <label for="goal-days">[[activeDays]]</label>
+      <div class="stepper">
+        <button data-step-for="goal-days" data-amount="-1" aria-label="[[less]]">{{icon:minus}}</button>
+        <input id="goal-days" type="number" min="0" max="7" step="1" inputmode="numeric" required>
+        <button data-step-for="goal-days" data-amount="1" aria-label="[[more]]">{{icon:plus}}</button>
+      </div>
+    </div>
+    <div class="starter-row">
+      <label for="goal-sets">[[sets]]</label>
+      <div class="stepper">
+        <button data-step-for="goal-sets" data-amount="-1" aria-label="[[less]]">{{icon:minus}}</button>
+        <input id="goal-sets" type="number" min="0" max="1680" step="1" inputmode="numeric" required>
+        <button data-step-for="goal-sets" data-amount="1" aria-label="[[more]]">{{icon:plus}}</button>
+      </div>
+    </div>
+    <p class="kit-note">[[weeklyHelp]]</p>
+    <p class="error" id="goal-error" role="alert" hidden></p>
+    <button id="save-goal" class="wide-btn dark">{{icon:check}}[[save]]</button>
+    <button id="clear-goal" class="wide-btn secondary" hidden>[[goalOff]]</button>
+  </div>
+</dialog>

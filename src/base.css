@@ -477,3 +477,5 @@ details[open] summary .icon:last-child {transform:rotate(90deg)}
   .big-score.double {font-size:30px}
 }
 .mac .shell {padding-top:clamp(12px,2.1vh,28px)}
+/* A background WKWebView may pause entrance animations on the first frame. */
+.mac dialog[open] {animation:none}

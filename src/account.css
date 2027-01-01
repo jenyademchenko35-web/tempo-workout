@@ -1,0 +1,84 @@
+/* The optional sign-in prompt also opens from Settings. */
+#settings-account{min-width:0;padding-block:10px;text-align:left;min-height:68px;gap:12px}
+#settings-account .account-avatar{display:flex;align-items:center;justify-content:center;width:39px;height:39px;flex:0 0 39px;margin:0;background:var(--page);border:1px solid var(--stroke);border-radius:14px}
+#settings-account .account-avatar .icon{margin:0;width:20px;height:20px}
+#settings-account .account-caption{margin:0;display:grid;gap:4px;min-width:0}
+#settings-account .account-caption strong{font-weight:640;font-size:16px}
+#settings-account small{font-size:13px;line-height:1.25;letter-spacing:-.01em;font-weight:490;color:var(--subtle);overflow-wrap:anywhere}
+#settings-account+.appearance-setting{margin-top:14px}
+#settings-account[data-state="ready"] .account-avatar{background:var(--green);color:#17210e;border-color:transparent}
+#settings-account[data-state="review"] .account-avatar,#settings-account[data-state="error"] .account-avatar{background:#ffe5ad;color:#452900}
+#open-settings{position:relative}
+#open-settings.sync-alert:after{content:'';background:#f29c23;border:2px solid var(--white);position:absolute;right:0;top:0;width:8px;height:8px;border-radius:50%}
+#open-settings.sync-pending:not(.sync-alert):after{content:'';background:#84b53a;border:2px solid var(--white);position:absolute;right:0;top:0;width:7px;height:7px;border-radius:50%}
+#account{width:min(458px,calc(100vw - 24px))}
+#account .dialog-top{margin-bottom:22px}
+#account .dialog-top h2{font-size:clamp(20px,5.8vw,26px);overflow-wrap:anywhere}
+#account h3{margin:0 0 9px;font-size:22px;line-height:1.2;font-weight:690;letter-spacing:-.043em;text-wrap:balance}
+#account section,#account #sync-working{text-align:center}
+#account-brand{display:flex;justify-content:center;align-items:center;margin:4px auto 21px;gap:7px}
+#account-brand i{width:26px;display:block;border-top:2px dotted var(--muted);opacity:.63}
+.account-logo,.transfer-symbol{display:grid;place-items:center}
+.account-logo{background:var(--green);width:58px;height:58px;border-radius:20px;color:#172109}
+.account-logo svg{max-width:92%;height:auto}
+.transfer-symbol{color:var(--subtle)}
+.transfer-symbol .icon{width:18px;height:18px}
+.disk-logo{background:white;border:1px solid #e5e9e5}
+#account-brand[data-state=review]{display:none}
+.account-note,.account-sub,#sync-about{color:var(--subtle);font-size:15px;font-weight:450;line-height:1.43;letter-spacing:-.012em;overflow-wrap:anywhere}
+.account-note{margin:0 0 20px;text-wrap:pretty}
+.account-sub{font-size:13px;margin:12px 0}
+#account .wide-btn{font-size:16px;height:auto;min-height:49px;line-height:1.25;padding:12px 17px;overflow-wrap:anywhere}
+#account .wide-btn+.wide-btn{margin-top:9px}
+#account button:disabled:not(.close){opacity:.54}
+#account .tiny-link{display:inline-flex;text-align:center;justify-content:center;padding:8px 6px;min-height:42px;margin-top:4px;font-size:14px;max-width:100%}
+#account-code input{background:var(--page);color:var(--ink);border:1px solid var(--wire);border-radius:17px;width:100%;height:56px;margin:0 0 14px;font:550 clamp(16px,4.6vw,20px)/1.25 ui-monospace,monospace;letter-spacing:.015em;padding:0 10px;text-align:center}
+#account-code input::placeholder{font:500 15px Onest,sans-serif;letter-spacing:-.01em}
+#account-code input::placeholder{color:var(--muted);opacity:.55}
+#sync-about{border-top:1px solid var(--wire);margin-top:14px;font-size:13px}
+#sync-about summary{font-weight:570;font-size:14px;padding:16px 0 3px;min-height:42px;border-radius:2px}
+#sync-about p{margin:9px 0 0}
+#sync-working{margin:16px 0 8px}
+.compare-devices,.choice-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.compare-devices>div{display:grid;text-align:left;gap:5px;overflow-wrap:anywhere;padding:14px 16px;background:var(--page);border-radius:17px;letter-spacing:-.02em}
+.compare-devices small,.compare-devices span{font-size:13px;color:var(--subtle);font-weight:510}
+.compare-devices strong{font-size:21px;font-weight:660;letter-spacing:-.04em}
+#match-notice{margin:15px 0 16px}
+#remember-choice{display:flex;justify-content:space-between;gap:12px;text-align:left;margin:0 0 13px;font-size:14px;line-height:1.27}
+#remember-choice span{flex-shrink:0}
+#account-start #remember-choice{display:flex;justify-content:space-between;background:var(--page);border-radius:15px;padding:11px 13px;margin:0 0 15px}
+#account-start #remember-choice input{right:13px}
+#account-start #use-code{margin:0;min-height:34px;font-weight:520}
+#account #account-guest{color:var(--ink)}
+#guest-notice{margin:10px 3px 0}
+#account[data-welcome] .dialog-top{margin-bottom:12px}
+#account[data-welcome] .dialog-top h2{font-size:20px}
+#account[data-welcome] #account-brand{margin-bottom:19px}
+#account[data-welcome] h3{font-size:clamp(24px,5vw,27px)}
+#account[data-welcome] #sync-about{margin-top:8px}
+#account-start #use-code[hidden]{display:none}
+#account #account-active .wide-btn.secondary{min-height:43px}
+@media(max-height:665px){
+  #account[data-welcome] .dialog-body{padding-block:14px}
+  #account[data-welcome] #account-brand{margin-block:3px 12px}
+  #account[data-welcome] .account-note{font-size:14px;margin-bottom:12px}
+  #account[data-welcome] .account-logo{height:42px;width:42px;border-radius:14px}
+  #account[data-welcome] #remember-choice{min-height:42px;padding-block:8px;margin-bottom:10px}
+  #account[data-welcome] .wide-btn{min-height:44px}
+}
+.sync-conflict{text-align:left;margin-top:15px}
+.sync-conflict h4{margin:8px 0;font-size:14px;letter-spacing:-.015em;overflow-wrap:anywhere}
+.choice-pair button{align-items:flex-start;text-align:left;padding:12px 13px;gap:6px;flex-direction:column;justify-content:flex-start;font-size:14px;line-height:1.26;border:1px solid var(--stroke);border-radius:15px;overflow-wrap:anywhere;min-width:0}
+.choice-pair small{color:var(--subtle);font-size:12px;font-weight:500}
+.choice-pair button[aria-pressed=true]{background:var(--green);border-color:transparent;color:#17210e}
+.choice-pair button[aria-pressed=true] small{color:inherit}
+.choice-pair button span{width:100%;white-space:pre-line}
+.account-status{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:6px;font-size:21px;letter-spacing:-.04em}
+.sync-dot{display:block;flex-shrink:0;background:#61ad32;width:10px;height:10px;border-radius:50%}
+[data-theme=dark] .sync-dot{background:var(--green)}
+#account[data-state=error] .sync-dot,#account[data-state=pending] .sync-dot{background:#e09a30}
+#sync-tally{font-weight:600;font-size:16px;line-height:1.4;letter-spacing:-.02em;margin:-2px 0 18px;background:var(--page);padding:14px 8px;border-radius:15px}
+#account[data-state=busy] .transfer-symbol{animation:disk-turn 1.7s linear infinite}
+@keyframes disk-turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#account[data-state=busy] .transfer-symbol{animation:none}}
+@media(max-width:420px){#account h3{font-size:20px}.account-note{font-size:14px}.compare-devices>div{padding:13px}.compare-devices strong{font-size:18px}.account-logo{height:50px;width:50px;border-radius:17px}#account .wide-btn{font-size:15px}}

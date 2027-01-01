@@ -1,0 +1,155 @@
+/* Keep the main screen quiet: the name opens history and the first-run
+   shortcut disappears as soon as a plan or a set has been saved. */
+.move-history{max-width:100%;border-radius:6px;text-align:left;justify-content:flex-start;font:inherit;letter-spacing:inherit;line-height:inherit;gap:7px}
+.move-history span{min-width:0;overflow-wrap:anywhere}
+.move-history .icon{width:.68em;height:.68em;stroke-width:2.1;color:var(--subtle)}
+.exercise .adjust .add-extra{background:var(--green);color:#17210e;font-size:17px;gap:5px;padding-inline:14px;min-width:94px}
+.exercise .adjust .add-extra .icon{width:17px;height:17px}
+#start-hint{display:flex;gap:8px;width:max-content;max-width:100%;margin:12px auto -8px;padding:0 12px;min-height:40px;font-size:15px;color:var(--ink)}
+#start-hint .icon{width:18px;height:18px}
+#start-hint .icon:last-child{width:15px;color:var(--subtle)}
+.plan-shortcuts{display:flex;align-items:center;gap:8px}
+#quick-plan{background:var(--green);color:#17210e}
+.start-options,.share-types{width:100%}
+.start-options button,.share-types button{padding-inline:4px;overflow-wrap:anywhere;line-height:1.15}
+#starter-fields{margin-top:15px}
+#starter-fields>small{display:block;color:var(--subtle);font-size:13px;line-height:1.3;font-weight:500;text-align:right}
+.starter-move,.starter-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;font-size:16px;letter-spacing:-.023em;font-weight:590}
+.starter-move+.starter-move,.starter-row+.starter-row{border-top:1px solid var(--wire)}
+.starter-row label,.starter-move span{overflow-wrap:anywhere}
+.starter-row .stepper{flex:none}
+.starter-row .stepper input{width:62px;height:42px;background:transparent;font-size:18px}
+.starter-move .exercise-art{width:78px;max-height:54px}
+.starter-move span{flex:auto}
+.starter-move input{width:68px;height:42px;background:var(--page);font-size:18px;border-radius:14px}
+#starter-moves input{background:var(--page);border:1px solid var(--wire)}
+#starter-tip{margin:14px 0}
+#starter .wide-btn,#goal-dialog .wide-btn{margin-top:10px}
+#starter-warning{margin:8px 0}
+#goal-dialog .wide-btn:disabled{opacity:.48}
+#goal-dialog .kit-note{margin:12px 0 6px}
+.progress-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);margin-bottom:var(--gap)}
+.progress-actions .week-recap{margin:0}
+.progress-actions .recap-intro{display:grid;grid-template-columns:1fr;gap:4px}
+.progress-actions .recap-intro strong{overflow-wrap:anywhere}
+.progress-actions .weekly-goals{background:var(--white);border-color:var(--wire)}
+.progress-actions .weekly-goals small{color:var(--subtle)}
+.progress-actions .weekly-goals .recap-icon{background:var(--page);color:var(--ink)}
+.progress-actions .weekly-goals.achieved .recap-icon{background:var(--green);color:#182110}
+.stats-by-move header{gap:6px 15px;flex-wrap:wrap}
+.stats-by-move header h2{margin-right:auto}
+#all-move-history{max-width:100%}
+#all-move-history .icon{width:18px;height:18px}
+.goal-message{margin:12px 0 0;font-size:15px;letter-spacing:-.018em;font-weight:600}
+.goal-preview,.history-graph{background:#192019;color:white;border-radius:22px;padding:20px}
+.goal-preview{margin-bottom:10px}
+.goal-preview small{display:block;color:#c2cfbc;font-weight:500;font-size:14px}
+.goal-preview .goal-line{font-size:17px;letter-spacing:-.018em;line-height:1.2;margin:14px 0 6px;display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.goal-preview progress{width:100%;height:7px;display:block;border:0;background:#404b3b;border-radius:20px;overflow:hidden;appearance:none}
+.goal-preview progress::-webkit-progress-bar{background:#404b3b}
+.goal-preview progress::-webkit-progress-value{background:var(--green);border-radius:20px}
+.goal-preview progress::-moz-progress-bar{background:var(--green);border-radius:20px}
+.goal-won{display:block;font-size:15px;font-weight:580;color:var(--green);margin-top:14px}
+#exercise-history{width:min(550px,calc(100vw - 24px))}
+.history-picker{display:flex;position:relative;align-items:center;gap:8px;border-radius:17px;background:var(--page)}
+#history-art{position:absolute;left:12px;pointer-events:none}
+#history-art .exercise-art{width:71px;height:45px}
+#history-exercise{width:100%;min-width:0;max-width:100%;height:62px;padding:0 40px 0 94px;background:transparent;color:inherit;box-shadow:none;border-radius:17px;border:0;letter-spacing:-.028em;font-size:18px;font-weight:640;text-overflow:ellipsis}
+.history-picker .icon{position:absolute;right:12px;width:18px;pointer-events:none}
+.record-tools{margin:12px 0;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.record-tools .metric-select{max-width:100%;flex:0 1 auto}
+#history-best{color:var(--ink);font-size:16px;letter-spacing:-.022em;min-height:38px;max-width:100%;overflow-wrap:anywhere}
+#history-best .icon{height:20px;width:20px}
+.history-numbers{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px;font-variant-numeric:tabular-nums}
+#history-value{font-size:clamp(23px,5.7vw,32px);font-weight:680;line-height:1.15;letter-spacing:-.049em;overflow-wrap:anywhere}
+#history-change{font-size:14px;color:#ced5c8;letter-spacing:-.019em}
+#history-change.rise{color:var(--green)}
+#history-plot{position:relative;display:grid;grid-template-columns:repeat(var(--points),minmax(0,1fr));margin-top:22px;--height:94px}
+#history-plot svg{pointer-events:none;position:absolute;top:0;left:0;width:100%;height:var(--height);overflow:visible;stroke:var(--green);stroke-width:1.7;stroke-linejoin:round;fill:none}
+.history-point{min-width:0;display:flex;flex-direction:column;gap:7px;border-radius:6px;color:#c6cfbf}
+.history-point:focus-visible{outline-color:white}
+.record-rail{position:relative;width:100%;height:var(--height);display:flex;justify-content:center;align-items:flex-end;border-bottom:1px solid #434d40}
+.record-rail i{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--green);outline:3px solid #192019;transform:translateY(50%)}
+.record-fill{width:58%;max-width:42px;background:#697965;border-radius:6px 6px 0 0}
+.history-point[aria-pressed=true]{color:var(--green)}
+.history-point[aria-pressed=true] .record-fill{background:var(--green)}
+.record-fill.no-value{width:12px;height:2px;margin-bottom:6px}
+.record-date{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12px;font-weight:530;letter-spacing:-.01em}
+.history-legend{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.25;color:#d4dccf;margin-top:15px}
+.history-legend i{display:inline-block;background:var(--green);width:19px;height:2px;border-radius:8px}
+.history-nav{margin:13px 0}
+#history-day{color:var(--ink);font-size:16px;font-weight:650;letter-spacing:-.023em;flex:1 1 auto;min-height:43px}
+#history-day .icon{height:15px;width:15px}
+.comparisons th:first-child{width:10%;color:var(--subtle)}
+.comparisons td:nth-child(2){color:var(--subtle)}
+.comparisons td:nth-child(3){font-weight:680}
+.comparisons td:nth-child(4){font-size:.91em;letter-spacing:-.025em}
+.comparisons td span{display:block}
+.comparisons.unpaired tr>:nth-child(2),.comparisons.unpaired tr>:nth-child(4){display:none}
+.comparisons.unpaired th:first-child{width:27%}
+#history-tip span{display:block}
+#history-tip span+span{margin-top:5px}
+.single-session #history-plot,.single-session #history-best,.single-session .history-legend i,.single-session .history-nav .arrow{display:none}
+.single-session .history-legend{margin-top:5px;color:var(--green)}
+.single-session .record-tools .metric-select,.single-session .record-tools select{width:100%}
+#repeat-exercise{margin-top:18px}
+.share-types{margin-bottom:13px}
+#share-canvas{display:block;width:min(100%,330px,48vh);height:auto;aspect-ratio:4/5;border-radius:16px;margin:0 auto;background:#192019}
+#poster-send{margin-top:9px}
+@media(hover:hover){
+  .move-history:hover .icon{color:var(--ink)}
+  #start-hint:hover{background:var(--white)}
+  .exercise .adjust .add-extra:hover,#quick-plan:hover{background:#b1ef3b}
+  .history-point:not([aria-pressed=true]):hover .record-fill{background:#bacbae}
+  .weekly-goals:hover{border-color:var(--muted)}
+}
+@media(max-width:830px){
+  .progress-actions .week-recap{gap:10px;padding:13px}
+  .progress-actions .recap-icon{flex-basis:37px;height:37px}
+  .progress-actions .week-recap>.icon{width:17px}
+  .plan-shortcuts .plan-preview{padding:0 12px}
+}
+@media(max-width:720px){
+  .plan-shortcuts .plan-preview{width:44px;height:44px;padding:0}
+  .plan-shortcuts .plan-preview span{display:none}
+  .plan-shortcuts .plan-preview .icon{display:block;width:20px;height:20px}
+  .progress-actions{grid-template-columns:1fr;gap:8px}
+  .progress-actions .recap-intro{gap:2px}
+  .progress-actions .week-recap{padding:10px 14px;min-height:62px}
+  .progress-actions .week-recap strong{font-size:16px}
+  .progress-actions .week-recap small{font-size:13px}
+  .exercise .adjust .add-extra{font-size:16px;min-width:78px;padding:0 11px}
+  #start-hint{margin:5px auto -8px;font-size:14px}
+}
+@media(max-width:520px){
+  .history-graph,.goal-preview{padding:16px;border-radius:18px}
+  #history-plot{--height:78px}
+  #history-exercise{padding:0 32px 0 79px;font-size:16px}
+  #history-art .exercise-art{width:58px}
+  .history-nav{margin:8px 0}
+  .record-date{font-size:11px;letter-spacing:-.035em}
+  .record-tools{margin:9px 0}
+  #history-best{font-size:14px;gap:4px}
+  .starter-move,.starter-row{gap:8px;min-height:57px;font-size:15px}
+  .starter-move .exercise-art{width:66px}
+  .starter-move input{width:56px}
+  .move-history{gap:5px}
+  .move-history .icon{width:15px;height:15px}
+  .stats-by-move header{gap:0 8px}
+  .stats-by-move header .tiny-link{min-height:40px;font-size:13px;flex-shrink:1}
+}
+@media(max-width:379px){
+  #start-hint{font-size:13px;gap:4px;padding-inline:2px}
+  .plan-shortcuts{gap:4px}
+  .exercise .adjust .add-extra{font-size:14px;gap:3px;padding:0 8px;min-width:66px}
+  .starter-row .stepper input{width:50px}
+  .starter-move .exercise-art{width:54px}
+  #history-plot .record-date{font-size:10px;letter-spacing:-.04em}
+  .history-graph{padding-inline:10px}
+  .record-tools .metric-select select{font-size:13px}
+  .comparisons td,.comparisons thead th{font-size:12px}
+  .record-tools{gap:2px}
+  .start-options button{font-size:13px}
+  #history-day{font-size:14px}
+  .plan-shortcuts .plan-preview{width:40px;height:40px;min-height:40px}
+}

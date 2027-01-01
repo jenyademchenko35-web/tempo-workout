@@ -1,0 +1,78 @@
+<dialog id="account" aria-labelledby="account-title">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="account-title">[[syncTitle]]</h2>
+      <button class="close" data-close aria-label="[[close]]">{{icon:close}}</button>
+    </div>
+    <div id="account-brand">
+      <span class="account-logo" aria-hidden="true"><svg width="47" height="47" viewBox="0 0 40 40"><path d="M7 10h7.4l6 10-10 10H3.5l9.8-10 0 0Zm11.6 0H26l6 10-10 10h-7.5l10-10Z" fill="currentColor" transform="translate(2 0)"/></svg></span>
+      <i></i><span class="transfer-symbol">{{icon:restart}}</span><i></i>
+      <span class="account-logo disk-logo"><img src="{{disk-logo}}" alt="" width="36" height="36"></span>
+    </div>
+    <section id="account-start">
+      <h3>[[syncIntro]]</h3>
+      <p class="account-note">[[syncDetails]]</p>
+      <label id="remember-choice" class="toggle" hidden>[[rememberDevice]]<input type="checkbox" role="switch" id="remember-device"><span></span></label>
+      <button class="wide-btn dark" id="account-login">[[loginYandex]]{{icon:external}}</button>
+      <button type="button" class="wide-btn secondary" id="account-guest" data-close>[[continueGuest]]</button>
+      <p class="account-sub" id="guest-notice">[[syncGuest]]</p>
+      <button class="tiny-link" id="use-code" hidden>[[loginCodeInstead]]</button>
+    </section>
+    <section id="account-code" hidden>
+      <h3 id="account-code-title">[[confirmYandex]]</h3>
+      <p id="manual-tip" class="account-note">[[loginInstructions]]</p>
+      <p id="return-tip" class="account-note">[[browserInstructions]]</p>
+      <form id="code-form" autocomplete="off" novalidate>
+        <input id="yandex-code" type="text" inputmode="text" autocorrect="off"
+          spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="[[oneTimeCode]]"
+          aria-label="[[oneTimeCode]]" aria-describedby="manual-tip" dir="ltr" required>
+        <button id="exchange-code" class="wide-btn dark" type="submit" disabled>[[confirmCode]]{{icon:arrow}}</button>
+      </form>
+      <button id="restart-login" class="tiny-link">[[newYandexCode]]</button>
+    </section>
+    <section id="account-preview" hidden>
+      <h3 id="match-title"></h3>
+      <p id="match-summary" class="account-note"></p>
+      <div class="compare-devices">
+        <div><small>[[onDevice]]</small><strong id="match-device"></strong><span id="match-device-sets"></span></div>
+        <div><small>[[onDisk]]</small><strong id="match-disk"></strong><span id="match-disk-sets"></span></div>
+      </div>
+      <div id="sync-conflicts"></div>
+      <p class="account-sub" id="match-notice"></p>
+      <button id="sync-accept" class="wide-btn dark"></button>
+      <button id="sync-use-disk" class="wide-btn secondary" aria-haspopup="dialog" hidden>[[diskOnly]]</button>
+      <button id="sync-cancel" class="tiny-link">[[syncCancel]]</button>
+    </section>
+    <section id="account-active" hidden>
+      <div class="account-status">
+        <span class="sync-dot"></span>
+        <strong id="sync-live"></strong>
+      </div>
+      <p class="account-note" id="sync-time"></p>
+      <div id="sync-tally"></div>
+      <p class="account-sub" id="sync-duration"></p>
+      <button type="button" class="wide-btn dark" id="account-done" data-close>{{icon:check}}[[done]]</button>
+      <button id="sync-now" class="wide-btn secondary">{{icon:restart}}[[syncNow]]</button>
+      <button id="account-logout" class="tiny-link">[[logoutYandex]]</button>
+    </section>
+    <p id="sync-working" class="account-note" role="status" hidden>[[syncBusy]]</p>
+    <p id="sync-error" class="error" role="alert" hidden></p>
+    <button id="sync-retry" class="wide-btn secondary" hidden>[[again]]</button>
+    <details id="sync-about">
+      <summary>[[syncPrivacy]]</summary>
+      <p>[[syncNotice]]</p>
+      <p>[[syncLogoutNote]]</p>
+      <button id="sync-backup" class="tiny-link" hidden>{{icon:export}}[[syncBackup]]</button>
+    </details>
+  </div>
+</dialog>
+<dialog id="sync-replace" aria-labelledby="sync-replace-title">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="sync-replace-title">[[restoreTitle]]</h2>
+      <button class="close" data-close aria-label="[[close]]">{{icon:close}}</button>
+    </div>
+    <p class="account-note">[[diskReplaceWarning]]</p>
+    <button class="wide-btn dark" id="sync-replace-yes">[[replaceData]]</button>
+  </div>
+</dialog>

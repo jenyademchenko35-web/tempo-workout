@@ -26,6 +26,13 @@ for entry in ['',*catalogs]:
     raw=(folder/'index.html').read_text(encoding='utf8')
     page=Page()
     page.feed(raw)
+    attrs=[item for elements in page.tags.values() for item in elements]
+    ids=[item['id'] for item in attrs if 'id' in item]
+    assert len(ids)==len(set(ids)), (code,sorted({v for v in ids if ids.count(v)>1}))
+    assert not [(k,v) for item in attrs for k,v in item.items() if v and '<!--loc:' in v]
+    for item in attrs:
+        if item.get('aria-labelledby'):
+            assert set(item['aria-labelledby'].split()).issubset(ids), (code,item)
     assert page.tags['html'][0]['lang']==code
     assert not re.search(r'\[\[\w+\]\]|{{[\w.:-]+}}', raw)
     links=page.tags['link']

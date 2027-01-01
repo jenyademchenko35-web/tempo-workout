@@ -160,3 +160,5 @@ console.log('PASS variable sets, exact volume, mixed lengths, corrected logs, ba
 `,{assert:nodeAssert,console,URL});
 vm.runInNewContext(model+'\n'+fs.readFileSync('test/routines.cjs','utf8'),
   {assert:nodeAssert,console,URL,TextEncoder,TextDecoder,atob,btoa});
+vm.runInNewContext(model+'\n'+['challenge','recap','trends'].map(n=>fs.readFileSync('src/'+n+'.js','utf8')).join('\n')+'\n'+
+  fs.readFileSync('test/training.cjs','utf8'),{assert:nodeAssert,console,URL,TextEncoder,TextDecoder,atob,btoa});

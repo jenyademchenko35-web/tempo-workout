@@ -31,6 +31,7 @@ function languageUI(){
   $('public-link').value=publicBase+lang+'/';
   $('copy-link-title').textContent=t('share');
   if(macSave)$('location-note').textContent=t('macNote');
+  if(typeof updateAccountUI==='function')updateAccountUI();
   if(storageBlocked)storageIssue($('storage-warning').dataset.reason==='read');
   const list=['auto',...Object.keys(languages)].map(key=>{
     const isAuto=key==='auto';
